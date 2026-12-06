@@ -47,7 +47,7 @@ Nessuno, oltre ad Alex, tocca Vercel, le variabili d'ambiente o le chiavi.
   node scripts/foto-commons.mjs --cartella ~/Desktop/foto-libere   # in un'altra cartella (per Instagram)
   ```
 
-  Ogni foto esce a 1600 px senza dati EXIF. In `foto-libere/CREDITI.md` c'è il credito pronto. Per usarla in un articolo si copia in `public/foto/<anno>/` e nel frontmatter si scrive:
+  Ogni foto esce a 1600 px senza dati EXIF. In `foto-libere/CREDITI.md` c'è il credito pronto. Le stesse foto, con i crediti, sono anche su Drive per Instagram: https://drive.google.com/drive/folders/13ht0OijQ804QLLxlPzBl3yq6bcVIBA1H Per usarla in un articolo si copia in `public/foto/<anno>/` e nel frontmatter si scrive:
 
   ```yaml
   foto:
