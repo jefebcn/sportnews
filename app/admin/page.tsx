@@ -4,6 +4,8 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { RUBRICHE } from '@/content/rubriche';
 import { avvisi, contaParole } from '@/lib/admin/controlli';
+import { visite, type Visite } from '@/lib/admin/visite';
+import type { Riga } from '@/lib/admin/visite-lettura';
 import { tuttiGliArticoli, type Articolo } from '@/lib/contenuti/articoli';
 import { datiCalcio, datiFutsal, type DatiSport } from '@/lib/dati';
 import { giornataAttuale, giocata } from '@/lib/dati/modello';
@@ -86,6 +88,58 @@ async function quadroDati(nome: string, leggi: () => Promise<DatiSport>) {
   }
 }
 
+const numero = (n: number | null) => (n === null ? '–' : n.toLocaleString('it-IT'));
+
+function Classifica({ titolo, righe }: { titolo: string; righe: Riga[] }) {
+  return (
+    <div className="scheda px-4 py-3">
+      <p className="text-xs font-semibold uppercase tracking-wider text-grigio">{titolo}</p>
+      {righe.length ? (
+        <ol className="mt-2 space-y-1 text-sm">
+          {righe.map((r) => (
+            <li key={r.voce} className="flex justify-between gap-3">
+              <span className="truncate">{r.voce}</span>
+              <span className="numero shrink-0">{numero(r.viste)}</span>
+            </li>
+          ))}
+        </ol>
+      ) : (
+        <p className="mt-2 text-sm text-grigio">Ancora nessun dato.</p>
+      )}
+    </div>
+  );
+}
+
+function QuadroVisite({ v }: { v: Visite }) {
+  if (v.stato === 'senza-token')
+    return (
+      <p className="scheda px-4 py-3 text-sm">
+        Per vedere le visite qui serve un token Vercel in sola lettura nella variabile <code>VERCEL_ANALYTICS_TOKEN</code>{' '}
+        (Vercel → Settings → Environment Variables). Intanto i numeri sono nella scheda Analytics del progetto su Vercel.
+      </p>
+    );
+  if (v.stato === 'errore') return <p className="scheda px-4 py-3 text-sm">Visite non disponibili: {v.motivo}</p>;
+  return (
+    <>
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+        {([['oggi', v.oggi], ['ultimi 7 giorni', v.settimana], ['ultimi 30 giorni', v.mese]] as const).map(([nome, c]) => (
+          <div key={nome} className="scheda px-4 py-3">
+            <p className="numero text-3xl text-notte">{numero(c.persone)}</p>
+            <p className="text-xs font-semibold uppercase tracking-wider text-grigio">persone · {nome}</p>
+            <p className="mt-1 text-sm text-grigio">{numero(c.viste)} pagine viste</p>
+          </div>
+        ))}
+      </div>
+      <div className="mt-3 grid gap-3 sm:grid-cols-3">
+        <Classifica titolo="Pagine più viste (30 giorni)" righe={v.pagine} />
+        <Classifica titolo="Da dove arrivano" righe={v.provenienza} />
+        <Classifica titolo="Dispositivi" righe={v.dispositivi} />
+      </div>
+      <p className="mt-2 text-xs text-grigio">Conteggio anonimo di Vercel Web Analytics, senza cookie. «Persone» sono i visitatori diversi.</p>
+    </>
+  );
+}
+
 export default async function Admin() {
   if (!process.env.ADMIN_PASSWORD) notFound();
 
@@ -94,7 +148,7 @@ export default async function Admin() {
   const pubblicati = tutti.filter((a) => stato(a, ora) === 'pubblicato');
   const inAttesa = tutti.filter((a) => stato(a, ora) !== 'pubblicato').sort((a, b) => a.data.getTime() - b.data.getTime());
   const daGuardare = pubblicati.filter((a) => avvisi(a).length);
-  const [calcio, futsal] = await Promise.all([quadroDati('Calcio', datiCalcio), quadroDati('Futsal', datiFutsal)]);
+  const [calcio, futsal, visiteSito] = await Promise.all([quadroDati('Calcio', datiCalcio), quadroDati('Futsal', datiFutsal), visite()]);
   const live = Boolean(process.env.SUPABASE_URL && process.env.SUPABASE_ANON_KEY);
 
   const rubriche = RUBRICHE.map((r) => ({ r, ultimo: pubblicati.find((a) => a.rubrica === r.slug) }));
@@ -115,6 +169,10 @@ export default async function Admin() {
           <Numero valore={inAttesa.filter((a) => a.bozza).length} etichetta="bozze" />
           <Numero valore={`${rubriche.filter((x) => x.ultimo).length}/${RUBRICHE.length}`} etichetta="rubriche uscite" />
         </div>
+
+        <Riquadro titolo="Visite del sito">
+          <QuadroVisite v={visiteSito} />
+        </Riquadro>
 
         <Riquadro titolo="Lavoro aperto">
           <ul className="grid gap-2 text-sm sm:grid-cols-3">

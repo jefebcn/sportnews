@@ -53,6 +53,7 @@ Vedi `.env.esempio`. Nessun valore va nel repo.
 | `FANTATITANO_RAW_BASE` | facoltativa, per leggere i dati da un altro ramo |
 | `ADMIN_PASSWORD` | password della sezione `/admin`; senza, la sezione non esiste (404) |
 | `ADMIN_UTENTE` | facoltativa, nome utente di `/admin` (se manca: `admin`) |
+| `VERCEL_ANALYTICS_TOKEN` | facoltativa, token Vercel per vedere le visite (Web Analytics) in `/admin` |
 
 ## Sezione admin
 
