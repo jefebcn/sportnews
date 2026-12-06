@@ -9,6 +9,8 @@ import { leggiConteggio, leggiRighe, giornoRoma, type Conteggio, type Riga } fro
 const PROGETTO = process.env.VERCEL_ANALYTICS_PROJECT || 'prj_fZPMbj8DHlJoeoBNyvYASzMnkflN';
 const TEAM = process.env.VERCEL_ANALYTICS_TEAM || 'team_xMZfOG5axpM0rtuLqNhPcoMb';
 const GIORNO = 24 * 60 * 60 * 1000;
+/** le visite della redazione a /admin non contano come lettori */
+const SENZA_ADMIN = "not startswith(requestPath, '/admin')";
 
 export type Visite =
   | { stato: 'senza-token' }
@@ -16,7 +18,7 @@ export type Visite =
   | { stato: 'ok'; oggi: Conteggio; settimana: Conteggio; mese: Conteggio; pagine: Riga[]; provenienza: Riga[]; dispositivi: Riga[] };
 
 async function chiedi(percorso: string, parametri: Record<string, string>, token: string): Promise<unknown> {
-  const q = new URLSearchParams({ projectId: PROGETTO, teamId: TEAM, ...parametri });
+  const q = new URLSearchParams({ projectId: PROGETTO, teamId: TEAM, filter: SENZA_ADMIN, ...parametri });
   const r = await fetch(`https://api.vercel.com/v1/query/web-analytics/visits/${percorso}?${q}`, {
     headers: { authorization: `Bearer ${token}` },
     cache: 'no-store',
