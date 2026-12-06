@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Barlow_Condensed, Montserrat } from 'next/font/google';
+import { AvvisoCookie } from '@/components/AvvisoCookie';
 import { Intestazione } from '@/components/Intestazione';
 import { PiePagina } from '@/components/PiePagina';
 import { SITO } from '@/lib/sito';
@@ -30,6 +31,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           {children}
         </main>
         <PiePagina />
+        <AvvisoCookie />
       </body>
     </html>
   );

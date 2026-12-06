@@ -51,11 +51,24 @@ Vedi `.env.esempio`. Nessun valore va nel repo.
 | `NEXT_PUBLIC_SITE_URL` | indirizzo del sito, per canonical e sitemap (es. `https://titanpulse.news`) |
 | `SUPABASE_URL`, `SUPABASE_ANON_KEY` | barra live; senza queste la barra mostra solo orari e risultati finali |
 | `FANTATITANO_RAW_BASE` | facoltativa, per leggere i dati da un altro ramo |
+| `ADMIN_PASSWORD` | password della sezione `/admin`; senza, la sezione non esiste (404) |
+| `ADMIN_UTENTE` | facoltativa, nome utente di `/admin` (se manca: `admin`) |
+
+## Sezione admin
+
+`/admin` è il quadro della redazione, in sola lettura: articoli programmati e bozze, articoli da ricontrollare (lunghezza, foto fuori posto), rubriche uscite e mai uscite, stato dei dati di calcio, futsal e barra live, link alle pull request.
+
+- È protetta da utente e password (`proxy.ts`). La password sta solo nella variabile `ADMIN_PASSWORD` su Vercel: senza, `/admin` risponde 404.
+- Non è nella sitemap e i motori di ricerca non la indicizzano.
+
+## Avviso cookie
+
+Alla prima visita compare un avviso in basso (`components/AvvisoCookie.tsx`). Il sito non usa cookie di profilazione, pubblicità o statistiche, quindi l'avviso informa e basta: «Ho capito» lo chiude e il browser lo ricorda in `localStorage`. Se un giorno si aggiungono strumenti che richiedono consenso, l'avviso va rifatto con «Accetta» e «Rifiuta» e la costante `VERSIONE` va cambiata, così ricompare a tutti.
 
 ## Struttura
 
 ```
-app/                pagine (homepage, notizie, calcio, futsal, altri-sport, rubriche, live, info, api/live)
+app/                pagine (homepage, notizie, calcio, futsal, altri-sport, rubriche, live, info, admin, api/live)
 components/         blocchi grafici (barra live, card, risultati, classifica, box FantaTitano, footer)
 content/articoli/   articoli MDX
 content/rubriche.ts le otto rubriche fisse
