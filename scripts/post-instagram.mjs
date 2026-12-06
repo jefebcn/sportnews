@@ -84,8 +84,8 @@ body{width:1080px;height:1350px;position:relative;overflow:hidden;font-family:M;
 .barra{border:6px solid ${AZZURRO};background:${NAVY};display:flex;align-items:center;justify-content:space-between;gap:12px;padding:26px 34px;color:#fff}
 .barra b{font:800 50px/1 B;text-transform:uppercase;width:290px}
 .ris{font:900 200px/1 B;white-space:nowrap}
-.simbolo{position:absolute;left:50%;top:250px;transform:translateX(-50%);width:440px;height:440px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 10px rgba(46,168,255,.25)}
-.simbolo img{width:380px}
+.simbolo{position:absolute;left:50%;top:250px;transform:translateX(-50%);width:440px;height:440px;border-radius:50%;overflow:hidden;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 10px ${LIME},0 0 0 26px rgba(200,255,46,.18),0 0 60px 30px rgba(46,168,255,.25)}
+.simbolo img{width:330px;height:330px;object-fit:contain}
 </style></head><body>
 ${g.foto ? (g.intera ? `<img class="foto dietro" src="${dato(pubblico(g.foto))}"><img class="davanti" src="${dato(pubblico(g.foto))}">` : `<img class="foto" src="${dato(pubblico(g.foto))}">`) : ''}
 <div class="sopra"></div><div class="sotto"></div>${simbolo}
