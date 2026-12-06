@@ -11,6 +11,7 @@
     "test": "node scripts/controlla-testi.mjs && vitest run && tsc --noEmit"
   },
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
     "acorn": "8.19.0",
     "gray-matter": "4.0.3",
     "next": "16.5.0",
