@@ -18,7 +18,10 @@ const RADICE = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..
 const VISTE = path.join(RADICE, 'content', 'fonti-viste.json');
 const AGENTE = 'Mozilla/5.0 (compatible; TitanPulse/1.0; redazione)';
 
-/** Le fonti, con la regola per tenere solo lo sport di San Marino. */
+/**
+ * Le fonti, con la regola per tenere solo lo sport di San Marino (scelte da Alex, 06/12):
+ * RTV, GiornaleSM, Libertas e CONS per tutti gli sport; FSGC solo per calcio e futsal.
+ */
 export const FONTI = [
   {
     id: 'smrtv',
@@ -52,6 +55,7 @@ export const FONTI = [
   {
     id: 'fsgc',
     nome: 'FSGC',
+    // solo calcio e futsal
     url: 'https://www.fsgc.sm/it/news',
     tipo: 'fsgc',
     tieni: () => true,

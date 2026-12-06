@@ -31,7 +31,10 @@ Nessuno, oltre ad Alex, tocca Vercel, le variabili d'ambiente o le chiavi.
 
 ## Le fonti
 
-`node scripts/fonti.mjs` elenca le notizie nuove sullo sport di San Marino. Le prende da San Marino RTV, GiornaleSM, Libertas, Comitato Olimpico (CONS) e dal sito della federazione calcio (FSGC). Non scarica testi né foto: solo titolo, riassunto e indirizzo.
+`node scripts/fonti.mjs` elenca le notizie nuove sullo sport di San Marino. Non scarica testi né foto: solo titolo, riassunto e indirizzo. Le fonti (scelte da Alex, 06/12):
+
+- **tutti gli sport**: San Marino RTV, GiornaleSM, Libertas, Comitato Olimpico (CONS);
+- **solo calcio e futsal**: il sito della federazione calcio (FSGC).
 
 Una notizia di un'altra testata si può riprendere solo così:
 
