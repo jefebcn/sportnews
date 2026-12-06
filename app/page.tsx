@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ArticoloGrande, ElencoArticoli } from '@/components/Articoli';
 import { BarraLive } from '@/components/BarraLive';
+import { BannerGanzerli } from '@/components/BannerGanzerli';
 import { BoxFantaTitano } from '@/components/BoxFantaTitano';
 import { ClassificaBreve, notaClassifica, TabellaClassifica } from '@/components/Classifica';
 import { TabelloneGiornata } from '@/components/Partite';
@@ -78,6 +79,10 @@ export default async function Home() {
           <RubricheSettimana articoli={articoli} adesso={adesso} />
         </Sezione>
       ) : null}
+
+      <div className="contenitore mt-10 sm:mt-12">
+        <BannerGanzerli />
+      </div>
 
       {futsal ? (
         <Sezione id="futsal" titolo="Futsal" link="/futsal">
