@@ -47,12 +47,11 @@ export function leggiRighe(json: unknown, dimensione: string): Riga[] {
   return out.sort((a, b) => b.viste - a.viste);
 }
 
-/** Mezzanotte di oggi a Roma, come istante. */
-export function mezzanotteRoma(ora: Date): Date {
-  const parti = new Intl.DateTimeFormat('en-GB', {
-    timeZone: 'Europe/Rome', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23',
-  }).formatToParts(ora);
-  const p = (t: string) => Number(parti.find((x) => x.type === t)?.value);
-  const trascorsi = ((p('hour') * 60 + p('minute')) * 60 + p('second')) * 1000 + ora.getMilliseconds();
-  return new Date(ora.getTime() - trascorsi);
+/**
+ * Il giorno di oggi a Roma, come mezzanotte UTC di quella data. Vercel arrotonda le date al giorno (UTC):
+ * passare la mezzanotte di Roma (le 23 UTC del giorno prima) farebbe contare anche tutto ieri.
+ */
+export function giornoRoma(ora: Date): Date {
+  const data = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Rome', year: 'numeric', month: '2-digit', day: '2-digit' }).format(ora);
+  return new Date(`${data}T00:00:00.000Z`);
 }

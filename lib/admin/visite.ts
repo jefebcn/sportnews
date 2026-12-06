@@ -4,7 +4,7 @@
  * Progetto e team non sono segreti: si possono cambiare con VERCEL_ANALYTICS_PROJECT e VERCEL_ANALYTICS_TEAM.
  */
 import 'server-only';
-import { leggiConteggio, leggiRighe, mezzanotteRoma, type Conteggio, type Riga } from './visite-lettura';
+import { leggiConteggio, leggiRighe, giornoRoma, type Conteggio, type Riga } from './visite-lettura';
 
 const PROGETTO = process.env.VERCEL_ANALYTICS_PROJECT || 'prj_fZPMbj8DHlJoeoBNyvYASzMnkflN';
 const TEAM = process.env.VERCEL_ANALYTICS_TEAM || 'team_xMZfOG5axpM0rtuLqNhPcoMb';
@@ -39,10 +39,9 @@ async function chiedi(percorso: string, parametri: Record<string, string>, token
 export async function visite(): Promise<Visite> {
   const token = process.env.VERCEL_ANALYTICS_TOKEN;
   if (!token) return { stato: 'senza-token' };
-  const ora = new Date();
-  const fino = ora.toISOString();
   const da = (ms: number) => new Date(ms).toISOString();
-  const oggi = mezzanotteRoma(ora).getTime();
+  const oggi = giornoRoma(new Date()).getTime();
+  const fino = da(oggi + GIORNO);
   const mese = da(oggi - 29 * GIORNO);
   try {
     const [cOggi, cSettimana, cMese, pagine, provenienza, dispositivi] = await Promise.all([
