@@ -23,9 +23,9 @@ export function BannerGanzerli() {
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-8">
           <Image src={logo} alt="Fisioterapia Ganzerli" sizes="220px" className="h-auto w-[200px] shrink-0 sm:w-[220px]" />
           <div>
-            <p className="titolo text-2xl text-[#22914A] sm:text-3xl">Fisioterapia, osteopatia e riabilitazione</p>
+            <p className="titolo text-2xl text-[#22914A] sm:text-3xl">Fisioterapia, osteopatia e massaggi</p>
             <p className="mt-1 max-w-xl text-sm text-[#2F3B3B]/85">
-              A Borgo Maggiore, per il recupero dopo un infortunio e per stare bene ogni giorno.
+              A Borgo Maggiore: tecarterapia, laser, onde d'urto e le altre terapie per tornare in campo dopo un infortunio.
             </p>
           </div>
         </div>
