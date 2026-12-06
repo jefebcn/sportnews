@@ -26,7 +26,7 @@ import path from 'node:path';
 const RADICE = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const API = 'https://commons.wikimedia.org/w/api.php';
 // Wikimedia chiede un nome riconoscibile con un indirizzo di contatto
-const AGENTE = 'TitanPulse/1.0 (https://titan-pulse-inky.vercel.app; redazione) foto-commons';
+const AGENTE = 'TitanPulse/1.0 (https://titanpulse.site; redazione) foto-commons';
 
 /** Da dove partire. Le sottocategorie si visitano fino a due livelli. */
 export const CATEGORIE = [

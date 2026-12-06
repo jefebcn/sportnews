@@ -1,6 +1,6 @@
 # Titan Pulse
 
-Portale di notizie sportive su San Marino (titanpulse.news), testata indipendente. Per chi scrive: `REDAZIONE.md`.
+Portale di notizie sportive su San Marino (titanpulse.site), testata indipendente. Per chi scrive: `REDAZIONE.md`.
 Next.js (App Router) + TypeScript + Tailwind. Gli articoli sono file MDX nel repo, senza CMS.
 
 ## Avvio in locale
@@ -48,7 +48,7 @@ Vedi `.env.esempio`. Nessun valore va nel repo.
 
 | Variabile | A cosa serve |
 |---|---|
-| `NEXT_PUBLIC_SITE_URL` | indirizzo del sito, per canonical e sitemap (es. `https://titanpulse.news`) |
+| `NEXT_PUBLIC_SITE_URL` | indirizzo del sito, per canonical e sitemap (es. `https://titanpulse.site`) |
 | `SUPABASE_URL`, `SUPABASE_ANON_KEY` | barra live; senza queste la barra mostra solo orari e risultati finali |
 | `FANTATITANO_RAW_BASE` | facoltativa, per leggere i dati da un altro ramo |
 | `ADMIN_PASSWORD` | password della sezione `/admin`; senza, la sezione non esiste (404) |
