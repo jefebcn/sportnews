@@ -1,0 +1,99 @@
+#!/usr/bin/env node
+/**
+ * Le grafiche dei post Instagram (1080×1350), dai modelli della redazione.
+ * Ogni post è un file in content/social/: in testa la grafica, sotto la didascalia.
+ * L'immagine esce in public/social/<nome>.png, così ha un indirizzo pubblico per Buffer.
+ *
+ *   node scripts/post-instagram.mjs content/social/01-presentazione.md [altri…]
+ *
+ * Serve Playwright (già presente nell'ambiente di lavoro). Il logo è quello di public/brand,
+ * mai ridisegnato. Lime solo per FINALE, MVP, citazioni e tennis (regola dei social, Andrea 06/12).
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { createRequire } from 'node:module';
+import matter from 'gray-matter';
+
+const RADICE = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const richiedi = createRequire(import.meta.url);
+const NAVY = '#0A1430', AZZURRO = '#2EA8FF', LIME = '#C8FF2E';
+const SPORT = { futsal: '#FF4B2B', basket: '#FF9F1C', ciclismo: '#FFD23F', motori: '#B8C2D6', tennis: LIME, multisport: '#FFD23F' };
+
+const dato = (p) => {
+  const est = path.extname(p).slice(1).replace('jpg', 'jpeg');
+  const tipo = est === 'woff2' ? 'font/woff2' : `image/${est}`;
+  return `data:${tipo};base64,${fs.readFileSync(p).toString('base64')}`;
+};
+const font = (pacchetto, file) => dato(path.join(RADICE, 'node_modules/@fontsource', pacchetto, 'files', file));
+const pubblico = (p) => path.join(RADICE, 'public', p.replace(/^\//, ''));
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+
+export function pagina(g) {
+  if (g.foto && !g.fotografo) throw new Error('foto senza fotografo: il credito «© FSGC / Nome» è obbligatorio');
+  const accento = g.accento === 'lime' ? LIME : AZZURRO;
+  const righe = (g.titolo ?? []).map((r) => {
+    const colore = r.startsWith('*') ? accento : '#fff';
+    return `<div style="color:${colore}">${esc(r.replace(/^\*/, ''))}</div>`;
+  }).join('');
+  const sport = g.sport && SPORT[g.sport] ? `<div class="sport"><i style="background:${SPORT[g.sport]}"></i>${esc(g.sport)}</div>` : '';
+  const finale = g.finale
+    ? `<div class="finale"><span class="etichetta">FINALE</span><div class="barra"><b>${esc(g.finale.casa)}</b><span class="ris">${g.finale.gc} : ${g.finale.go}</span><b>${esc(g.finale.ospite)}</b></div></div>`
+    : '';
+  const virgolette = g.citazione ? `<div class="virg">“</div>` : '';
+  const freccia = g.carosello ? `<div class="freccia">⟶</div>` : '';
+  const simbolo = !g.foto && g.simbolo ? `<div class="simbolo"><img src="${dato(pubblico('brand/simbolo.png'))}"></div>` : '';
+  return `<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:B;font-weight:900;src:url(${font('barlow-condensed', 'barlow-condensed-latin-900-normal.woff2')})}
+@font-face{font-family:B;font-weight:800;src:url(${font('barlow-condensed', 'barlow-condensed-latin-800-normal.woff2')})}
+@font-face{font-family:M;font-weight:500;src:url(${font('montserrat', 'montserrat-latin-500-normal.woff2')})}
+@font-face{font-family:M;font-weight:700;src:url(${font('montserrat', 'montserrat-latin-700-normal.woff2')})}
+*{margin:0;box-sizing:border-box}
+body{width:1080px;height:1350px;position:relative;overflow:hidden;font-family:M;background:radial-gradient(ellipse at 45% 32%,#3b4a70,#16203d 62%,${NAVY})}
+.foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:${g.centro ?? '50% 50%'}}
+.sopra{position:absolute;left:0;right:0;top:0;height:300px;background:linear-gradient(rgba(8,13,28,.55),rgba(8,13,28,0))}
+.sotto{position:absolute;left:0;right:0;bottom:0;height:${g.finale ? 62 : 56}%;background:linear-gradient(rgba(8,13,28,0),rgba(8,13,28,.82) 45%,rgba(8,13,28,.97))}
+.logo{position:absolute;left:52px;top:52px;height:86px}
+.credito{position:absolute;left:56px;top:148px;color:rgba(255,255,255,.88);font-size:22px;font-weight:500}
+.sport{position:absolute;right:52px;top:72px;color:#fff;font:700 30px M;letter-spacing:2px;text-transform:uppercase;display:flex;align-items:center;gap:16px}
+.sport i{width:24px;height:24px;border-radius:50%}
+.titolo{position:absolute;left:40px;right:40px;white-space:nowrap;bottom:${g.finale ? 340 : 96}px;text-align:center;font:900 ${g.corpo ?? 168}px/.95 B;text-transform:uppercase}
+.virg{font:900 230px/1 B;color:${LIME};text-align:center;height:120px;margin-bottom:10px}
+.freccia{position:absolute;right:52px;bottom:40px;color:${LIME};font:700 96px/1 M}
+.finale{position:absolute;left:52px;right:52px;bottom:96px;text-align:center}
+.etichetta{display:inline-block;background:${LIME};color:${NAVY};font:900 44px/1 B;letter-spacing:5px;padding:12px 48px 10px}
+.barra{border:6px solid ${AZZURRO};background:${NAVY};display:flex;align-items:center;justify-content:space-between;gap:12px;padding:26px 34px;color:#fff}
+.barra b{font:800 50px/1 B;text-transform:uppercase;width:290px}
+.ris{font:900 200px/1 B;white-space:nowrap}
+.simbolo{position:absolute;left:50%;top:250px;transform:translateX(-50%);width:440px;height:440px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 10px rgba(46,168,255,.25)}
+.simbolo img{width:380px}
+</style></head><body>
+${g.foto ? `<img class="foto" src="${dato(pubblico(g.foto))}">` : ''}
+<div class="sopra"></div><div class="sotto"></div>${simbolo}
+<img class="logo" src="${dato(pubblico('brand/logo-scuro.webp'))}">
+${g.foto ? `<div class="credito">© FSGC / ${esc(g.fotografo)}</div>` : ''}
+${sport}<div class="titolo">${virgolette}${righe}</div>${finale}${freccia}
+</body></html>`;
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  const { chromium } = richiedi('playwright');
+  const browser = await chromium.launch();
+  const p = await browser.newPage({ viewport: { width: 1080, height: 1350 } });
+  for (const file of process.argv.slice(2)) {
+    const { data } = matter(fs.readFileSync(file, 'utf8'));
+    await p.setContent(pagina(data), { waitUntil: 'load' });
+    await p.evaluate(() => document.fonts.ready);
+    // il titolo resta su una riga per voce: se una riga è troppo larga, il corpo scende
+    await p.evaluate(() => {
+      const t = document.querySelector('.titolo');
+      const righe = [...t.querySelectorAll(':scope > div:not(.virg)')];
+      let corpo = parseFloat(getComputedStyle(t).fontSize);
+      const larga = () => Math.max(...righe.map((r) => { r.style.display = 'inline-block'; const w = r.offsetWidth; r.style.display = ''; return w; }));
+      while (righe.length && larga() > 980 && corpo > 60) t.style.fontSize = `${(corpo -= 4)}px`;
+    });
+    const uscita = path.join(RADICE, 'public/social', `${path.basename(file, '.md')}.png`);
+    await p.screenshot({ path: uscita });
+    console.log(`${path.relative(RADICE, uscita)}`);
+  }
+  await browser.close();
+}

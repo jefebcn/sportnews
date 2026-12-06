@@ -94,3 +94,22 @@ Ogni mattina una sessione automatica di Claude prepara le bozze dalle fonti e ap
 10. Non fa mai push su `main` e non fa mai merge: decide Alex.
 
 Se non ci sono notizie nuove, non apre nessuna pull request.
+
+## Instagram
+
+Il profilo ufficiale è @titanpulsesport. I post si preparano in `content/social/`: un file per post, in testa la grafica e sotto la didascalia. La grafica (1080×1350) si fa con
+
+```
+node scripts/post-instagram.mjs content/social/<nome>.md
+```
+
+ed esce in `public/social/<nome>.png`. Una volta online ha un indirizzo pubblico, che serve a Buffer.
+
+- Struttura dei modelli della redazione: foto a tutto schermo, logo in alto a sinistra con il credito «© FSGC / Nome fotografo» sotto, sfumatura navy in basso e titolo su 2 righe (seconda riga in azzurro).
+- Etichetta dello sport in alto a destra, solo se non è calcio.
+- Lime nelle grafiche social solo per FINALE, MVP, citazioni e tennis (Andrea, 06/12).
+- Il viola di FantaTitano non entra mai nelle grafiche.
+- Le foto seguono le stesse regole del sito.
+- Didascalia: titolo, poi 1-3 righe di fatti, poi «📸 © FSGC / Nome fotografo» e gli hashtag. Al massimo 1-2 emoji, niente inviti a commentare o taggare.
+- Le citazioni sono parole vere, con chi le ha dette e dove.
+- Su Buffer i post si creano come bozza: la pubblicazione la decide la redazione.
