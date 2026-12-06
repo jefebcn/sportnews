@@ -96,8 +96,10 @@ export function BarraLiveClient({ voci }: { voci: VoceBarra[] }) {
           const finita = v.golCasa !== null || l?.stato === 'finished';
           const giocando = !finita && l?.stato === 'live';
           const gol = giocando && golRecenti.has(chiaveLive(v));
-          const gc = v.golCasa ?? l?.gc ?? null;
-          const go = v.golOspite ?? l?.go ?? null;
+          // una partita non ancora iniziata mostra l'orario, anche se la fonte scrive 0-0
+          const vivo = l && l.stato !== 'scheduled' ? l : undefined;
+          const gc = v.golCasa ?? vivo?.gc ?? null;
+          const go = v.golOspite ?? vivo?.go ?? null;
           return (
             <div
               key={v.chiave}
