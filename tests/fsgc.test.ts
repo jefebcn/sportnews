@@ -92,6 +92,14 @@ describe('tempo di gioco dalla pagina partita', () => {
     expect(tempoDiGioco(`<li>Fine Secondo Tempo 90'+3'</li>`)).toBe('FINE');
     expect(tempoDiGioco('<p>nulla</p>')).toBe(null);
   });
+
+  it('pagina vera di una partita in corso (06/12, 1° tempo): le traduzioni stanno in «var lang»', () => {
+    const vera = `<td colspan="3" class="text-center py-3"><i class="fa-solid fa-stopwatch me-2"></i>
+      <span>Inizio Primo Tempo
+      <small class="text-tertiary ms-2">0&#039;</small></span></td>
+      <script>var lang = {"first_half_start":"Inizio Primo Tempo","first_half_end":"Fine Primo Tempo","second_half_start":"Inizio Secondo Tempo","second_half_end":"Fine Secondo Tempo"};</script>`;
+    expect(tempoDiGioco(vera)).toBe('1T');
+  });
 });
 
 import { statoDa, unisciLive, type PartitaLive } from '@/lib/dati/live';

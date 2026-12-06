@@ -182,7 +182,8 @@ export function partiteLiveFsgc(html: string): LiveFsgc[] {
 
 /** Il tempo di gioco dalla cronaca della pagina partita («Inizio Secondo Tempo 45'», …). */
 export function tempoDiGioco(html: string): '1T' | 'INT' | '2T' | 'FINE' | null {
-  const t = testo(html.replace(/var translations\s*=\s*\{[\s\S]*?\};/g, ''));
+  // gli script della pagina contengono le traduzioni di tutte le fasi («Fine Secondo Tempo», …): si leggono solo i tag della cronaca
+  const t = testo(html.replace(/<script\b[\s\S]*?<\/script>/gi, '').replace(/var (?:translations|lang)\s*=\s*\{[\s\S]*?\};/g, ''));
   const c = (s: string) => t.includes(s);
   if (c('Fine Secondo Tempo')) return 'FINE';
   if (c('Inizio Secondo Tempo')) return '2T';
