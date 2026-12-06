@@ -2,7 +2,6 @@
 formato: citazione
 foto: /foto/2026/pennarossa-mema.jpg
 fotografo: Onofri
-centro: 8% 30%
 citazione: true
 accento: lime
 corpo: 150

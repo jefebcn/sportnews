@@ -2,7 +2,6 @@
 formato: finale
 foto: /foto/2026/lafiorita-gioia.jpg
 fotografo: Montanari
-centro: 45% 50%
 finale: { casa: "La Fiorita", gc: 2, go: 1, ospite: "Tre Fiori" }
 ---
 La Fiorita-Tre Fiori 2-1

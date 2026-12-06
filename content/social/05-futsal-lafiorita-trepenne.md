@@ -2,7 +2,6 @@
 formato: futsal
 foto: /foto/2026/futsal-lafiorita-squadra.jpg
 fotografo: Onofri
-centro: 40% 50%
 sport: futsal
 titolo: ["La Fiorita", "*contro Tre Penne"]
 ---

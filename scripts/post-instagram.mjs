@@ -28,7 +28,24 @@ const font = (pacchetto, file) => dato(path.join(RADICE, 'node_modules/@fontsour
 const pubblico = (p) => path.join(RADICE, 'public', p.replace(/^\//, ''));
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
+/** larghezza e altezza di un JPEG o PNG, senza dipendenze */
+export function misure(file) {
+  const b = fs.readFileSync(file);
+  if (b[0] === 0x89) return { w: b.readUInt32BE(16), h: b.readUInt32BE(20) };
+  for (let i = 2; i < b.length; ) {
+    const m = b[i + 1], l = b.readUInt16BE(i + 2);
+    if (m >= 0xc0 && m <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(m)) return { h: b.readUInt16BE(i + 5), w: b.readUInt16BE(i + 7) };
+    i += 2 + l;
+  }
+  return null;
+}
+
 export function pagina(g) {
+  if (g.foto && g.intera === undefined) {
+    // una foto orizzontale ingrandita fino a 1350 px di altezza perde qualità e taglia le persone ai lati
+    const m = misure(pubblico(g.foto));
+    g = { ...g, intera: Boolean(m && m.w > m.h) };
+  }
   if (g.foto && !g.fotografo) throw new Error('foto senza fotografo: il credito «© FSGC / Nome» è obbligatorio');
   const accento = g.accento === 'lime' ? LIME : AZZURRO;
   const righe = (g.titolo ?? []).map((r) => {
@@ -50,6 +67,9 @@ export function pagina(g) {
 *{margin:0;box-sizing:border-box}
 body{width:1080px;height:1350px;position:relative;overflow:hidden;font-family:M;background:radial-gradient(ellipse at 45% 32%,#3b4a70,#16203d 62%,${NAVY})}
 .foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:${g.centro ?? '50% 50%'}}
+/* foto orizzontale: dietro la stessa foto sfocata a tutto schermo, davanti la foto intera e nitida, non ingrandita */
+.foto.dietro{filter:blur(28px) brightness(.5) saturate(1.1);transform:scale(1.15)}
+.davanti{position:absolute;left:0;top:${g.finale ? 200 : 210}px;width:1080px;-webkit-mask-image:linear-gradient(transparent 0,#000 7%,#000 80%,transparent 100%);mask-image:linear-gradient(transparent 0,#000 7%,#000 80%,transparent 100%)}
 .sopra{position:absolute;left:0;right:0;top:0;height:300px;background:linear-gradient(rgba(8,13,28,.55),rgba(8,13,28,0))}
 .sotto{position:absolute;left:0;right:0;bottom:0;height:${g.finale ? 62 : 56}%;background:linear-gradient(rgba(8,13,28,0),rgba(8,13,28,.82) 45%,rgba(8,13,28,.97))}
 .logo{position:absolute;left:52px;top:52px;height:86px}
@@ -67,7 +87,7 @@ body{width:1080px;height:1350px;position:relative;overflow:hidden;font-family:M;
 .simbolo{position:absolute;left:50%;top:250px;transform:translateX(-50%);width:440px;height:440px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 10px rgba(46,168,255,.25)}
 .simbolo img{width:380px}
 </style></head><body>
-${g.foto ? `<img class="foto" src="${dato(pubblico(g.foto))}">` : ''}
+${g.foto ? (g.intera ? `<img class="foto dietro" src="${dato(pubblico(g.foto))}"><img class="davanti" src="${dato(pubblico(g.foto))}">` : `<img class="foto" src="${dato(pubblico(g.foto))}">`) : ''}
 <div class="sopra"></div><div class="sotto"></div>${simbolo}
 <img class="logo" src="${dato(pubblico('brand/logo-scuro.webp'))}">
 ${g.foto ? `<div class="credito">© FSGC / ${esc(g.fotografo)}</div>` : ''}

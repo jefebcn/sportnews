@@ -2,7 +2,6 @@
 formato: notizia
 foto: /foto/2026/nazionale-femminile-terenzi.jpg
 fotografo: Pruccoli
-centro: 22% 50%
 titolo: ["Le Titane", "*fanno la storia"]
 ---
 Le Titane fanno la storia

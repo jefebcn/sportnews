@@ -109,7 +109,7 @@ ed esce in `public/social/<nome>.png`. Una volta online ha un indirizzo pubblico
 - Etichetta dello sport in alto a destra, solo se non è calcio.
 - Lime nelle grafiche social solo per FINALE, MVP, citazioni e tennis (Andrea, 06/12).
 - Il viola di FantaTitano non entra mai nelle grafiche.
-- Le foto seguono le stesse regole del sito.
+- Le foto seguono le stesse regole del sito. Le persone stanno al centro dell'immagine e la foto non si ingrandisce. Per una foto orizzontale lo script la mette intera e nitida, a tutta larghezza, con dietro la stessa foto sfocata (Andrea, 06/12).
 - Didascalia: titolo, poi 1-3 righe di fatti, poi «📸 © FSGC / Nome fotografo» e gli hashtag. Al massimo 1-2 emoji, niente inviti a commentare o taggare.
 - Le citazioni sono parole vere, con chi le ha dette e dove.
 - Su Buffer i post si creano come bozza: la pubblicazione la decide la redazione.
