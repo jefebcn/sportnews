@@ -15,8 +15,10 @@ export function BoxFantaTitano({
   return (
     <aside className="relative overflow-hidden rounded-lg bg-fantatitano px-6 py-8 text-white sm:px-10">
       {/* le Torri dell'app FantaTitano (media/sfondo-titano.jpg), sotto un velo viola perché il testo si legga */}
-      <Image src={titano} alt="" aria-hidden fill sizes="(min-width: 1024px) 1100px, 100vw" className="pointer-events-none object-cover object-[70%_60%]" />
-      <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-fantatitano via-fantatitano/90 to-fantatitano/55" />
+      <div aria-hidden className="pointer-events-none absolute inset-y-0 right-0 w-full sm:w-[62%]">
+        <Image src={titano} alt="" fill sizes="(min-width: 640px) 700px, 100vw" className="object-cover object-[70%_60%] sm:object-[45%_30%]" />
+      </div>
+      <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-fantatitano via-fantatitano/90 to-fantatitano/55 sm:from-40% sm:via-fantatitano/70 sm:via-60% sm:to-fantatitano/35" />
       {/* TITO, la mascotte di FantaTitano (media/tito/saluta.webp del repo FantaTitano, non ridisegnato) */}
       <Image
         src={tito}
