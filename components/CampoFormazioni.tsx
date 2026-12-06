@@ -1,0 +1,136 @@
+import type { Giocatore, RigaCronaca } from '@/lib/dati/fsgc-partita';
+import { lineeDa, segniDa, testoSu, type Segni } from '@/lib/dati/schieramento';
+import { nomeSquadra } from './Squadra';
+
+type Lato = { id: string; nome: string; colore: string };
+
+/** Un titolare sul campo: cerchio nel colore della squadra con il numero, sotto il nome. */
+function Pedina({ g, colore, segni }: { g: Giocatore; colore: string; segni?: Segni }) {
+  const s = segni;
+  const descrizione = [
+    g.capitano ? 'capitano' : '',
+    s?.gol ? `${s.gol} gol` : '',
+    s?.autogol ? 'autogol' : '',
+    s?.giallo ? 'ammonito' : '',
+    s?.rosso ? 'espulso' : '',
+    s?.uscito ? `sostituito al ${s.uscito}` : '',
+  ].filter(Boolean);
+  return (
+    <li className="flex w-[19%] min-w-0 max-w-[88px] flex-col items-center text-center">
+      <span className="relative">
+        <span
+          className="numero flex h-8 w-8 items-center justify-center rounded-full text-[15px] shadow-[0_1px_3px_rgba(0,0,0,0.35)] ring-2 ring-white sm:h-10 sm:w-10 sm:text-lg"
+          style={{ backgroundColor: colore, color: testoSu(colore) }}
+        >
+          {g.numero ?? ''}
+        </span>
+        {g.capitano ? (
+          <span aria-hidden className="absolute -bottom-1 -left-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-notte text-[9px] font-bold text-white ring-1 ring-white">
+            C
+          </span>
+        ) : null}
+        {s?.giallo || s?.rosso ? (
+          <span aria-hidden className={`absolute -left-1.5 -top-1 h-3.5 w-2.5 rounded-[2px] ring-1 ring-white ${s.rosso ? 'bg-[#D92D20]' : 'bg-[#F5C518]'}`} />
+        ) : null}
+        {s?.gol || s?.autogol ? (
+          <span aria-hidden className="absolute -right-2.5 -top-2 flex items-center rounded-full bg-white px-0.5 text-[10px] leading-4 shadow">
+            ⚽{(s.gol || 0) + (s.autogol || 0) > 1 ? <span className="font-bold text-notte">{(s.gol || 0) + (s.autogol || 0)}</span> : null}
+            {s.autogol ? <span className="pl-0.5 font-bold text-[#D92D20]">AG</span> : null}
+          </span>
+        ) : null}
+      </span>
+      <span className="mt-1 w-full text-[11px] font-semibold leading-tight text-white [overflow-wrap:anywhere] [text-shadow:0_1px_2px_rgba(0,0,0,0.5)] sm:text-xs">
+        {g.nome}
+        {descrizione.length ? <span className="sr-only"> ({descrizione.join(', ')})</span> : null}
+      </span>
+      {s?.uscito ? (
+        <span aria-hidden className="mt-0.5 rounded-full bg-white/90 px-1.5 text-[10px] font-bold leading-4 text-[#B42318]">
+          ↓ {s.uscito}
+        </span>
+      ) : null}
+    </li>
+  );
+}
+
+function Riga({ giocatori, colore, segni }: { giocatori: Giocatore[]; colore: string; segni: Map<string, Segni> }) {
+  return (
+    <ul className="flex items-start justify-around gap-0.5 px-1">
+      {giocatori.map((g, i) => (
+        <Pedina key={`${g.nome}-${i}`} g={g} colore={colore} segni={segni.get(g.nome)} />
+      ))}
+    </ul>
+  );
+}
+
+/** Metà campo di una squadra: dal portiere verso il centro (casa in alto, ospiti in basso). */
+function Meta({ titolari, l, cronaca, lato }: { titolari: Giocatore[]; l: Lato; cronaca: RigaCronaca[]; lato: 'casa' | 'ospite' }) {
+  const { portieri, linee } = lineeDa(titolari);
+  const segni = segniDa(cronaca, lato);
+  const righe = [portieri, ...linee];
+  const ordine = lato === 'casa' ? righe : [...righe].reverse();
+  return (
+    <div className={`relative flex flex-1 flex-col justify-around gap-3 ${lato === 'casa' ? 'pb-4 pt-3' : 'pb-3 pt-4'}`}>
+      {ordine.map((r, i) => (
+        <Riga key={i} giocatori={r} colore={l.colore} segni={segni} />
+      ))}
+    </div>
+  );
+}
+
+function Intestazione({ l, modulo }: { l: Lato; modulo: string | null }) {
+  return (
+    <div className="flex items-center justify-between gap-3 px-3 py-2.5">
+      <p className="flex min-w-0 items-center gap-2 font-bold text-notte">
+        <span aria-hidden className="h-3 w-3 shrink-0 rounded-full ring-1 ring-notte/15" style={{ backgroundColor: l.colore }} />
+        <span className="min-w-0 [overflow-wrap:anywhere]">{nomeSquadra(l.nome)}</span>
+      </p>
+      {modulo ? <span className="numero shrink-0 text-xl text-profondo">{modulo}</span> : null}
+    </div>
+  );
+}
+
+/**
+ * I titolari sul campo, come nelle app di risultati. Le linee seguono il ruolo registrato dalla
+ * federazione: è uno schieramento per ruoli, non il modulo ufficiale (che la federazione non pubblica).
+ */
+export function CampoFormazioni({
+  casa,
+  ospite,
+  titolari,
+  cronaca,
+}: {
+  casa: Lato;
+  ospite: Lato;
+  titolari: { casa: Giocatore[]; ospite: Giocatore[] };
+  cronaca: RigaCronaca[];
+}) {
+  const mCasa = lineeDa(titolari.casa).modulo;
+  const mOspite = lineeDa(titolari.ospite).modulo;
+  return (
+    <figure className="scheda overflow-hidden">
+      <Intestazione l={casa} modulo={mCasa} />
+      <div
+        className="relative mx-auto flex min-h-[620px] flex-col overflow-hidden sm:min-h-[720px]"
+        style={{ background: 'repeating-linear-gradient(180deg, #2f7d4b 0 48px, #2a7344 48px 96px)' }}
+        role="img"
+        aria-label={`Schieramento per ruoli: ${casa.nome}${mCasa ? ` ${mCasa}` : ''} contro ${ospite.nome}${mOspite ? ` ${mOspite}` : ''}`}
+      >
+        {/* linee del campo */}
+        <div aria-hidden className="pointer-events-none absolute inset-2 rounded-sm border-2 border-white/40" />
+        <div aria-hidden className="pointer-events-none absolute inset-x-2 top-1/2 border-t-2 border-white/40" />
+        <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 h-24 w-24 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white/40" />
+        <div aria-hidden className="pointer-events-none absolute left-1/2 top-2 h-16 w-1/2 -translate-x-1/2 border-2 border-t-0 border-white/40" />
+        <div aria-hidden className="pointer-events-none absolute bottom-2 left-1/2 h-16 w-1/2 -translate-x-1/2 border-2 border-b-0 border-white/40" />
+        <div className="relative flex flex-1 flex-col">
+          <Meta titolari={titolari.casa} l={casa} cronaca={cronaca} lato="casa" />
+          <Meta titolari={titolari.ospite} l={ospite} cronaca={cronaca} lato="ospite" />
+        </div>
+      </div>
+      <Intestazione l={ospite} modulo={mOspite} />
+      <figcaption className="border-t border-notte/10 px-3 py-2 text-xs leading-relaxed text-grigio">
+        Schieramento per ruoli: le linee seguono il ruolo con cui la federazione registra ogni giocatore, non il modulo ufficiale, che
+        non viene pubblicato.
+      </figcaption>
+    </figure>
+  );
+}

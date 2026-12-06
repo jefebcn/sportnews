@@ -7,6 +7,7 @@ import { tempoDaCronaca, type Giocatore, type RigaCronaca, type SchedaPartita, t
 import { chiavePartita, giocata, golDellaPartita, type Partita, type SportDati } from '@/lib/dati/modello';
 import { dataLunga, ora } from '@/lib/formato';
 import { ArticoloRiga } from './Articoli';
+import { CampoFormazioni } from './CampoFormazioni';
 import { AggiornaPagina } from './AggiornaPagina';
 import { SchedeTab } from './SchedeTab';
 import { nomeSquadra } from './Squadra';
@@ -126,7 +127,8 @@ function Formazioni({ s, casa, ospite }: { s: SchedaPartita; casa: Lato; ospite:
   }
   return (
     <div className="space-y-4">
-      <div className="scheda grid grid-cols-2 gap-3 px-4 py-3 text-sm">
+      <CampoFormazioni casa={casa} ospite={ospite} titolari={f.titolari} cronaca={s.cronaca} />
+      <div className="scheda grid grid-cols-2 gap-3 px-4 py-3 text-sm" aria-label="Allenatori">
         {[
           { l: casa, a: f.allenatori.casa, destra: false },
           { l: ospite, a: f.allenatori.ospite, destra: true },
@@ -140,7 +142,6 @@ function Formazioni({ s, casa, ospite }: { s: SchedaPartita; casa: Lato; ospite:
           </div>
         ))}
       </div>
-      <ElencoGiocatori titolo="Titolari" casa={f.titolari.casa} ospite={f.titolari.ospite} />
       <ElencoGiocatori titolo="Panchina" casa={f.panchina.casa} ospite={f.panchina.ospite} />
     </div>
   );
