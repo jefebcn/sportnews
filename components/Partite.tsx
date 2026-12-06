@@ -1,6 +1,8 @@
 import type { DatiSport } from '@/lib/dati';
 import { giocata, type Partita } from '@/lib/dati/modello';
 import { giornoEOra, ora } from '@/lib/formato';
+import { PartitaInCorso } from './PartitaInCorso';
+import { RigaSquadra } from './RigaSquadra';
 import { Squadra } from './Squadra';
 
 const ETICHETTA_STATO = { rinviata: 'Rinviata', sospesa: 'Sospesa', annullata: 'Annullata', tavolino: 'A tavolino' } as const;
@@ -23,22 +25,14 @@ export function StatoPartita({ p, adesso = new Date() }: { p: Partita; adesso?: 
   return <span className="text-xs font-semibold text-grigio">{giornoEOra(p.inizio)}</span>;
 }
 
-function RigaSquadra({ nome, colore, gol, vince }: { nome: string; colore: string | null | undefined; gol: number | null; vince: boolean }) {
-  return (
-    <div className="flex items-center justify-between gap-3">
-      <Squadra nome={nome} colore={colore} grassetto={vince} className="text-[15px]" />
-      <span className={`numero w-6 text-right text-xl ${vince ? 'text-notte' : 'text-notte/60'}`}>{gol ?? ''}</span>
-    </div>
-  );
-}
-
 /** Una partita: stato a sinistra, le due squadre una sotto l'altra con i gol (si legge bene anche sul telefono). */
 export function RigaPartita({ d, p, adesso }: { d: DatiSport; p: Partita; adesso?: Date }) {
   const c = d.club.get(p.casa);
   const o = d.club.get(p.ospite);
   const fatta = giocata(p);
-  return (
-    <li className="grid grid-cols-[96px_1fr] items-center gap-3 py-3 sm:grid-cols-[120px_1fr]">
+  const oggi = !fatta && !p.stato && p.inizio && stessoGiorno(new Date(p.inizio), adesso ?? new Date());
+  const fissa = (
+    <>
       <div className="flex flex-col items-start gap-1">
         <StatoPartita p={p} adesso={adesso} />
         {p.nota ? <span className="line-clamp-2 text-[11px] leading-snug text-grigio">{p.nota}</span> : null}
@@ -48,6 +42,27 @@ export function RigaPartita({ d, p, adesso }: { d: DatiSport; p: Partita; adesso
         <RigaSquadra nome={c?.nome ?? p.casa} colore={c?.colore} gol={p.golCasa} vince={fatta && (p.golCasa as number) > (p.golOspite as number)} />
         <RigaSquadra nome={o?.nome ?? p.ospite} colore={o?.colore} gol={p.golOspite} vince={fatta && (p.golOspite as number) > (p.golCasa as number)} />
       </div>
+    </>
+  );
+  return (
+    // l'id permette di arrivare alla partita dalla barra live (/calcio/risultati/12#casa-ospite)
+    <li
+      id={`${p.casa}-${p.ospite}`}
+      className="-mx-2 grid scroll-mt-28 grid-cols-[96px_1fr] items-center gap-3 rounded-md px-2 py-3 target:bg-brand/10 target:ring-1 target:ring-brand/40 sm:grid-cols-[120px_1fr]"
+    >
+      {oggi ? (
+        <PartitaInCorso
+          sport={d.sport}
+          casa={p.casa}
+          ospite={p.ospite}
+          inizio={p.inizio as string}
+          lati={[{ nome: c?.nome ?? p.casa, colore: c?.colore }, { nome: o?.nome ?? p.ospite, colore: o?.colore }]}
+        >
+          {fissa}
+        </PartitaInCorso>
+      ) : (
+        fissa
+      )}
     </li>
   );
 }

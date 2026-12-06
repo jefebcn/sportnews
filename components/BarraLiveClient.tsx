@@ -101,9 +101,11 @@ export function BarraLiveClient({ voci }: { voci: VoceBarra[] }) {
           const gc = v.golCasa ?? vivo?.gc ?? null;
           const go = v.golOspite ?? vivo?.go ?? null;
           return (
-            <div
+            // link normale, non <Link>: così il browser evidenzia la partita di arrivo (:target)
+            <a
               key={v.chiave}
-              className={`flex shrink-0 items-center gap-3 rounded-md px-3 py-1.5 ${giocando ? 'bg-notte-3 ring-1 ring-lime/60' : 'bg-notte-3/70'}`}
+              href={`/${v.sport}/risultati/${v.giornata}#${v.casa}-${v.ospite}`}
+              className={`flex shrink-0 items-center gap-3 rounded-md px-3 py-1.5 text-white no-underline transition-colors hover:bg-notte-3 ${giocando ? 'bg-notte-3 ring-1 ring-lime/60 hover:ring-lime' : 'bg-notte-3/70 hover:ring-1 hover:ring-brand/60'}`}
             >
               {giocando ? (
                 <span aria-hidden className="punto-live" />
@@ -132,7 +134,7 @@ export function BarraLiveClient({ voci }: { voci: VoceBarra[] }) {
                   ) : null}
                 </span>
               ) : null}
-            </div>
+            </a>
           );
         })}
       </div>
