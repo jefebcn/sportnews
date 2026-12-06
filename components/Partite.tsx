@@ -3,6 +3,7 @@ import type { DatiSport } from '@/lib/dati';
 import { hrefPartita } from '@/lib/indirizzi';
 import { giocata, type Partita } from '@/lib/dati/modello';
 import { giornoEOra, ora } from '@/lib/formato';
+import { CentroLive } from './CentroLive';
 import { PartitaInCorso } from './PartitaInCorso';
 import { RigaSquadra } from './RigaSquadra';
 import { Squadra } from './Squadra';
@@ -112,11 +113,20 @@ function RigaTabellone({ d, p, adesso }: { d: DatiSport; p: Partita; adesso: Dat
   } else if (p.stato) {
     centro = <span className="text-[10px] font-bold uppercase tracking-wider text-grigio">{SIGLA_STATO[p.stato]}</span>;
   } else if (p.inizio) {
-    centro = (
+    const oggi = stessoGiorno(new Date(p.inizio), adesso);
+    const orario = (
       <span className="flex flex-col items-center leading-tight">
-        {!stessoGiorno(new Date(p.inizio), adesso) ? <span className="text-[10px] font-semibold uppercase text-grigio">{giornoCorto(p.inizio)}</span> : null}
+        {!oggi ? <span className="text-[10px] font-semibold uppercase text-grigio">{giornoCorto(p.inizio)}</span> : null}
         <span className="text-sm font-bold text-notte">{ora(p.inizio)}</span>
       </span>
+    );
+    // le partite di oggi, durante la gara, mostrano il punteggio in diretta e «Live»
+    centro = oggi ? (
+      <CentroLive sport={d.sport} casa={p.casa} ospite={p.ospite} inizio={p.inizio}>
+        {orario}
+      </CentroLive>
+    ) : (
+      orario
     );
   } else {
     centro = <span className="text-xs text-grigio">-</span>;
