@@ -64,6 +64,7 @@ export default async function PaginaArticolo({ params }: Props) {
     headline: a.titolo,
     description: a.sommario,
     datePublished: a.data.toISOString(),
+    dateModified: (a.correzioni.at(-1)?.data ?? a.data).toISOString(),
     author: { '@type': 'Organization', name: a.autore },
     publisher: { '@type': 'Organization', name: SITO.nome },
     image: a.foto ? [`${SITO.url}${a.foto.file}`] : undefined,
@@ -102,6 +103,16 @@ export default async function PaginaArticolo({ params }: Props) {
         <div className="prosa mt-6">
           <MDXRemote source={a.corpo} components={componenti} options={{ blockJS: true, blockDangerousJS: true }} />
         </div>
+
+        {a.correzioni.length ? (
+          <aside className="mt-8 rounded-md border-l-4 border-brand bg-white px-4 py-3 text-sm" aria-label="Correzioni">
+            {a.correzioni.map((c, i) => (
+              <p key={i} className="my-1">
+                <strong className="text-notte">Correzione del <time dateTime={c.data.toISOString()}>{dataLunga(c.data)}</time>:</strong> {c.testo}
+              </p>
+            ))}
+          </aside>
+        ) : null}
 
         {a.partita ? <BoxPartita rif={a.partita} /> : null}
 

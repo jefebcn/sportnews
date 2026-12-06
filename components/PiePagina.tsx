@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { FANTATITANO_URL, MENU } from '@/lib/sport';
+import { MENU } from '@/lib/sport';
 
 export function PiePagina() {
   return (
@@ -10,12 +10,6 @@ export function PiePagina() {
           <Image src="/brand/logo-scuro.webp" alt="Titan Pulse" width={480} height={151} className="h-12 w-auto" />
           <p className="mt-4 max-w-sm text-sm leading-relaxed">
             Notizie, risultati e classifiche dello sport di San Marino. Risultati e statistiche dai referti ufficiali.
-          </p>
-          <p className="mt-5 text-sm font-semibold text-white">
-            Un progetto della famiglia{' '}
-            <a href={FANTATITANO_URL} className="text-white underline underline-offset-2 hover:text-brand">
-              FantaTitano
-            </a>
           </p>
         </div>
 
@@ -36,8 +30,9 @@ export function PiePagina() {
           <p className="titolo text-lg text-white">La testata</p>
           <ul className="mt-3 space-y-2 text-sm">
             <li><Link href="/info#chi-siamo" className="text-white/80 no-underline hover:text-brand">Chi siamo</Link></li>
-            <li><Link href="/info#contatti" className="text-white/80 no-underline hover:text-brand">Contatti</Link></li>
+            <li><Link href="/info#correzioni" className="text-white/80 no-underline hover:text-brand">Correzioni</Link></li>
             <li><Link href="/info#note-legali" className="text-white/80 no-underline hover:text-brand">Note legali</Link></li>
+            <li><Link href="/info#privacy" className="text-white/80 no-underline hover:text-brand">Privacy e cookie</Link></li>
             <li><Link href="/info#foto" className="text-white/80 no-underline hover:text-brand">Crediti foto</Link></li>
           </ul>
         </div>

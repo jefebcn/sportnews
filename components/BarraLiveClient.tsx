@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import type { PartitaLive } from '@/lib/dati/live';
+import { chiaveLive, type PartitaLive, type Tempo } from '@/lib/dati/live';
 
 export type VoceBarra = {
   chiave: string;
@@ -19,21 +19,22 @@ export type VoceBarra = {
 };
 
 const ogni = 60_000;
+const NOME_TEMPO: Record<Exclude<Tempo, 'FINE'>, string> = { '1T': '1° tempo', INT: 'Intervallo', '2T': '2° tempo' };
 const oraIt = (iso: string) => new Intl.DateTimeFormat('it-IT', { timeZone: 'Europe/Rome', hour: '2-digit', minute: '2-digit' }).format(new Date(iso));
 
 /**
  * La barra dei giorni di gara. Il calendario dice chi gioca e a che ora; durante le partite
- * del calcio il punteggio arriva da /api/live ogni minuto, solo mentre la pagina è visibile.
- * Nessun minuto di gioco: la fonte non lo dà, e non lo stimiamo.
+ * punteggio e tempo di gioco arrivano da /api/live ogni minuto, solo mentre la pagina è
+ * visibile. Il minuto compare solo se la fonte lo scrive: non lo stimiamo.
  */
 export function BarraLiveClient({ voci }: { voci: VoceBarra[] }) {
   const [live, setLive] = useState<Map<string, PartitaLive>>(new Map());
 
   useEffect(() => {
-    const calcio = voci.filter((v) => v.sport === 'calcio' && v.golCasa === null);
-    if (!calcio.length) return;
-    const primo = Math.min(...calcio.map((v) => Date.parse(v.inizio))) - 10 * 60_000;
-    const ultimo = Math.max(...calcio.map((v) => Date.parse(v.inizio))) + 3 * 3600_000;
+    const aperte = voci.filter((v) => v.golCasa === null);
+    if (!aperte.length) return;
+    const primo = Math.min(...aperte.map((v) => Date.parse(v.inizio))) - 10 * 60_000;
+    const ultimo = Math.max(...aperte.map((v) => Date.parse(v.inizio))) + 3 * 3600_000;
     let fermo = false;
 
     async function aggiorna() {
@@ -43,7 +44,7 @@ export function BarraLiveClient({ voci }: { voci: VoceBarra[] }) {
         const r = await fetch('/api/live', { cache: 'no-store' });
         if (!r.ok) return;
         const j = (await r.json()) as { partite: PartitaLive[] };
-        setLive(new Map(j.partite.map((p) => [`calcio:${p.giornata}:${p.casa}:${p.ospite}`, p])));
+        setLive(new Map(j.partite.map((p) => [chiaveLive(p), p])));
       } catch {
         /* la barra resta con l'ultimo dato */
       }
@@ -67,7 +68,7 @@ export function BarraLiveClient({ voci }: { voci: VoceBarra[] }) {
           Oggi
         </p>
         {voci.map((v) => {
-          const l = live.get(v.chiave);
+          const l = live.get(chiaveLive(v));
           const finita = v.golCasa !== null || l?.stato === 'finished';
           const gc = v.golCasa ?? l?.gc ?? null;
           const go = v.golOspite ?? l?.go ?? null;
@@ -86,7 +87,12 @@ export function BarraLiveClient({ voci }: { voci: VoceBarra[] }) {
               {finita ? (
                 <span className="numero rounded-sm bg-lime px-1.5 text-[11px] uppercase text-notte">Finale</span>
               ) : l?.stato === 'live' ? (
-                <span className="numero rounded-sm border border-lime px-1.5 text-[11px] uppercase text-lime">Live</span>
+                <span className="flex items-center gap-1.5">
+                  <span className="numero rounded-sm border border-lime px-1.5 text-[11px] uppercase text-lime">Live</span>
+                  {l.minuto || (l.tempo && l.tempo !== 'FINE') ? (
+                    <span className="numero text-[13px] text-lime">{l.minuto ?? NOME_TEMPO[l.tempo as Exclude<Tempo, 'FINE'>]}</span>
+                  ) : null}
+                </span>
               ) : null}
             </div>
           );

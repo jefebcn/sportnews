@@ -1,5 +1,5 @@
 import type { DatiSport } from '@/lib/dati';
-import type { Esito, RigaClassifica } from '@/lib/dati/modello';
+import type { EsitoForma as Esito, RigaClassifica } from '@/lib/dati/modello';
 import { Squadra } from './Squadra';
 
 const COLORE_ESITO: Record<Esito, string> = { V: 'bg-[#1F9D55] text-white', N: 'bg-[#B8C2D6] text-notte', P: 'bg-[#D64545] text-white' };
@@ -78,5 +78,11 @@ export function TabellaClassifica({ d, righe, compatta = false }: { d: DatiSport
   );
 }
 
-export const NOTA_PARITA =
-  'A pari punti l’ordine segue differenza reti e gol fatti, in attesa dei criteri ufficiali di parità. Risultati dai referti ufficiali.';
+/** La nota sotto la classifica: dice da dove viene l'ordine a parità di punti. */
+export function notaClassifica(d: Pick<DatiSport, 'ordineUfficiale' | 'partite'>): string {
+  const ordine = d.ordineUfficiale
+    ? 'Ordine e punti coincidono con la classifica ufficiale della federazione.'
+    : 'A pari punti l’ordine segue differenza reti e gol fatti, in attesa dei criteri ufficiali di parità.';
+  const tavolino = d.partite.some((p) => p.stato === 'tavolino') ? ' Le partite decise a tavolino contano con il risultato assegnato.' : '';
+  return `${ordine}${tavolino} Risultati dai referti ufficiali.`;
+}

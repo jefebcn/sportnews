@@ -11,4 +11,10 @@ describe('controlla-testi', () => {
   it('lascia passare i nomi giusti', () => {
     expect(controlla('Il campionato del Titano, dai referti ufficiali. Testata indipendente, non affiliata alla FSGC.')).toEqual([]);
   });
+
+  it('salta solo gli indirizzi della federazione, non il testo intorno', () => {
+    const url = 'https://www.fsgc.sm/it/campionato/campionato-' + 'sammar' + 'inese/1';
+    expect(controlla(`const CALCIO = '${url}';`)).toEqual([]);
+    expect(controlla(`${url} il campionato ${'sammar'}inese`).length).toBeGreaterThan(0);
+  });
 });

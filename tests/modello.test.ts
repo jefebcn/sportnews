@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
+  applicaEsiti,
   classifica,
+  conOrdineUfficiale,
   giocatoriCalcioDa,
   giornataAttuale,
   golDellaPartita,
@@ -8,6 +10,7 @@ import {
   partiteDa,
   partiteDiOggi,
   refertiDa,
+  type Partita,
 } from '@/lib/dati/modello';
 
 const CAL = [
@@ -88,5 +91,37 @@ describe('giocatori e marcatori', () => {
       [30, true, true],
       [50, true, false],
     ]);
+  });
+});
+
+describe('esiti speciali e ordine ufficiale', () => {
+  const base = (over: Partial<Partita> = {}): Partita => ({ giornata: 1, casa: 'aa', ospite: 'bb', inizio: null, luogo: null, golCasa: null, golOspite: null, ...over });
+
+  it('rinviata senza risultato: resta senza, con stato e nota', () => {
+    const [p] = applicaEsiti([base()], [{ giornata: 1, casa: 'aa', ospite: 'bb', stato: 'rinviata', nota: 'Rimandato' }]);
+    expect(p).toMatchObject({ stato: 'rinviata', nota: 'Rimandato', golCasa: null });
+  });
+
+  it('recupero già giocato: il risultato resta e lo stato «rinviata» no', () => {
+    const [p] = applicaEsiti([base({ golCasa: 2, golOspite: 1 })], [{ giornata: 1, casa: 'aa', ospite: 'bb', stato: 'rinviata' }]);
+    expect(p.stato).toBeUndefined();
+    expect(p.golCasa).toBe(2);
+  });
+
+  it('tavolino: vale il risultato assegnato e conta in classifica; la redazione vince sulla federazione', () => {
+    const partite = applicaEsiti(
+      [base()],
+      [{ giornata: 1, casa: 'aa', ospite: 'bb', stato: 'sospesa' }],
+      [{ giornata: 1, casa: 'aa', ospite: 'bb', stato: 'tavolino', golCasa: 0, golOspite: 3 }],
+    );
+    expect(partite[0]).toMatchObject({ stato: 'tavolino', golCasa: 0, golOspite: 3 });
+    expect(classifica(partite)[0]).toMatchObject({ club: 'bb', punti: 3 });
+  });
+
+  it('ordine ufficiale solo se i punti coincidono', () => {
+    const righe = classifica([base({ golCasa: 1, golOspite: 1 })]); // aa e bb a 1 punto
+    expect(conOrdineUfficiale(righe, [{ posizione: 1, club: 'bb', punti: 1 }, { posizione: 2, club: 'aa', punti: 1 }]))
+      .toMatchObject({ ufficiale: true, righe: [{ club: 'bb' }, { club: 'aa' }] });
+    expect(conOrdineUfficiale(righe, [{ posizione: 1, club: 'bb', punti: 3 }, { posizione: 2, club: 'aa', punti: 1 }]).ufficiale).toBe(false);
   });
 });

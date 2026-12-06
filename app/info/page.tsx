@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
-import { FANTATITANO_URL } from '@/lib/sport';
 
-export const metadata: Metadata = { title: 'Info', description: 'Chi siamo, contatti, note legali e crediti foto di Titan Pulse.', alternates: { canonical: '/info' } };
+export const metadata: Metadata = { title: 'Info', description: 'Chi siamo, correzioni, note legali, privacy e crediti foto di Titan Pulse.', alternates: { canonical: '/info' } };
 
 function Blocco({ id, titolo, children }: { id: string; titolo: string; children: React.ReactNode }) {
   return (
@@ -29,14 +28,17 @@ export default function Info() {
           <p>
             Risultati, classifiche e statistiche vengono dai referti ufficiali. Le pagelle e i giudizi sono della redazione.
           </p>
-          <p>
-            Titan Pulse è un progetto della famiglia <a href={FANTATITANO_URL}>FantaTitano</a>: condivide con il gioco i
-            dati e l&apos;archivio foto, ma ha una voce sua. Titan Pulse informa, FantaTitano fa giocare.
-          </p>
         </Blocco>
 
-        <Blocco id="contatti" titolo="Contatti">
-          <p>I recapiti della redazione saranno pubblicati qui a breve.</p>
+        <Blocco id="correzioni" titolo="Correzioni">
+          <p>
+            Se un articolo contiene un errore, lo correggiamo nel testo e lo diciamo in fondo all&apos;articolo, con la data
+            della correzione e cosa è cambiato. Non cancelliamo in silenzio.
+          </p>
+          <p>
+            I risultati e le classifiche si aggiornano dai referti ufficiali: quando la federazione rettifica un dato, il sito
+            lo segue.
+          </p>
         </Blocco>
 
         <Blocco id="note-legali" titolo="Note legali">
@@ -47,6 +49,17 @@ export default function Info() {
           <p>
             Stemmi, loghi e marchi di società, federazioni, sponsor e testate compaiono solo con il permesso dei titolari.
             Finché il permesso non c&apos;è, le squadre si riconoscono dal nome e dai colori.
+          </p>
+        </Blocco>
+
+        <Blocco id="privacy" titolo="Privacy e cookie">
+          <p>
+            Titan Pulse non usa cookie di profilazione, pubblicità personalizzata né strumenti di statistica di terze parti, e
+            non chiede dati a chi legge.
+          </p>
+          <p>
+            Il sito è ospitato su Vercel, che per sicurezza e funzionamento registra dati tecnici delle richieste (per esempio
+            indirizzo IP e pagina visitata) e li conserva per un tempo limitato.
           </p>
         </Blocco>
 

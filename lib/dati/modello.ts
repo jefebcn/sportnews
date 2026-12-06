@@ -16,6 +16,23 @@ export type Partita = {
   golOspite: number | null;
   /** risultato scritto ma referto non ancora arrivato (solo futsal) */
   provvisorio?: boolean;
+  /** rinviata, sospesa, annullata o decisa a tavolino (dalla federazione o dalla redazione) */
+  stato?: StatoSpeciale;
+  /** breve spiegazione mostrata accanto alla partita, es. «Recupero il 14 gennaio» */
+  nota?: string;
+};
+
+export type StatoSpeciale = 'rinviata' | 'sospesa' | 'annullata' | 'tavolino';
+
+/** Un esito che i file di FantaTitano non hanno: letto dalla federazione o scritto in redazione. */
+export type Esito = {
+  giornata: number;
+  casa: string;
+  ospite: string;
+  stato: StatoSpeciale | null;
+  golCasa?: number | null;
+  golOspite?: number | null;
+  nota?: string | null;
 };
 
 export type Evento = { giocatore: string; minuto: number; tipo: string };
@@ -155,7 +172,7 @@ export function giocatoriFutsalDa(raw: unknown): Giocatore[] {
 
 /* ---------------------------------------------------------------- classifica */
 
-export type Esito = 'V' | 'N' | 'P';
+export type EsitoForma = 'V' | 'N' | 'P';
 
 export type RigaClassifica = {
   club: string;
@@ -168,7 +185,7 @@ export type RigaClassifica = {
   diff: number;
   punti: number;
   /** le ultime cinque, dalla più vecchia alla più recente */
-  forma: Esito[];
+  forma: EsitoForma[];
 };
 
 /**
@@ -199,7 +216,7 @@ export function classifica(partite: Partita[], club: string[] = []): RigaClassif
       r.giocate++;
       r.golFatti += f;
       r.golSubiti += s;
-      const esito: Esito = f > s ? 'V' : f === s ? 'N' : 'P';
+      const esito: EsitoForma = f > s ? 'V' : f === s ? 'N' : 'P';
       if (esito === 'V') { r.vinte++; r.punti += 3; } else if (esito === 'N') { r.pari++; r.punti += 1; } else r.perse++;
       r.forma.push(esito);
     }
@@ -207,6 +224,50 @@ export function classifica(partite: Partita[], club: string[] = []): RigaClassif
   return [...righe.values()]
     .map((r) => ({ ...r, diff: r.golFatti - r.golSubiti, forma: r.forma.slice(-5) }))
     .sort((a, b) => b.punti - a.punti || b.diff - a.diff || b.golFatti - a.golFatti || a.club.localeCompare(b.club));
+}
+
+/**
+ * Porta sulle partite gli esiti che i file di FantaTitano non hanno. Si applicano in ordine:
+ * prima quelli letti dalla federazione, poi quelli della redazione (che vincono).
+ * - rinviata, sospesa, annullata: se FantaTitano non ha un risultato, la partita resta senza;
+ *   se ce l'ha (recupero già giocato), il risultato resta e lo stato no.
+ * - tavolino: vale il risultato deciso (se indicato) e conta in classifica.
+ */
+export function applicaEsiti(partite: Partita[], ...gruppi: Esito[][]): Partita[] {
+  const per = new Map<string, Esito>();
+  for (const g of gruppi) for (const e of g) per.set(chiavePartita(e), { ...per.get(chiavePartita(e)), ...e });
+  return partite.map((p) => {
+    const e = per.get(chiavePartita(p));
+    if (!e) return p;
+    const q: Partita = { ...p };
+    if (e.nota) q.nota = e.nota;
+    if (e.stato === 'tavolino') {
+      q.stato = 'tavolino';
+      if (intero(e.golCasa) !== null && intero(e.golOspite) !== null) {
+        q.golCasa = e.golCasa as number;
+        q.golOspite = e.golOspite as number;
+        delete q.provvisorio;
+      }
+    } else if (e.stato && !(giocata(p) && !p.provvisorio)) {
+      q.stato = e.stato;
+      q.golCasa = q.golOspite = null;
+      delete q.provvisorio;
+    }
+    return q;
+  });
+}
+
+/**
+ * Se la federazione pubblica la classifica e i punti coincidono squadra per squadra con i
+ * nostri, si usa il suo ordine (che applica i criteri ufficiali di parità). Se non coincidono
+ * (dati non ancora allineati), si resta sul nostro ordine: mai mescolare due fonti diverse.
+ */
+export function conOrdineUfficiale(righe: RigaClassifica[], ufficiale: { posizione: number; club: string; punti: number }[]) {
+  if (!ufficiale.length || ufficiale.length !== righe.length) return { righe, ufficiale: false };
+  const pos = new Map(ufficiale.map((u) => [u.club, u]));
+  const allineata = righe.every((r) => pos.get(r.club)?.punti === r.punti);
+  if (!allineata) return { righe, ufficiale: false };
+  return { righe: [...righe].sort((a, b) => pos.get(a.club)!.posizione - pos.get(b.club)!.posizione), ufficiale: true };
 }
 
 /* ---------------------------------------------------------------- giornate */

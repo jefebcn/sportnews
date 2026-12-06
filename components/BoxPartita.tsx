@@ -29,6 +29,7 @@ export async function BoxPartita({ rif }: { rif: string }) {
         <span className="numero text-4xl text-notte">{giocata(p) ? `${p.golCasa} - ${p.golOspite}` : '-'}</span>
         <Squadra nome={o?.nome ?? p.ospite} colore={o?.colore} grassetto className="text-base" />
       </div>
+      {p.nota ? <p className="-mt-2 px-4 pb-3 text-center text-xs text-grigio">{p.nota}</p> : null}
       {gol.length ? (
         <ul className="grid grid-cols-2 gap-x-6 border-t border-notte/10 px-4 py-3 text-sm">
           <li className="space-y-1 text-right">

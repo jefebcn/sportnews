@@ -2,13 +2,13 @@ import Link from 'next/link';
 import { ArticoloGrande, ArticoloLaterale, ElencoArticoli, NessunArticolo } from '@/components/Articoli';
 import { BarraLive } from '@/components/BarraLive';
 import { BoxFantaTitano } from '@/components/BoxFantaTitano';
-import { NOTA_PARITA, TabellaClassifica } from '@/components/Classifica';
+import { notaClassifica, TabellaClassifica } from '@/components/Classifica';
 import { ListaPartite } from '@/components/Partite';
 import { RubricheSettimana } from '@/components/RubricheSettimana';
 import { Sezione } from '@/components/Sezione';
 import { articoli as tuttiGliArticoli } from '@/lib/contenuti/articoli';
 import { datiCalcio, datiFutsal } from '@/lib/dati';
-import { classifica, giornataAttuale, perGiornata } from '@/lib/dati/modello';
+import { giornataAttuale, perGiornata } from '@/lib/dati/modello';
 import { ALTRI_SPORT } from '@/lib/sport';
 
 export const revalidate = 600;
@@ -25,7 +25,7 @@ export default async function Home() {
   const ultime = articoli.filter((a) => !inEvidenza.has(a.slug)).slice(0, 8);
 
   const gCalcio = giornataAttuale(calcio.partite);
-  const tabella = classifica(calcio.partite);
+  const tabella = calcio.classifica;
 
   const notizieFutsal = articoli.filter((a) => a.sport === 'futsal').slice(0, 3);
   const gFutsal = futsal ? giornataAttuale(futsal.partite) : 0;
@@ -61,7 +61,7 @@ export default async function Home() {
           </div>
           <div className="scheda px-3 py-3 sm:px-4">
             <TabellaClassifica d={calcio} righe={tabella.slice(0, 8)} compatta />
-            <p className="mt-2 px-1.5 text-[11px] text-grigio">{NOTA_PARITA}</p>
+            <p className="mt-2 px-1.5 text-[11px] text-grigio">{notaClassifica(calcio)}</p>
           </div>
         </div>
       </Sezione>

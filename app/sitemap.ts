@@ -8,6 +8,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...fisse.map((p) => ({ url: `${SITO.url}${p}`, changeFrequency: 'daily' as const })),
     ...RUBRICHE.map((r) => ({ url: `${SITO.url}/rubriche/${r.slug}`, changeFrequency: 'weekly' as const })),
-    ...articoli().map((a) => ({ url: `${SITO.url}/notizie/${a.slug}`, lastModified: a.data })),
+    ...articoli().map((a) => ({ url: `${SITO.url}/notizie/${a.slug}`, lastModified: a.correzioni.at(-1)?.data ?? a.data })),
   ];
 }

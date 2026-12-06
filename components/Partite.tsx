@@ -3,7 +3,14 @@ import { giocata, type Partita } from '@/lib/dati/modello';
 import { giornoEOra } from '@/lib/formato';
 import { Squadra } from './Squadra';
 
+const ETICHETTA_STATO = { rinviata: 'Rinviata', sospesa: 'Sospesa', annullata: 'Annullata', tavolino: 'A tavolino' } as const;
+
 export function StatoPartita({ p, adesso = new Date() }: { p: Partita; adesso?: Date }) {
+  if (p.stato) {
+    return (
+      <span className="rounded-sm bg-notte px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">{ETICHETTA_STATO[p.stato]}</span>
+    );
+  }
   if (giocata(p)) {
     return p.provvisorio ? (
       <span className="text-[10px] font-bold uppercase tracking-wider text-grigio">Provvisorio</span>
@@ -34,7 +41,8 @@ export function RigaPartita({ d, p, adesso }: { d: DatiSport; p: Partita; adesso
     <li className="grid grid-cols-[96px_1fr] items-center gap-3 py-3 sm:grid-cols-[120px_1fr]">
       <div className="flex flex-col items-start gap-1">
         <StatoPartita p={p} adesso={adesso} />
-        {p.luogo ? <span className="line-clamp-1 text-[11px] text-grigio">{p.luogo.replace(/^Stadio di /, '')}</span> : null}
+        {p.nota ? <span className="line-clamp-2 text-[11px] leading-snug text-grigio">{p.nota}</span> : null}
+        {p.luogo && !p.stato ? <span className="line-clamp-1 text-[11px] text-grigio">{p.luogo.replace(/^Stadio di /, '')}</span> : null}
       </div>
       <div className="min-w-0 space-y-1">
         <RigaSquadra nome={c?.nome ?? p.casa} colore={c?.colore} gol={p.golCasa} vince={fatta && (p.golCasa as number) > (p.golOspite as number)} />

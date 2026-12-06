@@ -2,12 +2,12 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ElencoArticoli, NessunArticolo } from './Articoli';
 import { BoxFantaTitano } from './BoxFantaTitano';
-import { NOTA_PARITA, TabellaClassifica } from './Classifica';
+import { notaClassifica, TabellaClassifica } from './Classifica';
 import { ListaPartite } from './Partite';
 import { Squadra } from './Squadra';
 import { articoli } from '@/lib/contenuti/articoli';
 import { datiDi, type DatiSport } from '@/lib/dati';
-import { classifica, giornataAttuale, marcatori, perGiornata, type SportDati } from '@/lib/dati/modello';
+import { giornataAttuale, marcatori, perGiornata, type SportDati } from '@/lib/dati/modello';
 
 const NOME: Record<SportDati, string> = { calcio: 'Campionato del Titano', futsal: 'Futsal' };
 
@@ -63,7 +63,7 @@ export async function PaginaSport({ sport }: { sport: SportDati }) {
               <h2 className="titolo text-xl text-notte">Classifica</h2>
               <Link href={`/${sport}/classifica`} className="link-sezione">Completa</Link>
             </div>
-            <TabellaClassifica d={d} righe={classifica(d.partite)} compatta />
+            <TabellaClassifica d={d} righe={d.classifica} compatta />
           </section>
         </aside>
       </div>
@@ -76,7 +76,7 @@ export async function PaginaSport({ sport }: { sport: SportDati }) {
 
 export async function PaginaClassifica({ sport }: { sport: SportDati }) {
   const d = await datiDi(sport);
-  const righe = classifica(d.partite);
+  const righe = d.classifica;
   const club = (id: string) => d.giocatori.get(id)?.club;
   const capocannonieri = marcatori([...d.referti.values()], club).slice(0, 15);
   return (
@@ -85,7 +85,7 @@ export async function PaginaClassifica({ sport }: { sport: SportDati }) {
       <div className="contenitore mt-8 grid gap-8 lg:grid-cols-[1.7fr_1fr]">
         <section className="scheda px-2 py-3 sm:px-4" aria-label="Classifica">
           <TabellaClassifica d={d} righe={righe} />
-          <p className="mt-3 px-1.5 text-xs text-grigio">{NOTA_PARITA}</p>
+          <p className="mt-3 px-1.5 text-xs text-grigio">{notaClassifica(d)}</p>
         </section>
         <section className="scheda px-4 py-3" aria-labelledby="marcatori">
           <h2 id="marcatori" className="titolo border-b border-notte/10 pb-2 text-xl text-notte">Marcatori</h2>

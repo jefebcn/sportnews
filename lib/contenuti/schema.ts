@@ -34,6 +34,10 @@ export const schemaArticolo = z
     partita: z.string().regex(/^(calcio|futsal):\d{1,2}:[a-z0-9_]+:[a-z0-9_]+$/).optional(),
     evidenza: z.boolean().default(false),
     foto: schemaFoto.optional(),
+    /** correzioni dichiarate: compaiono in fondo all'articolo, con la data */
+    correzioni: z
+      .array(z.object({ data: z.coerce.date(), testo: z.string().min(10, 'scrivi cosa è stato corretto') }).strict())
+      .default([]),
     /** true = non si pubblica */
     bozza: z.boolean().default(false),
   })

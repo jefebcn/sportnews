@@ -1,6 +1,6 @@
 # Titan Pulse
 
-Portale di notizie sportive su San Marino, testata indipendente della famiglia FantaTitano. Proprietario: Alex Conti. Scrivi e rispondi in italiano. Dettagli in `README.md`.
+Portale di notizie sportive su San Marino, testata indipendente. Non si scrive «progetto della famiglia FantaTitano» (Alex, 06/12); il box «Gioca su FantaTitano» resta. Proprietario: Alex Conti. Scrivi e rispondi in italiano. Dettagli in `README.md`.
 
 ## Regole (le stesse di FantaTitano)
 - Si scrive «campionato del Titano» e «referti ufficiali». Mai «Campionato Sammarinese», «sammarinese», «Coppa Titano», «referto FSGC». Il controllo è in `scripts/controlla-testi.mjs` e gira prima di ogni build.
