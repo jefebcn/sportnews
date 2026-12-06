@@ -32,6 +32,8 @@ export const schemaArticolo = z
     rubrica: z.enum(slugRubriche).optional(),
     /** partita collegata: calcio:giornata:casa:ospite o futsal:giornata:casa:ospite */
     partita: z.string().regex(/^(calcio|futsal):\d{1,2}:[a-z0-9_]+:[a-z0-9_]+$/).optional(),
+    /** più partite (es. il racconto di una giornata): stesso formato, nell'ordine in cui compaiono */
+    partite: z.array(z.string().regex(/^(calcio|futsal):\d{1,2}:[a-z0-9_]+:[a-z0-9_]+$/)).default([]),
     evidenza: z.boolean().default(false),
     foto: schemaFoto.optional(),
     /** correzioni dichiarate: compaiono in fondo all'articolo, con la data */

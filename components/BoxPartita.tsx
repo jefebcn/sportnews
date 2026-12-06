@@ -15,6 +15,7 @@ export async function BoxPartita({ rif }: { rif: string }) {
   const club = (id: string) => d.giocatori.get(id)?.club;
   const gol = r ? golDellaPartita(r, club) : [];
   const nome = (id: string) => d.giocatori.get(id)?.breve ?? null;
+  const espulsi = (r?.eventi ?? []).filter((e) => e.tipo === 'red' || e.tipo === 'second_yellow').sort((a, b) => a.minuto - b.minuto);
   const c = d.club.get(p.casa);
   const o = d.club.get(p.ospite);
 
@@ -43,6 +44,21 @@ export async function BoxPartita({ rif }: { rif: string }) {
             ))}
           </li>
         </ul>
+      ) : null}
+      {espulsi.length ? (
+        <p className="border-t border-notte/10 px-4 py-2.5 text-sm">
+          <span className="mr-1 inline-block h-3 w-2 rounded-[1px] bg-[#D64545] align-[-1px]" aria-hidden /> <span className="font-semibold">Espulsi:</span>{' '}
+          {espulsi.map((e, i) => {
+            const cl = d.club.get(d.giocatori.get(e.giocatore)?.club ?? '');
+            return (
+              <span key={i}>
+                {i ? ', ' : ''}
+                {nome(e.giocatore) ?? 'giocatore'}{cl ? ` (${cl.nome})` : ''} <span className="numero text-grigio">{e.minuto}&apos;</span>
+                {e.tipo === 'second_yellow' ? <span className="text-grigio"> doppia ammonizione</span> : null}
+              </span>
+            );
+          })}
+        </p>
       ) : null}
       <div className="flex flex-wrap items-center justify-between gap-2 border-t border-notte/10 px-4 py-2.5 text-xs text-grigio">
         <span>{p.inizio ? giornoEOra(p.inizio) : 'Data da definire'}{p.luogo ? ` · ${p.luogo}` : ''}{r?.arbitro ? ` · Arbitro: ${r.arbitro}` : ''}</span>

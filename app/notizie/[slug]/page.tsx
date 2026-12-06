@@ -5,10 +5,14 @@ import { MDXRemote } from 'next-mdx-remote/rsc';
 import { ArticoloRiga } from '@/components/Articoli';
 import { BoxFantaTitano } from '@/components/BoxFantaTitano';
 import { BoxPartita } from '@/components/BoxPartita';
+import { TabellaClassifica } from '@/components/Classifica';
+import { Condividi } from '@/components/Condividi';
+import { RisultatiArticolo } from '@/components/RisultatiArticolo';
 import { EtichettaSport } from '@/components/EtichettaSport';
 import { FotoConCredito, credito } from '@/components/FotoConCredito';
 import { rubrica } from '@/content/rubriche';
 import { articoli, articolo } from '@/lib/contenuti/articoli';
+import { datiCalcio } from '@/lib/dati';
 import { dataLunga } from '@/lib/formato';
 import { SITO } from '@/lib/sito';
 import type { Sport } from '@/lib/sport';
@@ -55,9 +59,13 @@ export default async function PaginaArticolo({ params }: Props) {
   const a = articolo((await params).slug);
   if (!a) notFound();
   const r = a.rubrica ? rubrica(a.rubrica) : undefined;
-  const correlati = articoli()
-    .filter((x) => x.slug !== a.slug && ((a.rubrica && x.rubrica === a.rubrica) || (a.sport && x.sport === a.sport)))
-    .slice(0, 3);
+  const partite = [...(a.partita ? [a.partita] : []), ...a.partite.filter((x) => x !== a.partita)];
+  const tutti = articoli().filter((x) => x.slug !== a.slug);
+  const vicini = (x: (typeof tutti)[number]) => (a.rubrica && x.rubrica === a.rubrica) || (a.sport && x.sport === a.sport);
+  const leggiAnche = [...tutti.filter(vicini), ...tutti.filter((x) => !vicini(x))].slice(0, 5);
+  const minuti = Math.max(1, Math.round(a.corpo.split(/\s+/).filter(Boolean).length / 200));
+  const url = `${SITO.url}/notizie/${a.slug}`;
+  const calcio = await datiCalcio().catch(() => null);
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -68,69 +76,107 @@ export default async function PaginaArticolo({ params }: Props) {
     dateModified: (a.correzioni.at(-1)?.data ?? a.data).toISOString(),
     author: { '@type': 'Organization', name: a.autore },
     publisher: { '@type': 'Organization', name: SITO.nome, logo: { '@type': 'ImageObject', url: `${SITO.url}/brand/logo-chiaro.png` } },
-    image: a.foto ? [`${SITO.url}${a.foto.file}`] : undefined,
-    mainEntityOfPage: `${SITO.url}/notizie/${a.slug}`,
+    image: a.foto ? [`${SITO.url}${a.foto.file}`] : [`${SITO.url}/brand/condivisione.png`],
+    mainEntityOfPage: url,
   };
 
   return (
     <article className="pb-4">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
+
       <header className="bg-notte text-white">
-        <div className="mx-auto max-w-3xl px-4 pb-8 pt-8 sm:px-6 sm:pt-12">
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-            {a.sport ? <EtichettaSport sport={a.sport as Sport} chiaro link /> : null}
-            {r ? (
-              <Link href={`/rubriche/${r.slug}`} className="text-[11px] font-bold uppercase tracking-wider text-lime no-underline hover:underline">
-                {r.nome}
-              </Link>
-            ) : null}
+        <div className="contenitore pb-8 pt-8 sm:pt-12">
+          <div className="max-w-4xl">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+              {a.sport ? <EtichettaSport sport={a.sport as Sport} chiaro link /> : null}
+              {r ? (
+                <Link href={`/rubriche/${r.slug}`} className="text-[11px] font-bold uppercase tracking-wider text-lime no-underline hover:underline">
+                  {r.nome}
+                </Link>
+              ) : null}
+            </div>
+            <h1 className="titolo mt-3 text-[2.6rem] sm:text-6xl lg:text-7xl">{a.titolo}</h1>
+            <p className="mt-4 max-w-3xl text-lg leading-relaxed text-white/85 sm:text-xl">{a.sommario}</p>
+            <p className="mt-5 text-sm text-white/60">
+              <span className="font-semibold text-white/80">{a.autore}</span> · <time dateTime={a.data.toISOString()}>{dataLunga(a.data)}</time> · {minuti} min di lettura
+            </p>
           </div>
-          <h1 className="titolo mt-3 text-4xl sm:text-6xl">{a.titolo}</h1>
-          <p className="mt-4 text-lg leading-relaxed text-white/85">{a.sommario}</p>
-          <p className="mt-5 text-sm text-white/60">
-            {a.autore} · <time dateTime={a.data.toISOString()}>{dataLunga(a.data)}</time>
-          </p>
+          {!a.foto && partite.length ? (
+            <div className="mt-8">
+              <RisultatiArticolo rif={partite} />
+            </div>
+          ) : null}
         </div>
       </header>
 
-      {a.foto ? (
-        <div className="mx-auto max-w-4xl sm:px-6 sm:pt-6">
-          <FotoConCredito foto={a.foto} priorita sizes="(min-width: 896px) 896px, 100vw" />
-          {a.foto.didascalia ? <p className="px-4 pt-2 text-sm text-grigio sm:px-0">{a.foto.didascalia} · {credito(a.foto)}</p> : null}
-        </div>
-      ) : null}
-
-      <div className="mx-auto max-w-3xl px-4 sm:px-6">
-        <div className="prosa mt-6">
-          <MDXRemote source={a.corpo} components={componenti} options={{ blockJS: true, blockDangerousJS: true }} />
-        </div>
-
-        {a.correzioni.length ? (
-          <aside className="mt-8 rounded-md border-l-4 border-brand bg-white px-4 py-3 text-sm" aria-label="Correzioni">
-            {a.correzioni.map((c, i) => (
-              <p key={i} className="my-1">
-                <strong className="text-notte">Correzione del <time dateTime={c.data.toISOString()}>{dataLunga(c.data)}</time>:</strong> {c.testo}
-              </p>
-            ))}
-          </aside>
-        ) : null}
-
-        {a.partita ? <BoxPartita rif={a.partita} /> : null}
-
-        {correlati.length ? (
-          <section className="mt-12" aria-labelledby="correlati">
-            <h2 id="correlati" className="sezione-titolo">Da leggere</h2>
-            <div className="mt-2 divide-y divide-notte/10">
-              {correlati.map((x) => (
-                <ArticoloRiga key={x.slug} a={x} />
-              ))}
+      <div className="contenitore grid gap-10 lg:grid-cols-[minmax(0,1fr)_320px]">
+        <div className="min-w-0">
+          {a.foto ? (
+            <div className="-mx-4 sm:mx-0 sm:pt-6">
+              <FotoConCredito foto={a.foto} priorita sizes="(min-width: 1024px) 800px, 100vw" />
+              {a.foto.didascalia ? <p className="px-4 pt-2 text-sm text-grigio sm:px-0">{a.foto.didascalia} · {credito(a.foto)}</p> : null}
             </div>
-          </section>
-        ) : null}
+          ) : null}
 
-        <div className="mt-12">
-          <BoxFantaTitano />
+          <div className="mx-auto max-w-[680px]">
+            <div className="border-b border-notte/10 py-4">
+              <Condividi url={url} titolo={a.titolo} />
+            </div>
+
+            <div className="prosa mt-6">
+              <MDXRemote source={a.corpo} components={componenti} options={{ blockJS: true, blockDangerousJS: true }} />
+            </div>
+
+            {a.correzioni.length ? (
+              <aside className="mt-8 rounded-md border-l-4 border-brand bg-white px-4 py-3 text-sm" aria-label="Correzioni">
+                {a.correzioni.map((c, i) => (
+                  <p key={i} className="my-1">
+                    <strong className="text-notte">Correzione del <time dateTime={c.data.toISOString()}>{dataLunga(c.data)}</time>:</strong> {c.testo}
+                  </p>
+                ))}
+              </aside>
+            ) : null}
+
+            {partite.length ? (
+              <section className="mt-10" aria-labelledby="tabellini">
+                <h2 id="tabellini" className="sezione-titolo">{partite.length > 1 ? 'I tabellini' : 'Il tabellino'}</h2>
+                {partite.map((rif) => (
+                  <BoxPartita key={rif} rif={rif} />
+                ))}
+              </section>
+            ) : null}
+
+            <div className="border-t border-notte/10 py-4">
+              <Condividi url={url} titolo={a.titolo} />
+            </div>
+          </div>
         </div>
+
+        <aside className="space-y-8 lg:pt-8">
+          {leggiAnche.length ? (
+            <section aria-labelledby="leggi-anche">
+              <h2 id="leggi-anche" className="sezione-titolo">Leggi anche</h2>
+              <div className="mt-2 divide-y divide-notte/10">
+                {leggiAnche.map((x) => (
+                  <ArticoloRiga key={x.slug} a={x} />
+                ))}
+              </div>
+            </section>
+          ) : null}
+          {calcio?.classifica.length ? (
+            <section className="scheda px-3 py-3 lg:sticky lg:top-24" aria-labelledby="classifica-laterale">
+              <div className="flex items-center justify-between px-1.5 pb-2">
+                <h2 id="classifica-laterale" className="titolo text-xl text-notte">Campionato del Titano</h2>
+                <Link href="/calcio/classifica" className="link-sezione">Completa</Link>
+              </div>
+              <TabellaClassifica d={calcio} righe={calcio.classifica.slice(0, 8)} compatta />
+            </section>
+          ) : null}
+        </aside>
+      </div>
+
+      <div className="contenitore mt-12">
+        <BoxFantaTitano />
       </div>
     </article>
   );
