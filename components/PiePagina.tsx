@@ -30,6 +30,7 @@ export function PiePagina() {
           <p className="titolo text-lg text-white">La testata</p>
           <ul className="mt-3 space-y-2 text-sm">
             <li><Link href="/info#chi-siamo" className="text-white/80 no-underline hover:text-brand">Chi siamo</Link></li>
+            <li><Link href="/info#chi-pubblica" className="text-white/80 no-underline hover:text-brand">Chi pubblica</Link></li>
             <li><Link href="/info#correzioni" className="text-white/80 no-underline hover:text-brand">Correzioni</Link></li>
             <li><Link href="/info#note-legali" className="text-white/80 no-underline hover:text-brand">Note legali</Link></li>
             <li><Link href="/info#privacy" className="text-white/80 no-underline hover:text-brand">Privacy e cookie</Link></li>

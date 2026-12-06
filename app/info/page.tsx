@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 
-export const metadata: Metadata = { title: 'Info', description: 'Chi siamo, correzioni, note legali, privacy e crediti foto di Titan Pulse.', alternates: { canonical: '/info' } };
+export const metadata: Metadata = { title: 'Info', description: 'Chi siamo, chi pubblica, correzioni, note legali, privacy e crediti foto di Titan Pulse.', alternates: { canonical: '/info' } };
 
 function Blocco({ id, titolo, children }: { id: string; titolo: string; children: React.ReactNode }) {
   return (
@@ -38,6 +38,16 @@ export default function Info() {
           <p>
             I risultati e le classifiche si aggiornano dai referti ufficiali: quando la federazione rettifica un dato, il sito
             lo segue.
+          </p>
+        </Blocco>
+
+        <Blocco id="chi-pubblica" titolo="Chi pubblica">
+          <p>
+            Titan Pulse è una testata periodica diffusa solo online, con sede a Cerasolo (Rimini), Italia.
+          </p>
+          <p>
+            Come piccola testata solo online, senza contributi pubblici, non è tenuta alla registrazione presso il tribunale
+            (art. 3-bis del D.L. 18 maggio 2012, n. 63, convertito dalla legge 16 luglio 2012, n. 103).
           </p>
         </Blocco>
 
