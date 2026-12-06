@@ -4,7 +4,7 @@ Portale di notizie sportive su San Marino, testata indipendente. Non si scrive �
 
 ## Regole (le stesse di FantaTitano)
 - Si scrive «campionato del Titano» e «referti ufficiali». Mai «Campionato Sammarinese», «sammarinese», «Coppa Titano», «referto FSGC». Il controllo è in `scripts/controlla-testi.mjs` e gira prima di ogni build.
-- Ogni foto porta il credito «© FSGC / Nome fotografo». Se un'immagine nomina un giocatore, la foto è davvero di lui; altrimenti foto di squadra o nessuna foto.
+- Ogni foto porta il credito «© FSGC / Nome fotografo» (foto libere di Commons: «Foto: Nome / Wikimedia Commons, licenza», con il link). Se un'immagine nomina un giocatore, la foto è davvero di lui; altrimenti foto di squadra o nessuna foto.
 - Stemmi e loghi di terzi solo con permesso: finché non arriva, nome e colore della squadra.
 - Non inventare dati. Niente inviti a commentare o taggare.
 - Il viola `#4B06FC` compare solo nel box FantaTitano. Il lime solo per live, finale e MVP.
@@ -15,7 +15,7 @@ Portale di notizie sportive su San Marino, testata indipendente. Non si scrive �
 
 ## Regole della testata
 - Testata indipendente, non affiliata alla FSGC. Chi pubblica (editore, direttore, sede, email) è in `lib/sito.ts`: non si aggiungono indirizzi di vie, telefoni o altri dati personali, da nessuna parte (sito, repo, commit).
-- Le foto di altre testate o siti non si usano, nemmeno citandole. Per calcio e futsal: foto FSGC, che la federazione dichiara «liberamente utilizzabili, riconoscendo i diritti di immagine alla ©FSGC» (nota in fondo ai suoi comunicati; Alex, 06/12). Prima il catalogo FantaTitano (`scripts/foto-catalogo.mjs`), poi le foto degli articoli FSGC, sempre con il nome del fotografo. Per gli altri sport: senza foto, finché non ne abbiamo di nostre o con permesso scritto.
+- Le foto di altre testate o siti non si usano, nemmeno citandole. Per calcio e futsal: foto FSGC, che la federazione dichiara «liberamente utilizzabili, riconoscendo i diritti di immagine alla ©FSGC» (nota in fondo ai suoi comunicati; Alex, 06/12). Prima il catalogo FantaTitano (`scripts/foto-catalogo.mjs`), poi le foto degli articoli FSGC, sempre con il nome del fotografo. Per gli altri sport: foto con licenza libera da Wikimedia Commons (CC0, pubblico dominio, CC BY, CC BY-SA; mai NC o ND), con autore, licenza e link (`scripts/foto-commons.mjs`, campi `fonte`, `licenza`, `link`; Alex, 06/12). Le foto vecchie sono «foto d'archivio». Oltre a queste, solo foto nostre o con permesso scritto.
 - Personaggi a fumetto di FantaTitano (Alex, 06/12): compaiono nelle formazioni del calcio, solo per i giocatori in `PERSONAGGI_ATTIVI` del repo FantaTitano (consenso verificato; chi lo ritira viene tolto lì e sparisce anche qui). Si leggono da lì con `lib/dati/personaggi.ts`, senza copie nel repo. Il giocatore si riconosce da squadra + nome completo; nel dubbio, nessun personaggio.
 - Le notizie di altre testate si riprendono solo verificate sulle fonti ufficiali, riscritte da capo e con il campo `fonti`. Mai copiare frasi.
 - Le classifiche seguono l'ordine ufficiale della federazione quando i punti coincidono (`conOrdineUfficiale`).

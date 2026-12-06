@@ -12,8 +12,13 @@ export const schemaFoto = z
   .object({
     /** percorso in public/ (es. /foto/2026/folgore-murata.jpg) o URL https */
     file: z.string().regex(/^(\/|https:\/\/)/, 'la foto va in public/ (inizia con /) o è un URL https'),
-    /** obbligatorio: diventa «© FSGC / Nome fotografo» */
+    /** obbligatorio: diventa «© FSGC / Nome fotografo» (o «Foto: Nome / Wikimedia Commons, licenza») */
     fotografo: z.string().min(3, 'manca il nome del fotografo'),
+    /** da dove viene: FSGC (predefinito) o una foto con licenza libera da Wikimedia Commons (scripts/foto-commons.mjs) */
+    fonte: z.enum(['FSGC', 'Wikimedia Commons']).default('FSGC'),
+    /** solo per Commons: la licenza esatta (CC0, CC BY 4.0, CC BY-SA 3.0, …) e la pagina della foto */
+    licenza: z.string().regex(/^(CC0|Pubblico dominio|CC BY(-SA)? \d\.\d)$/, 'licenza: CC0, Pubblico dominio, CC BY x.x o CC BY-SA x.x').optional(),
+    link: z.string().url().startsWith('https://commons.wikimedia.org/').optional(),
     /** chi ritrae davvero la foto: giocatore:<id>, squadra:<club> oppure ambiente */
     ritrae: z.string().regex(/^(giocatore:[a-z0-9_]+|squadra:[a-z0-9_]+|ambiente)$/, 'ritrae: giocatore:<id> | squadra:<club> | ambiente'),
     alt: z.string().min(5, 'serve una descrizione della foto (alt)'),
@@ -21,7 +26,10 @@ export const schemaFoto = z
     /** dove tenere il centro quando la foto si taglia (0 sinistra, 1 destra), come nel catalogo FantaTitano */
     centro: z.number().min(0).max(1).optional(),
   })
-  .strict();
+  .strict()
+  .refine((f) => f.fonte === 'FSGC' || (f.licenza && f.link), {
+    message: 'le foto di Wikimedia Commons vogliono licenza e link alla pagina della foto',
+  });
 
 export const schemaArticolo = z
   .object({
