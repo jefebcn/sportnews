@@ -1,15 +1,15 @@
 import Link from 'next/link';
 import { ArticoloGrande, ElencoArticoli } from '@/components/Articoli';
-import { BarraLive } from '@/components/BarraLive';
 import { BannerGanzerli } from '@/components/BannerGanzerli';
 import { BoxFantaTitano } from '@/components/BoxFantaTitano';
+import { LinguettaGiornata } from '@/components/LinguettaGiornata';
 import { ClassificaBreve, notaClassifica, TabellaClassifica } from '@/components/Classifica';
 import { TabelloneGiornata } from '@/components/Partite';
 import { RubricheSettimana, rubricheUscite } from '@/components/RubricheSettimana';
 import { Sezione } from '@/components/Sezione';
 import { articoli as tuttiGliArticoli } from '@/lib/contenuti/articoli';
 import { datiCalcio, datiFutsal } from '@/lib/dati';
-import { giornataAttuale, perGiornata } from '@/lib/dati/modello';
+import { giornataAttuale, partiteDiOggi, perGiornata } from '@/lib/dati/modello';
 import { ALTRI_SPORT } from '@/lib/sport';
 
 export const revalidate = 600;
@@ -33,13 +33,16 @@ export default async function Home() {
 
   return (
     <>
-      <BarraLive />
+      <LinguettaGiornata
+        giornata={gCalcio}
+        oggi={partiteDiOggi(calcio.partite, adesso).map((p) => ({ casa: p.casa, ospite: p.ospite, finita: p.golCasa !== null }))}
+      />
 
       <h1 className="sr-only">Titan Pulse, notizie sportive di San Marino</h1>
 
       <section className="contenitore mt-6 grid gap-4 lg:grid-cols-[minmax(0,1.75fr)_minmax(0,1fr)]" aria-label="In evidenza e risultati">
         {principale ? <ArticoloGrande a={principale} riempi /> : null}
-        <div className={`scheda flex flex-col px-4 py-3 sm:px-5 ${principale ? '' : 'lg:col-span-2'}`}>
+        <div id="giornata-calcio" className={`scheda hidden scroll-mt-24 flex-col lg:flex px-4 py-3 sm:px-5 ${principale ? '' : 'lg:col-span-2'}`}>
           <div className="flex items-center justify-between border-b border-notte/10 pb-2">
             <div>
               <p className="text-[11px] font-bold uppercase tracking-wider text-profondo">Campionato del Titano</p>
