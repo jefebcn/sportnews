@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import type { DatiSport } from '@/lib/dati';
 import type { EsitoForma as Esito, RigaClassifica } from '@/lib/dati/modello';
 import { Squadra } from './Squadra';
@@ -85,4 +86,28 @@ export function notaClassifica(d: Pick<DatiSport, 'ordineUfficiale' | 'partite'>
     : 'A pari punti l’ordine segue differenza reti e gol fatti, in attesa dei criteri ufficiali di parità.';
   const tavolino = d.partite.some((p) => p.stato === 'tavolino') ? ' Le partite decise a tavolino contano con il risultato assegnato.' : '';
   return `${ordine}${tavolino} Risultati dai referti ufficiali.`;
+}
+
+/** Scheda con la classifica in forma breve, accanto alle notizie (homepage). */
+export function ClassificaBreve({
+  d,
+  righe,
+  link = '/calcio/classifica',
+  titolo = 'Classifica',
+}: {
+  d: DatiSport;
+  righe: RigaClassifica[];
+  link?: string;
+  titolo?: string;
+}) {
+  return (
+    <div className="scheda self-start px-3 py-3 sm:px-4">
+      <div className="flex items-center justify-between px-1.5 pb-1">
+        <p className="titolo text-xl text-notte">{titolo}</p>
+        <Link href={link} className="link-sezione">Completa</Link>
+      </div>
+      <TabellaClassifica d={d} righe={righe} compatta />
+      <p className="mt-2 px-1.5 text-[11px] text-grigio">{notaClassifica(d)}</p>
+    </div>
+  );
 }

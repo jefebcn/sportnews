@@ -1,9 +1,9 @@
 import Link from 'next/link';
-import { ArticoloGrande, ArticoloLaterale, ElencoArticoli, NessunArticolo } from '@/components/Articoli';
+import { ArticoloGrande, ElencoArticoli } from '@/components/Articoli';
 import { BarraLive } from '@/components/BarraLive';
 import { BoxFantaTitano } from '@/components/BoxFantaTitano';
-import { notaClassifica, TabellaClassifica } from '@/components/Classifica';
-import { ListaPartite } from '@/components/Partite';
+import { ClassificaBreve, notaClassifica, TabellaClassifica } from '@/components/Classifica';
+import { TabelloneGiornata } from '@/components/Partite';
 import { RubricheSettimana } from '@/components/RubricheSettimana';
 import { Sezione } from '@/components/Sezione';
 import { articoli as tuttiGliArticoli } from '@/lib/contenuti/articoli';
@@ -18,16 +18,15 @@ export default async function Home() {
   const articoli = tuttiGliArticoli();
   const [calcio, futsal] = await Promise.all([datiCalcio(), datiFutsal().catch(() => null)]);
 
-  // In evidenza: prima gli articoli segnati «evidenza», poi i più recenti
-  const ordineEvidenza = [...articoli.filter((a) => a.evidenza), ...articoli.filter((a) => !a.evidenza)];
-  const [principale, ...laterali] = ordineEvidenza.slice(0, 3);
-  const inEvidenza = new Set(ordineEvidenza.slice(0, 3).map((a) => a.slug));
-  const ultime = articoli.filter((a) => !inEvidenza.has(a.slug)).slice(0, 8);
+  // In evidenza: prima l'articolo segnato «evidenza» più recente, poi tutti gli altri in ordine di data
+  const principale = articoli.find((a) => a.evidenza) ?? articoli[0];
+  const ultime = articoli.filter((a) => a !== principale).slice(0, 6);
 
   const gCalcio = giornataAttuale(calcio.partite);
+  const partiteCalcio = perGiornata(calcio.partite, gCalcio);
   const tabella = calcio.classifica;
 
-  const notizieFutsal = articoli.filter((a) => a.sport === 'futsal').slice(0, 3);
+  const notizieFutsal = articoli.filter((a) => a.sport === 'futsal' && a !== principale).slice(0, 3);
   const gFutsal = futsal ? giornataAttuale(futsal.partite) : 0;
   const altriSport = articoli.filter((a) => a.sport && ALTRI_SPORT.includes(a.sport as never)).slice(0, 4);
 
@@ -37,38 +36,42 @@ export default async function Home() {
 
       <h1 className="sr-only">Titan Pulse, notizie sportive di San Marino</h1>
 
-      {principale ? (
-        <section className={`contenitore mt-6 grid gap-4 ${laterali.length ? 'lg:grid-cols-[2fr_1fr]' : ''}`} aria-label="In evidenza">
-          <ArticoloGrande a={principale} />
-          {laterali.length ? (
-            <div className="grid gap-4">
-              {laterali.map((a) => (
-                <ArticoloLaterale key={a.slug} a={a} />
-              ))}
+      <section className="contenitore mt-6 grid gap-4 lg:grid-cols-[minmax(0,1.75fr)_minmax(0,1fr)]" aria-label="In evidenza e risultati">
+        {principale ? <ArticoloGrande a={principale} riempi /> : null}
+        <div className={`scheda flex flex-col px-4 py-3 sm:px-5 ${principale ? '' : 'lg:col-span-2'}`}>
+          <div className="flex items-center justify-between border-b border-notte/10 pb-2">
+            <div>
+              <p className="text-[11px] font-bold uppercase tracking-wider text-profondo">Campionato del Titano</p>
+              <p className="titolo text-2xl text-notte">{gCalcio}ª giornata</p>
             </div>
-          ) : null}
-        </section>
-      ) : null}
-
-      <Sezione id="campionato" titolo="Campionato del Titano" link="/calcio/classifica" testoLink="Classifica completa">
-        <div className="grid gap-4 lg:grid-cols-[1.1fr_1fr]">
-          <div className="scheda px-4 py-3 sm:px-5">
-            <div className="flex items-center justify-between border-b border-notte/10 pb-2">
-              <p className="titolo text-xl text-notte">{gCalcio}ª giornata</p>
-              <Link href={`/calcio/risultati/${gCalcio}`} className="link-sezione">Risultati</Link>
-            </div>
-            <ListaPartite d={calcio} partite={perGiornata(calcio.partite, gCalcio)} adesso={adesso} />
+            <Link href={`/calcio/risultati/${gCalcio}`} className="link-sezione">Tutti i dettagli</Link>
           </div>
-          <div className="scheda px-3 py-3 sm:px-4">
-            <TabellaClassifica d={calcio} righe={tabella.slice(0, 8)} compatta />
-            <p className="mt-2 px-1.5 text-[11px] text-grigio">{notaClassifica(calcio)}</p>
-          </div>
+          <TabelloneGiornata d={calcio} partite={partiteCalcio} adesso={adesso} />
         </div>
-      </Sezione>
+      </section>
 
-      <Sezione id="ultime" titolo="Ultime notizie" link="/notizie">
-        {ultime.length ? <ElencoArticoli articoli={ultime} /> : <NessunArticolo testo="Le prossime notizie compaiono qui." />}
-      </Sezione>
+      {ultime.length >= 4 ? (
+        <Sezione id="ultime" titolo="Ultime notizie" link="/notizie">
+          <div className="grid gap-4 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+            <ElencoArticoli articoli={ultime} />
+            <ClassificaBreve d={calcio} righe={ultime.length >= 6 ? tabella : tabella.slice(0, 8)} />
+          </div>
+        </Sezione>
+      ) : (
+        <>
+          {ultime.length ? (
+            <Sezione id="ultime" titolo="Ultime notizie" link="/notizie">
+              <ElencoArticoli articoli={ultime} />
+            </Sezione>
+          ) : null}
+          <Sezione id="classifica" titolo="Classifica" link="/calcio/classifica" testoLink="Classifica completa">
+            <div className="scheda px-3 py-3 sm:px-4">
+              <TabellaClassifica d={calcio} righe={tabella} />
+              <p className="mt-2 px-1.5 text-[11px] text-grigio">{notaClassifica(calcio)}</p>
+            </div>
+          </Sezione>
+        </>
+      )}
 
       <Sezione id="rubriche" titolo="Le rubriche della settimana" link="/rubriche">
         <RubricheSettimana articoli={articoli} adesso={adesso} />
@@ -76,15 +79,16 @@ export default async function Home() {
 
       {futsal ? (
         <Sezione id="futsal" titolo="Futsal" link="/futsal">
-          <div className="grid gap-4 lg:grid-cols-[1fr_1fr]">
-            {notizieFutsal.length ? <ElencoArticoli articoli={notizieFutsal} /> : null}
-            <div className={`scheda px-4 py-3 sm:px-5 ${notizieFutsal.length ? '' : 'lg:col-span-2'}`}>
+          {notizieFutsal.length ? <div className="mb-4"><ElencoArticoli articoli={notizieFutsal} /></div> : null}
+          <div className="grid gap-4 lg:grid-cols-2">
+            <div className="scheda px-4 py-3 sm:px-5">
               <div className="flex items-center justify-between border-b border-notte/10 pb-2">
                 <p className="titolo text-xl text-notte">{gFutsal}ª giornata</p>
-                <Link href={`/futsal/risultati/${gFutsal}`} className="link-sezione">Risultati</Link>
+                <Link href={`/futsal/risultati/${gFutsal}`} className="link-sezione">Tutti i dettagli</Link>
               </div>
-              <ListaPartite d={futsal} partite={perGiornata(futsal.partite, gFutsal)} adesso={adesso} />
+              <TabelloneGiornata d={futsal} partite={perGiornata(futsal.partite, gFutsal)} adesso={adesso} />
             </div>
+            <ClassificaBreve d={futsal} righe={futsal.classifica.slice(0, 8)} link="/futsal/classifica" titolo="Classifica futsal" />
           </div>
         </Sezione>
       ) : null}

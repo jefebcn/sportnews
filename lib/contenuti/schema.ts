@@ -18,6 +18,8 @@ export const schemaFoto = z
     ritrae: z.string().regex(/^(giocatore:[a-z0-9_]+|squadra:[a-z0-9_]+|ambiente)$/, 'ritrae: giocatore:<id> | squadra:<club> | ambiente'),
     alt: z.string().min(5, 'serve una descrizione della foto (alt)'),
     didascalia: z.string().optional(),
+    /** dove tenere il centro quando la foto si taglia (0 sinistra, 1 destra), come nel catalogo FantaTitano */
+    centro: z.number().min(0).max(1).optional(),
   })
   .strict();
 

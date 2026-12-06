@@ -22,14 +22,18 @@ function Meta({ a, chiaro = false }: { a: Articolo; chiaro?: boolean }) {
 }
 
 /** La notizia in evidenza: foto a tutto campo (se c'è) e titolo grande. */
-export function ArticoloGrande({ a }: { a: Articolo }) {
+export function ArticoloGrande({ a, riempi = false }: { a: Articolo; riempi?: boolean }) {
+  // riempi: da computer occupa tutta l'altezza della riga (accanto al tabellone della giornata)
+  const alto = riempi ? 'lg:aspect-auto lg:h-full lg:min-h-[460px]' : '';
   return (
-    <article className="group relative overflow-hidden rounded-lg bg-notte text-white">
-      <Link href={href(a)} className="block text-white no-underline">
+    <article className={`group relative overflow-hidden rounded-lg bg-notte text-white ${riempi ? 'lg:h-full' : ''}`}>
+      <Link href={href(a)} className={`block text-white no-underline ${riempi ? 'lg:h-full' : ''}`}>
         {a.foto ? (
-          <FotoConCredito foto={a.foto} priorita rapporto="aspect-[4/3] sm:aspect-[16/9]" />
+          <div className={riempi ? 'lg:h-full lg:[&>figure]:h-full' : ''}>
+            <FotoConCredito foto={a.foto} priorita rapporto={`aspect-[4/3] sm:aspect-[16/9] ${alto}`} />
+          </div>
         ) : (
-          <div aria-hidden className="aspect-[4/3] bg-[radial-gradient(120%_90%_at_85%_10%,#1c2b57_0%,#0a1430_60%)] sm:aspect-[21/9]" />
+          <div aria-hidden className={`aspect-[4/3] bg-[radial-gradient(120%_90%_at_85%_10%,#1c2b57_0%,#0a1430_60%)] sm:aspect-[21/9] ${alto}`} />
         )}
         <div className={`${a.foto ? 'absolute inset-x-0 bottom-0 bg-gradient-to-t from-notte via-notte/85 to-transparent pt-24' : 'absolute inset-0 flex flex-col justify-end'} px-5 pb-6 sm:px-8 sm:pb-8`}>
           <Meta a={a} chiaro />

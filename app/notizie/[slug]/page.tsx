@@ -9,7 +9,7 @@ import { TabellaClassifica } from '@/components/Classifica';
 import { Condividi } from '@/components/Condividi';
 import { RisultatiArticolo } from '@/components/RisultatiArticolo';
 import { EtichettaSport } from '@/components/EtichettaSport';
-import { FotoConCredito, credito } from '@/components/FotoConCredito';
+import { FotoConCredito } from '@/components/FotoConCredito';
 import { rubrica } from '@/content/rubriche';
 import { articoli, articolo } from '@/lib/contenuti/articoli';
 import { datiCalcio } from '@/lib/dati';
@@ -45,9 +45,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 /** Nel testo MDX le immagini vanno con il componente Foto, che obbliga al credito. */
 const componenti = {
-  Foto: (p: { file: string; fotografo: string; alt: string; didascalia?: string }) => (
-    <div className="not-prose my-8">
-      <FotoConCredito foto={{ ...p, ritrae: 'ambiente' }} didascalia />
+  Foto: (p: { file: string; fotografo: string; alt: string; didascalia?: string; ritrae?: string; centro?: number }) => (
+    <div className="not-prose -mx-4 my-8 sm:mx-0">
+      <FotoConCredito foto={{ ...p, ritrae: p.ritrae ?? 'ambiente', centro: p.centro === undefined ? undefined : Number(p.centro) }} didascalia sizes="(min-width: 768px) 680px, 100vw" />
     </div>
   ),
   img: () => {
@@ -101,7 +101,7 @@ export default async function PaginaArticolo({ params }: Props) {
               <span className="font-semibold text-white/80">{a.autore}</span> · <time dateTime={a.data.toISOString()}>{dataLunga(a.data)}</time> · {minuti} min di lettura
             </p>
           </div>
-          {!a.foto && partite.length ? (
+          {partite.length && (!a.foto || partite.length > 1) ? (
             <div className="mt-8">
               <RisultatiArticolo rif={partite} />
             </div>
@@ -113,8 +113,7 @@ export default async function PaginaArticolo({ params }: Props) {
         <div className="min-w-0">
           {a.foto ? (
             <div className="-mx-4 sm:mx-0 sm:pt-6">
-              <FotoConCredito foto={a.foto} priorita sizes="(min-width: 1024px) 800px, 100vw" />
-              {a.foto.didascalia ? <p className="px-4 pt-2 text-sm text-grigio sm:px-0">{a.foto.didascalia} · {credito(a.foto)}</p> : null}
+              <FotoConCredito foto={a.foto} priorita didascalia sizes="(min-width: 1024px) 800px, 100vw" />
             </div>
           ) : null}
 

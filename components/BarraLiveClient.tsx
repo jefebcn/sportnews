@@ -62,7 +62,7 @@ export function BarraLiveClient({ voci }: { voci: VoceBarra[] }) {
 
   return (
     <section aria-label="Partite di oggi" className="border-b border-white/10 bg-notte-2 text-white">
-      <div className="contenitore flex items-stretch gap-3 overflow-x-auto py-2.5 [scrollbar-width:none]">
+      <div className="contenitore relative flex items-stretch gap-3 overflow-x-auto py-2.5 [scrollbar-width:none]">
         <p className="titolo flex shrink-0 items-center gap-2 pr-1 text-lg text-lime">
           <span aria-hidden className="h-2 w-2 animate-pulse rounded-full bg-lime" />
           Oggi

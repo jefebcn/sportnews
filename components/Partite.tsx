@@ -1,6 +1,6 @@
 import type { DatiSport } from '@/lib/dati';
 import { giocata, type Partita } from '@/lib/dati/modello';
-import { giornoEOra } from '@/lib/formato';
+import { giornoEOra, ora } from '@/lib/formato';
 import { Squadra } from './Squadra';
 
 const ETICHETTA_STATO = { rinviata: 'Rinviata', sospesa: 'Sospesa', annullata: 'Annullata', tavolino: 'A tavolino' } as const;
@@ -62,3 +62,55 @@ export function ListaPartite({ d, partite, adesso }: { d: DatiSport; partite: Pa
   );
 }
 
+
+const giornoCorto = (d: string) =>
+  new Intl.DateTimeFormat('it-IT', { timeZone: 'Europe/Rome', weekday: 'short' }).format(new Date(d)).replace('.', '');
+const stessoGiorno = (a: Date, b: Date) =>
+  new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Rome' }).format(a) === new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Rome' }).format(b);
+const SIGLA_STATO = { rinviata: 'Rinv.', sospesa: 'Sosp.', annullata: 'Ann.', tavolino: 'Tav.' } as const;
+
+/** Una partita su una riga, come un tabellone: casa, punteggio (o ora), ospite. Per la homepage. */
+function RigaTabellone({ d, p, adesso }: { d: DatiSport; p: Partita; adesso: Date }) {
+  const c = d.club.get(p.casa);
+  const o = d.club.get(p.ospite);
+  const fatta = giocata(p);
+  const vinceCasa = fatta && (p.golCasa as number) > (p.golOspite as number);
+  const vinceOspite = fatta && (p.golOspite as number) > (p.golCasa as number);
+  let centro: React.ReactNode;
+  if (fatta) {
+    centro = (
+      <span className="numero text-lg text-notte">
+        {p.golCasa}<span className="px-1 text-notte/40">-</span>{p.golOspite}
+      </span>
+    );
+  } else if (p.stato) {
+    centro = <span className="text-[10px] font-bold uppercase tracking-wider text-grigio">{SIGLA_STATO[p.stato]}</span>;
+  } else if (p.inizio) {
+    centro = (
+      <span className="flex flex-col items-center leading-tight">
+        {!stessoGiorno(new Date(p.inizio), adesso) ? <span className="text-[10px] font-semibold uppercase text-grigio">{giornoCorto(p.inizio)}</span> : null}
+        <span className="text-sm font-bold text-notte">{ora(p.inizio)}</span>
+      </span>
+    );
+  } else {
+    centro = <span className="text-xs text-grigio">-</span>;
+  }
+  return (
+    <li className="grid grid-cols-[1fr_56px_1fr] items-center gap-1.5 py-2.5">
+      <Squadra nome={c?.nome ?? p.casa} colore={c?.colore} grassetto={vinceCasa} className="min-w-0 flex-row-reverse justify-start text-right text-sm" />
+      <span className="flex justify-center">{centro}</span>
+      <Squadra nome={o?.nome ?? p.ospite} colore={o?.colore} grassetto={vinceOspite} className="min-w-0 text-sm" />
+    </li>
+  );
+}
+
+/** La giornata in forma di tabellone, una partita per riga. */
+export function TabelloneGiornata({ d, partite, adesso = new Date() }: { d: DatiSport; partite: Partita[]; adesso?: Date }) {
+  return (
+    <ul className="divide-y divide-notte/10">
+      {partite.map((p) => (
+        <RigaTabellone key={`${p.giornata}-${p.casa}-${p.ospite}`} d={d} p={p} adesso={adesso} />
+      ))}
+    </ul>
+  );
+}
