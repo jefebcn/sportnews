@@ -7,6 +7,7 @@ import 'server-only';
 import { cache } from 'react';
 import { AGGIORNA_OGNI } from './fonte';
 import { calendarioFsgc, classificaUfficiale, partiteLiveFsgc, type LiveFsgc, type RigaUfficiale } from './fsgc-lettura';
+import { schedaPartitaDa, type SchedaPartita } from './fsgc-partita';
 import type { Esito, SportDati } from './modello';
 
 const PAGINE: Record<SportDati, string> = {
@@ -52,4 +53,17 @@ export async function liveFsgc(): Promise<LiveFsgc[] | null> {
 /** La pagina di una partita sul sito della federazione (solo indirizzi fsgc.sm). */
 export async function paginaPartita(url: string): Promise<string | null> {
   return /^https:\/\/www\.fsgc\.sm\/[a-z]{2}\/partita\/[a-z0-9-]+\/\d+$/.test(url) ? pagina(url, 30) : null;
+}
+
+/** L'indirizzo della partita sul sito della federazione, dal suo calendario (null se non c'è). */
+export const urlPartitaFsgc = cache(async (sport: SportDati, giornata: number, casa: string, ospite: string): Promise<string | null> => {
+  const html = await pagina(PAGINE[sport], AGGIORNA_OGNI);
+  if (!html) return null;
+  return calendarioFsgc(html).find((p) => p.giornata === giornata && p.casa === casa && p.ospite === ospite)?.url ?? null;
+});
+
+/** Cronaca, formazioni e statistiche di una partita, aggiornate ogni 30 secondi (null se la pagina non risponde). */
+export async function schedaPartita(url: string): Promise<SchedaPartita | null> {
+  const html = await paginaPartita(url);
+  return html ? schedaPartitaDa(html) : null;
 }

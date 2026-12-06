@@ -1,4 +1,6 @@
+import Link from 'next/link';
 import type { DatiSport } from '@/lib/dati';
+import { hrefPartita } from '@/lib/indirizzi';
 import { giocata, type Partita } from '@/lib/dati/modello';
 import { giornoEOra, ora } from '@/lib/formato';
 import { PartitaInCorso } from './PartitaInCorso';
@@ -25,6 +27,18 @@ export function StatoPartita({ p, adesso = new Date() }: { p: Partita; adesso?: 
   return <span className="text-xs font-semibold text-grigio">{giornoEOra(p.inizio)}</span>;
 }
 
+/** Tutta la riga porta alla pagina della partita (il link copre la riga, il testo resta leggibile). */
+function LinkPartita({ d, p }: { d: DatiSport; p: Partita }) {
+  const nome = (id: string) => d.club.get(id)?.nome ?? id;
+  return (
+    <Link href={hrefPartita(d.sport, p.giornata, p.casa, p.ospite)} className="absolute inset-0 z-10 rounded-md">
+      <span className="sr-only">
+        {nome(p.casa)}-{nome(p.ospite)}: cronaca, formazioni e statistiche
+      </span>
+    </Link>
+  );
+}
+
 /** Una partita: stato a sinistra, le due squadre una sotto l'altra con i gol (si legge bene anche sul telefono). */
 export function RigaPartita({ d, p, adesso }: { d: DatiSport; p: Partita; adesso?: Date }) {
   const c = d.club.get(p.casa);
@@ -45,11 +59,8 @@ export function RigaPartita({ d, p, adesso }: { d: DatiSport; p: Partita; adesso
     </>
   );
   return (
-    // l'id permette di arrivare alla partita dalla barra live (/calcio/risultati/12#casa-ospite)
-    <li
-      id={`${p.casa}-${p.ospite}`}
-      className="-mx-2 grid scroll-mt-28 grid-cols-[96px_1fr] items-center gap-3 rounded-md px-2 py-3 target:bg-brand/10 target:ring-1 target:ring-brand/40 sm:grid-cols-[120px_1fr]"
-    >
+    <li className="relative -mx-2 grid grid-cols-[96px_1fr] items-center gap-3 rounded-md px-2 py-3 hover:bg-ghiaccio sm:grid-cols-[120px_1fr]">
+      <LinkPartita d={d} p={p} />
       {oggi ? (
         <PartitaInCorso
           sport={d.sport}
@@ -111,7 +122,8 @@ function RigaTabellone({ d, p, adesso }: { d: DatiSport; p: Partita; adesso: Dat
     centro = <span className="text-xs text-grigio">-</span>;
   }
   return (
-    <li className="grid grid-cols-[1fr_56px_1fr] items-center gap-1.5 py-2.5">
+    <li className="relative -mx-2 grid grid-cols-[1fr_56px_1fr] items-center gap-1.5 rounded-md px-2 py-2.5 hover:bg-ghiaccio">
+      <LinkPartita d={d} p={p} />
       <Squadra nome={c?.nome ?? p.casa} colore={c?.colore} grassetto={vinceCasa} className="min-w-0 flex-row-reverse justify-start text-right text-sm" />
       <span className="flex justify-center">{centro}</span>
       <Squadra nome={o?.nome ?? p.ospite} colore={o?.colore} grassetto={vinceOspite} className="min-w-0 text-sm" />

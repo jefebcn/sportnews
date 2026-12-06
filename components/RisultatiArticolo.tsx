@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { datiDi } from '@/lib/dati';
+import { hrefPartita } from '@/lib/indirizzi';
 import { giocata, type Partita } from '@/lib/dati/modello';
 import { StatoPartita } from './Partite';
 import { nomeSquadra } from './Squadra';
@@ -35,7 +36,7 @@ export async function RisultatiArticolo({ rif }: { rif: string[] }) {
       {voci.map(({ x, p, c, o }) => (
         <Link
           key={`${x.g}-${p.casa}-${p.ospite}`}
-          href={`/${x.sport}/risultati/${p.giornata}`}
+          href={hrefPartita(x.sport, p.giornata, p.casa, p.ospite)}
           className="group flex flex-col gap-1.5 bg-notte-2 px-4 py-3 text-white no-underline hover:bg-notte-3 sm:gap-3 sm:px-5 sm:py-4"
         >
           <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-white/60">

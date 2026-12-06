@@ -1,6 +1,8 @@
 'use client';
 
+import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
+import { hrefPartita } from '@/lib/indirizzi';
 import { chiaveLive, type PartitaLive, type Tempo } from '@/lib/dati/live';
 
 export type VoceBarra = {
@@ -101,10 +103,9 @@ export function BarraLiveClient({ voci }: { voci: VoceBarra[] }) {
           const gc = v.golCasa ?? vivo?.gc ?? null;
           const go = v.golOspite ?? vivo?.go ?? null;
           return (
-            // link normale, non <Link>: così il browser evidenzia la partita di arrivo (:target)
-            <a
+            <Link
               key={v.chiave}
-              href={`/${v.sport}/risultati/${v.giornata}#${v.casa}-${v.ospite}`}
+              href={hrefPartita(v.sport, v.giornata, v.casa, v.ospite)}
               className={`flex shrink-0 items-center gap-3 rounded-md px-3 py-1.5 text-white no-underline transition-colors hover:bg-notte-3 ${giocando ? 'bg-notte-3 ring-1 ring-lime/60 hover:ring-lime' : 'bg-notte-3/70 hover:ring-1 hover:ring-brand/60'}`}
             >
               {giocando ? (
@@ -134,7 +135,7 @@ export function BarraLiveClient({ voci }: { voci: VoceBarra[] }) {
                   ) : null}
                 </span>
               ) : null}
-            </a>
+            </Link>
           );
         })}
       </div>
