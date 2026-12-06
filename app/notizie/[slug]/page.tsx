@@ -33,7 +33,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: a.titolo,
       description: a.sommario,
       publishedTime: a.data.toISOString(),
-      images: a.foto ? [{ url: a.foto.file, alt: a.foto.alt }] : undefined,
+      // senza foto si usa il logo della testata (mai una foto a caso)
+      images: a.foto ? [{ url: a.foto.file, alt: a.foto.alt }] : [{ url: '/brand/condivisione.png', width: 1200, height: 630, alt: SITO.nome }],
     },
   };
 }
@@ -66,7 +67,7 @@ export default async function PaginaArticolo({ params }: Props) {
     datePublished: a.data.toISOString(),
     dateModified: (a.correzioni.at(-1)?.data ?? a.data).toISOString(),
     author: { '@type': 'Organization', name: a.autore },
-    publisher: { '@type': 'Organization', name: SITO.nome },
+    publisher: { '@type': 'Organization', name: SITO.nome, logo: { '@type': 'ImageObject', url: `${SITO.url}/brand/logo-chiaro.png` } },
     image: a.foto ? [`${SITO.url}${a.foto.file}`] : undefined,
     mainEntityOfPage: `${SITO.url}/notizie/${a.slug}`,
   };
