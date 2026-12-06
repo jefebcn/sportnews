@@ -68,6 +68,16 @@ export function nomeFile(titolo) {
     .replace(/-$/, '');
 }
 
+/** L'autore leggibile: per un ritaglio («… derivative work: Nome») chi l'ha fatto, senza «( talk )» e simili. */
+export function autoreDa(artista = '') {
+  const a = (artista.match(/derivative work:\s*(.+)$/i)?.[1] ?? artista)
+    .replace(/\(\s*talk\s*\)/gi, '')
+    .replace(/\s+on Flickr \(Original version\)\s*(.+?)\s*\(Crop\)/i, ' (Flickr), ritaglio di $1')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return a || 'autore sconosciuto';
+}
+
 /** Il credito da scrivere sotto la foto. */
 export const credito = (v) => `Foto: ${v.autore} / Wikimedia Commons, ${v.licenza}`;
 
@@ -124,7 +134,7 @@ function voce({ p, cat }) {
   return {
     titolo: p.title,
     categoria: cat,
-    autore: v('Artist') || 'autore sconosciuto',
+    autore: autoreDa(v('Artist')),
     licenza: v('LicenseShortName'),
     data: v('DateTimeOriginal').slice(0, 10) || v('DateTime').slice(0, 10),
     descrizione: v('ImageDescription').slice(0, 400),

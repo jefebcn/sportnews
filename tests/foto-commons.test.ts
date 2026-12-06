@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error script in JavaScript senza tipi
-import { credito, licenzaLibera, nomeFile, pulito, SALTA } from '../scripts/foto-commons.mjs';
+import { autoreDa, credito, licenzaLibera, nomeFile, pulito, SALTA } from '../scripts/foto-commons.mjs';
 
 describe('foto libere da Commons', () => {
   it('tiene solo le licenze adatte a una testata e ai social', () => {
@@ -16,6 +16,9 @@ describe('foto libere da Commons', () => {
   it('nome del file e credito', () => {
     expect(nomeFile('File:Darwin Cubillán v. Riccardo Suardi.jpg')).toBe('darwin-cubillan-v-riccardo-suardi');
     expect(pulito('<a href="x">Biello di Biella</a>&nbsp;')).toBe('Biello di Biella');
+    expect(autoreDa('Cruceta_v._Chapelli_(Rimini_@_San_Marino)_2012.jpg : Biello di Biella derivative work: Biello di Biella')).toBe('Biello di Biella');
+    expect(autoreDa('Cake6 ( talk )')).toBe('Cake6');
+    expect(autoreDa('mwlguide on Flickr (Original version) UCinternational (Crop)')).toBe('mwlguide (Flickr), ritaglio di UCinternational');
     expect(credito({ autore: 'Marco Tiezzi', licenza: 'CC BY-SA 3.0' })).toBe('Foto: Marco Tiezzi / Wikimedia Commons, CC BY-SA 3.0');
   });
 });
