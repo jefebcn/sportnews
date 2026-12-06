@@ -1,3 +1,4 @@
+import { credito } from '@/components/FotoConCredito';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -48,7 +49,7 @@ function RigaArticolo({ a, s }: { a: Articolo; s: Stato }) {
         <time dateTime={a.data.toISOString()}>{giornoEOra(a.data)}</time>
         {a.sport ? <span>{a.sport}</span> : null}
         <span>{contaParole(a.corpo)} parole</span>
-        <span>{a.foto ? `foto © FSGC / ${a.foto.fotografo}` : 'senza foto'}</span>
+        <span>{a.foto ? `foto ${credito(a.foto)}` : 'senza foto'}</span>
         <span>{a.fonti.length ? `${a.fonti.length} ${a.fonti.length === 1 ? 'fonte' : 'fonti'}` : 'articolo nostro'}</span>
       </div>
       <p className="mt-1 font-semibold leading-snug">

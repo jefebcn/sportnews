@@ -45,11 +45,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 /** Nel testo MDX le immagini vanno con il componente Foto, che obbliga al credito. */
 const componenti = {
-  Foto: (p: { file: string; fotografo: string; alt: string; didascalia?: string; ritrae?: string; centro?: number }) => (
-    <div className="not-prose -mx-4 my-8 sm:mx-0">
-      <FotoConCredito foto={{ ...p, ritrae: p.ritrae ?? 'ambiente', centro: p.centro === undefined ? undefined : Number(p.centro) }} didascalia sizes="(min-width: 768px) 680px, 100vw" />
-    </div>
-  ),
+  Foto: (p: { file: string; fotografo: string; alt: string; didascalia?: string; ritrae?: string; centro?: number; fonte?: string; licenza?: string; link?: string }) => {
+    const fonte = p.fonte === 'Wikimedia Commons' ? 'Wikimedia Commons' : 'FSGC';
+    if (fonte === 'Wikimedia Commons' && (!p.licenza || !p.link)) {
+      throw new Error('<Foto fonte="Wikimedia Commons"> vuole anche licenza="…" e link="https://commons.wikimedia.org/…"');
+    }
+    return (
+      <div className="not-prose -mx-4 my-8 sm:mx-0">
+        <FotoConCredito
+          foto={{ ...p, fonte, ritrae: p.ritrae ?? 'ambiente', centro: p.centro === undefined ? undefined : Number(p.centro) }}
+          didascalia
+          sizes="(min-width: 768px) 680px, 100vw"
+        />
+      </div>
+    );
+  },
   img: () => {
     throw new Error('Nel testo degli articoli le immagini si mettono con <Foto file="…" fotografo="…" alt="…" />');
   },

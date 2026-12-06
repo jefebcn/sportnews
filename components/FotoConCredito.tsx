@@ -1,8 +1,9 @@
 import Image from 'next/image';
 import type { Foto } from '@/lib/contenuti/schema';
 
-/** Ogni foto porta il credito «© FSGC / Nome fotografo». */
-export const credito = (f: Foto) => `© FSGC / ${f.fotografo}`;
+/** Ogni foto porta il credito: «© FSGC / Nome fotografo», o per le foto libere «Foto: Nome / Wikimedia Commons, CC BY-SA 3.0». */
+export const credito = (f: Pick<Foto, 'fotografo' | 'fonte' | 'licenza'>) =>
+  f.fonte === 'Wikimedia Commons' ? `Foto: ${f.fotografo} / Wikimedia Commons, ${f.licenza}` : `© FSGC / ${f.fotografo}`;
 
 export function FotoConCredito({
   foto,
@@ -30,7 +31,13 @@ export function FotoConCredito({
       {didascalia ? (
         <figcaption className="mt-2 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 px-4 text-sm text-grigio sm:px-0">
           {foto.didascalia ? <span>{foto.didascalia}</span> : <span />}
-          <span className="text-xs italic">{credito(foto)}</span>
+          {foto.link ? (
+            <a href={foto.link} target="_blank" rel="noopener" className="text-xs italic underline underline-offset-2">
+              {credito(foto)}
+            </a>
+          ) : (
+            <span className="text-xs italic">{credito(foto)}</span>
+          )}
         </figcaption>
       ) : null}
     </figure>

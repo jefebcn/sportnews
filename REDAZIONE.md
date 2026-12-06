@@ -38,7 +38,30 @@ Nessuno, oltre ad Alex, tocca Vercel, le variabili d'ambiente o le chiavi.
 - La federazione scrive in fondo ai suoi comunicati che le sue foto sono «liberamente utilizzabili, riconoscendo i diritti di immagine alla ©FSGC» (Alex le ha ammesse il 06/12). Se il catalogo non ha la foto giusta, per esempio per le Nazionali, si può usare la foto di un articolo FSGC. Il fotografo è nella didascalia dell'articolo («©FSGC/Pruccoli | …»). La foto va ridimensionata a 1024 px, senza dati EXIF.
 - Il credito è sempre «© FSGC / Nome fotografo», sotto la foto. Le foto il cui credito è solo «©FSGC», senza il nome, non si usano.
 - Se il titolo o la didascalia nominano un giocatore, la foto deve essere davvero lui. Altrimenti si usa una foto di squadra o nessuna foto.
-- Le foto di altre testate (San Marino RTV, giornali, siti) non si usano, nemmeno citandole: sono loro. Vale anche per gli altri sport: senza una foto nostra o con permesso scritto, l'articolo esce senza foto.
+- Le foto di altre testate (San Marino RTV, giornali, siti) non si usano, nemmeno citandole: sono loro. Neanche quelle del Flickr del CONS, che sono «tutti i diritti riservati», finché non arriva un permesso scritto.
+- **Altri sport: foto libere da Wikimedia Commons.** Solo licenze CC0, pubblico dominio, CC BY e CC BY-SA (mai NC o ND). Le trova e le scarica lo script, che salta tutto il resto:
+
+  ```bash
+  node scripts/foto-commons.mjs                                    # tutte le categorie dello sport di San Marino → foto-libere/
+  node scripts/foto-commons.mjs --categoria "San Marino Baseball games"
+  node scripts/foto-commons.mjs --cartella ~/Desktop/foto-libere   # in un'altra cartella (per Instagram)
+  ```
+
+  Ogni foto esce a 1600 px senza dati EXIF. In `foto-libere/CREDITI.md` c'è il credito pronto. Per usarla in un articolo si copia in `public/foto/<anno>/` e nel frontmatter si scrive:
+
+  ```yaml
+  foto:
+    file: /foto/2026/stadio-baseball-serravalle.jpg
+    fotografo: Biello di Biella
+    fonte: Wikimedia Commons
+    licenza: CC BY-SA 3.0
+    link: https://commons.wikimedia.org/wiki/File:...
+    ritrae: ambiente
+    alt: ...
+    didascalia: ... (foto d'archivio)
+  ```
+
+  Su Instagram il credito va nella didascalia: «Foto: Nome / Wikimedia Commons, CC BY-SA 3.0». Con CC BY-SA, una grafica fatta modificando la foto si pubblica con la stessa licenza.
 
 ## Le fonti
 
