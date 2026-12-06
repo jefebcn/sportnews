@@ -7,7 +7,9 @@ import { tempoDaCronaca, type Giocatore, type RigaCronaca, type SchedaPartita, t
 import { chiavePartita, giocata, golDellaPartita, type Partita, type SportDati } from '@/lib/dati/modello';
 import { dataLunga, ora } from '@/lib/formato';
 import { ArticoloRiga } from './Articoli';
-import { CampoFormazioni } from './CampoFormazioni';
+import { CampoFormazioni, type GiocatoreCampo } from './CampoFormazioni';
+import { personaggi } from '@/lib/dati/personaggi';
+import { personaggioDi, type Personaggi } from '@/lib/dati/personaggi-lettura';
 import { AggiornaPagina } from './AggiornaPagina';
 import { SchedeTab } from './SchedeTab';
 import { nomeSquadra } from './Squadra';
@@ -120,14 +122,22 @@ function ElencoGiocatori({ titolo, casa, ospite }: { titolo: string; casa: Gioca
   );
 }
 
-function Formazioni({ s, casa, ospite }: { s: SchedaPartita; casa: Lato; ospite: Lato }) {
+const conPersonaggi = (giocatori: Giocatore[], club: string, pers: Personaggi): GiocatoreCampo[] =>
+  giocatori.map((g) => ({ ...g, personaggio: personaggioDi(pers, club, g.slug) }));
+
+function Formazioni({ s, casa, ospite, pers }: { s: SchedaPartita; casa: Lato; ospite: Lato; pers: Personaggi }) {
   const f = s.formazioni;
   if (!f || (!f.titolari.casa.length && !f.titolari.ospite.length)) {
     return <p className="scheda px-4 py-6 text-center text-sm text-grigio">Le formazioni escono poco prima del calcio d&apos;inizio.</p>;
   }
   return (
     <div className="space-y-4">
-      <CampoFormazioni casa={casa} ospite={ospite} titolari={f.titolari} cronaca={s.cronaca} />
+      <CampoFormazioni
+        casa={casa}
+        ospite={ospite}
+        titolari={{ casa: conPersonaggi(f.titolari.casa, casa.id, pers), ospite: conPersonaggi(f.titolari.ospite, ospite.id, pers) }}
+        cronaca={s.cronaca}
+      />
       <div className="scheda grid grid-cols-2 gap-3 px-4 py-3 text-sm" aria-label="Allenatori">
         {[
           { l: casa, a: f.allenatori.casa, destra: false },
@@ -188,6 +198,8 @@ function Squadrona({ l, vince }: { l: Lato; vince: boolean }) {
 export async function PaginaPartita({ sport, p, d }: { sport: SportDati; p: Partita; d: Awaited<ReturnType<typeof datiDi>> }) {
   const url = await urlPartitaFsgc(sport, p.giornata, p.casa, p.ospite);
   const s = url ? await schedaPartita(url) : null;
+  // i personaggi FantaTitano sono solo del calcio (chi ha dato il consenso)
+  const pers: Personaggi = sport === 'calcio' && s?.formazioni ? await personaggi() : new Map();
   const c = d.club.get(p.casa);
   const o = d.club.get(p.ospite);
   const casa: Lato = { id: p.casa, nome: c?.nome ?? p.casa, colore: c?.colore ?? '#B8C2D6' };
@@ -284,7 +296,7 @@ export async function PaginaPartita({ sport, p, d }: { sport: SportDati; p: Part
                   </div>
                 ),
               },
-              { nome: 'Formazioni', contenuto: <Formazioni s={s} casa={casa} ospite={ospite} /> },
+              { nome: 'Formazioni', contenuto: <Formazioni s={s} casa={casa} ospite={ospite} pers={pers} /> },
               { nome: 'Statistiche', contenuto: <Statistiche s={s} casa={casa} ospite={ospite} /> },
             ]}
           />

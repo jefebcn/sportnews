@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { Giocatore, RigaCronaca } from '@/lib/dati/fsgc-partita';
 import { lineeDa, segniDa, testoSu } from '@/lib/dati/schieramento';
 
-const g = (nome: string, ruolo: string | null): Giocatore => ({ numero: null, nome, ruolo, capitano: false });
+const g = (nome: string, ruolo: string | null): Giocatore => ({ numero: null, nome, ruolo, capitano: false, slug: null });
 const squadra = (d: number, c: number, a: number) => [
   g('P', 'Portiere'),
   ...Array.from({ length: d }, (_, i) => g(`D${i}`, 'Difensore')),

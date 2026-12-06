@@ -5,7 +5,7 @@
  */
 import type { Giocatore, Lato, RigaCronaca } from './fsgc-partita';
 
-export type Linee = { portieri: Giocatore[]; linee: Giocatore[][]; /** «3-4-3», solo se tutti i ruoli sono noti */ modulo: string | null };
+export type Linee<G extends Giocatore = Giocatore> = { portieri: G[]; linee: G[][]; /** «3-4-3», solo se tutti i ruoli sono noti */ modulo: string | null };
 
 const LINEA: [RegExp, number][] = [
   [/^portier/i, 0],
@@ -14,9 +14,9 @@ const LINEA: [RegExp, number][] = [
   [/^attacc/i, 3],
 ];
 
-export function lineeDa(titolari: Giocatore[]): Linee {
-  const gruppi: Giocatore[][] = [[], [], [], []];
-  const ignoti: Giocatore[] = [];
+export function lineeDa<G extends Giocatore>(titolari: G[]): Linee<G> {
+  const gruppi: G[][] = [[], [], [], []];
+  const ignoti: G[] = [];
   for (const g of titolari) {
     const i = LINEA.find(([re]) => re.test(g.ruolo ?? ''))?.[1];
     if (i === undefined) ignoti.push(g);

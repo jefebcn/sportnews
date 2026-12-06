@@ -19,7 +19,7 @@ const fase = (t: string, min: string) => `<tr><td colspan="3"><i class="fa-solid
 const giocatore = (n: string, nome: string, ruolo: string, capitano = false) =>
   `<td class="col-1"><p class="mb-0 fw-bold">${n}</p></td><td class="col-5"><a href="#" class="fw-bold">${nome}</a>${capitano ? '<i class="fa-solid fa-circle-c me-1"></i>' : ''}<p class="mb-0 fw-italic">${ruolo}</p></td>`;
 const ospiteG = (n: string, nome: string, ruolo: string) =>
-  `<td class="col-5"><div class="text-end"><a href="#" class="fw-bold">${nome}</a></div><p class="text-end mb-0 fw-italic">${ruolo}</p></td><td class="col-1"><p class="mb-0 fw-bold">${n}</p></td>`;
+  `<td class="col-5"><div class="text-end"><a href="https://www.fsgc.sm/it/giocatore/${nome.toLowerCase().replace(/[^a-z]+/g, '-')}/7" class="fw-bold">${nome}</a></div><p class="text-end mb-0 fw-italic">${ruolo}</p></td><td class="col-1"><p class="mb-0 fw-bold">${n}</p></td>`;
 const stat = (casa: number, voce: string, ospite: number) =>
   `<tr><td class="col"><div><i></i><span class="fw-bold mb-0">${casa}</span></div></td><td class="col-9"><p class="fw-bold mb-0">${voce}</p></td><td class="col"><div><span class="fw-bold mb-0">${ospite}</span><i></i></div></td></tr>`;
 
@@ -78,8 +78,8 @@ describe('pagina partita della federazione', () => {
   it('legge arbitri, formazioni e statistiche', () => {
     expect(s.ufficiali).toEqual([{ ruolo: 'Arbitro', nome: 'Rossi Mario' }, { ruolo: 'Assistente', nome: 'Bianchi Luca' }]);
     expect(s.formazioni?.allenatori).toEqual({ casa: 'Benedetti Francesco', ospite: 'Rossi Paolo' });
-    expect(s.formazioni?.titolari.casa[1]).toEqual({ numero: '40', nome: 'F. Quaranta', ruolo: 'Difensore', capitano: true });
-    expect(s.formazioni?.titolari.ospite[1]).toEqual({ numero: '3', nome: 'G. Rigoni', ruolo: 'Difensore', capitano: false });
+    expect(s.formazioni?.titolari.casa[1]).toEqual({ numero: '40', nome: 'F. Quaranta', ruolo: 'Difensore', capitano: true, slug: null });
+    expect(s.formazioni?.titolari.ospite[1]).toEqual({ numero: '3', nome: 'G. Rigoni', ruolo: 'Difensore', capitano: false, slug: 'g-rigoni' });
     expect(s.formazioni?.panchina.ospite).toHaveLength(1);
     expect(s.statistiche).toEqual([
       { voce: 'Gol', casa: 2, ospite: 1 },

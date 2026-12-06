@@ -16,7 +16,8 @@ export type RigaCronaca =
   | { genere: 'fase'; testo: string; minuto: string | null }
   | { genere: 'eventi'; minuto: string | null; casa: VoceCronaca[]; ospite: VoceCronaca[] };
 
-export type Giocatore = { numero: string | null; nome: string; ruolo: string | null; capitano: boolean };
+/** `slug`: il nome completo dal link della federazione («olivieri-alberto»), per riconoscere il giocatore. */
+export type Giocatore = { numero: string | null; nome: string; ruolo: string | null; capitano: boolean; slug: string | null };
 export type Formazioni = {
   allenatori: { casa: string | null; ospite: string | null };
   titolari: { casa: Giocatore[]; ospite: Giocatore[] };
@@ -107,7 +108,8 @@ function giocatoreDa(cella: string): Giocatore | null {
   const nome = cella.match(/<a\b[^>]*>([\s\S]*?)<\/a>/i);
   if (!nome || !testo(nome[1])) return null;
   const ruolo = cella.match(/<p\b[^>]*fw-italic[^>]*>([\s\S]*?)<\/p>/i);
-  return { numero: null, nome: testo(nome[1]), ruolo: ruolo ? testo(ruolo[1]) || null : null, capitano: /fa-circle-c\b/.test(cella) };
+  const slug = cella.match(/\/giocatore\/([a-z0-9-]+)\/\d+/i)?.[1]?.toLowerCase() ?? null;
+  return { numero: null, nome: testo(nome[1]), ruolo: ruolo ? testo(ruolo[1]) || null : null, capitano: /fa-circle-c\b/.test(cella), slug };
 }
 
 export function formazioniDa(html: string): Formazioni | null {

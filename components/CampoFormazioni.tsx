@@ -1,11 +1,15 @@
 import type { Giocatore, RigaCronaca } from '@/lib/dati/fsgc-partita';
 import { lineeDa, segniDa, testoSu, type Segni } from '@/lib/dati/schieramento';
 import { nomeSquadra } from './Squadra';
+import { FANTATITANO_URL } from '@/lib/sport';
+
+/** Un titolare, con il personaggio FantaTitano se il giocatore ha dato il consenso. */
+export type GiocatoreCampo = Giocatore & { personaggio?: string | null };
 
 type Lato = { id: string; nome: string; colore: string };
 
 /** Un titolare sul campo: cerchio nel colore della squadra con il numero, sotto il nome. */
-function Pedina({ g, colore, segni }: { g: Giocatore; colore: string; segni?: Segni }) {
+function Pedina({ g, colore, segni }: { g: GiocatoreCampo; colore: string; segni?: Segni }) {
   const s = segni;
   const descrizione = [
     g.capitano ? 'capitano' : '',
@@ -18,12 +22,31 @@ function Pedina({ g, colore, segni }: { g: Giocatore; colore: string; segni?: Se
   return (
     <li className="flex w-[19%] min-w-0 max-w-[88px] flex-col items-center text-center">
       <span className="relative">
-        <span
-          className="numero flex h-8 w-8 items-center justify-center rounded-full text-[15px] shadow-[0_1px_3px_rgba(0,0,0,0.35)] ring-2 ring-white sm:h-10 sm:w-10 sm:text-lg"
-          style={{ backgroundColor: colore, color: testoSu(colore) }}
-        >
-          {g.numero ?? ''}
-        </span>
+        {g.personaggio ? (
+          <span className="relative block h-14 w-12 sm:h-[76px] sm:w-16">
+            {/* eslint-disable-next-line @next/next/no-img-element -- immagine di FantaTitano, già leggera (webp) */}
+            <img
+              src={g.personaggio}
+              alt=""
+              loading="lazy"
+              decoding="async"
+              className="h-full w-full object-contain object-bottom [filter:drop-shadow(0_2px_2px_rgba(0,0,0,0.45))]"
+            />
+            <span
+              className="numero absolute -bottom-1 -right-1.5 flex h-5 min-w-5 items-center justify-center rounded-full px-0.5 text-[11px] ring-2 ring-white sm:h-6 sm:min-w-6 sm:text-xs"
+              style={{ backgroundColor: colore, color: testoSu(colore) }}
+            >
+              {g.numero ?? ''}
+            </span>
+          </span>
+        ) : (
+          <span
+            className="numero flex h-8 w-8 items-center justify-center rounded-full text-[15px] shadow-[0_1px_3px_rgba(0,0,0,0.35)] ring-2 ring-white sm:h-10 sm:w-10 sm:text-lg"
+            style={{ backgroundColor: colore, color: testoSu(colore) }}
+          >
+            {g.numero ?? ''}
+          </span>
+        )}
         {g.capitano ? (
           <span aria-hidden className="absolute -bottom-1 -left-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-notte text-[9px] font-bold text-white ring-1 ring-white">
             C
@@ -52,7 +75,7 @@ function Pedina({ g, colore, segni }: { g: Giocatore; colore: string; segni?: Se
   );
 }
 
-function Riga({ giocatori, colore, segni }: { giocatori: Giocatore[]; colore: string; segni: Map<string, Segni> }) {
+function Riga({ giocatori, colore, segni }: { giocatori: GiocatoreCampo[]; colore: string; segni: Map<string, Segni> }) {
   return (
     <ul className="flex items-start justify-around gap-0.5 px-1">
       {giocatori.map((g, i) => (
@@ -63,7 +86,7 @@ function Riga({ giocatori, colore, segni }: { giocatori: Giocatore[]; colore: st
 }
 
 /** Metà campo di una squadra: dal portiere verso il centro (casa in alto, ospiti in basso). */
-function Meta({ titolari, l, cronaca, lato }: { titolari: Giocatore[]; l: Lato; cronaca: RigaCronaca[]; lato: 'casa' | 'ospite' }) {
+function Meta({ titolari, l, cronaca, lato }: { titolari: GiocatoreCampo[]; l: Lato; cronaca: RigaCronaca[]; lato: 'casa' | 'ospite' }) {
   const { portieri, linee } = lineeDa(titolari);
   const segni = segniDa(cronaca, lato);
   const righe = [portieri, ...linee];
@@ -101,9 +124,10 @@ export function CampoFormazioni({
 }: {
   casa: Lato;
   ospite: Lato;
-  titolari: { casa: Giocatore[]; ospite: Giocatore[] };
+  titolari: { casa: GiocatoreCampo[]; ospite: GiocatoreCampo[] };
   cronaca: RigaCronaca[];
 }) {
+  const conPersonaggio = [...titolari.casa, ...titolari.ospite].some((g) => g.personaggio);
   const mCasa = lineeDa(titolari.casa).modulo;
   const mOspite = lineeDa(titolari.ospite).modulo;
   return (
@@ -130,6 +154,20 @@ export function CampoFormazioni({
       <figcaption className="border-t border-notte/10 px-3 py-2 text-xs leading-relaxed text-grigio">
         Schieramento per ruoli: le linee seguono il ruolo con cui la federazione registra ogni giocatore, non il modulo ufficiale, che
         non viene pubblicato.
+        {conPersonaggio ? (
+          <>
+            {' '}I personaggi a fumetto sono di{' '}
+            <a
+              href={`${FANTATITANO_URL}/?utm_source=titanpulse&utm_medium=referral&utm_campaign=personaggi&utm_content=formazione`}
+              className="font-semibold text-notte underline underline-offset-2"
+              target="_blank"
+              rel="noopener"
+            >
+              Fantatitano
+            </a>
+            , per i giocatori che hanno dato il consenso.
+          </>
+        ) : null}
       </figcaption>
     </figure>
   );
