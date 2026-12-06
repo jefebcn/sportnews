@@ -9,7 +9,7 @@ export type GiocatoreCampo = Giocatore & { personaggio?: string | null };
 type Lato = { id: string; nome: string; colore: string };
 
 /** Un titolare sul campo: cerchio nel colore della squadra con il numero, sotto il nome. */
-function Pedina({ g, colore, segni }: { g: GiocatoreCampo; colore: string; segni?: Segni }) {
+function Pedina({ g, colore, segni, larghezza = 'w-[19%] max-w-[88px]' }: { g: GiocatoreCampo; colore: string; segni?: Segni; larghezza?: string }) {
   const s = segni;
   const descrizione = [
     g.capitano ? 'capitano' : '',
@@ -20,7 +20,7 @@ function Pedina({ g, colore, segni }: { g: GiocatoreCampo; colore: string; segni
     s?.uscito ? `sostituito al ${s.uscito}` : '',
   ].filter(Boolean);
   return (
-    <li className="flex w-[19%] min-w-0 max-w-[88px] flex-col items-center text-center">
+    <li className={`flex min-w-0 flex-col items-center text-center ${larghezza}`}>
       <span className="relative">
         {g.personaggio ? (
           <span className="relative block h-14 w-12 sm:h-[76px] sm:w-16">
@@ -100,6 +100,25 @@ function Meta({ titolari, l, cronaca, lato }: { titolari: GiocatoreCampo[]; l: L
   );
 }
 
+/** Da computer: metà campo in orizzontale, dal portiere (sul bordo) verso il centro; casa a sinistra. */
+function MetaOrizzontale({ titolari, l, cronaca, lato }: { titolari: GiocatoreCampo[]; l: Lato; cronaca: RigaCronaca[]; lato: 'casa' | 'ospite' }) {
+  const { portieri, linee } = lineeDa(titolari);
+  const segni = segniDa(cronaca, lato);
+  const colonne = [portieri, ...linee];
+  const ordine = lato === 'casa' ? colonne : [...colonne].reverse();
+  return (
+    <div className={`relative flex flex-1 items-stretch justify-around ${lato === 'casa' ? 'pl-3 pr-5' : 'pl-5 pr-3'}`}>
+      {ordine.map((c, i) => (
+        <ul key={i} className="flex flex-col items-center justify-around py-4">
+          {c.map((g, j) => (
+            <Pedina key={`${g.nome}-${j}`} g={g} colore={l.colore} segni={segni.get(g.nome)} larghezza="w-[92px]" />
+          ))}
+        </ul>
+      ))}
+    </div>
+  );
+}
+
 function Intestazione({ l, modulo }: { l: Lato; modulo: string | null }) {
   return (
     <div className="flex items-center justify-between gap-3 px-3 py-2.5">
@@ -131,7 +150,10 @@ export function CampoFormazioni({
   const mCasa = lineeDa(titolari.casa).modulo;
   const mOspite = lineeDa(titolari.ospite).modulo;
   return (
-    <figure className="scheda overflow-hidden">
+    // da computer il campo esce dalla colonna del testo, per avere spazio in orizzontale
+    <figure className="scheda overflow-hidden lg:relative lg:left-1/2 lg:w-[min(1120px,calc(100vw-4rem))] lg:-translate-x-1/2">
+      {/* telefono e tablet: campo in verticale, casa in alto */}
+      <div className="lg:hidden">
       <Intestazione l={casa} modulo={mCasa} />
       <div
         className="relative mx-auto flex min-h-[620px] flex-col overflow-hidden sm:min-h-[720px]"
@@ -151,6 +173,33 @@ export function CampoFormazioni({
         </div>
       </div>
       <Intestazione l={ospite} modulo={mOspite} />
+      </div>
+
+      {/* computer: campo in orizzontale, casa a sinistra */}
+      <div className="hidden lg:block">
+        <div className="grid grid-cols-2">
+          <Intestazione l={casa} modulo={mCasa} />
+          <div className="[&>div]:flex-row-reverse">
+            <Intestazione l={ospite} modulo={mOspite} />
+          </div>
+        </div>
+        <div
+          className="relative flex h-[600px] overflow-hidden"
+          style={{ background: 'repeating-linear-gradient(90deg, #2f7d4b 0 64px, #2a7344 64px 128px)' }}
+          role="img"
+          aria-label={`Schieramento per ruoli: ${casa.nome}${mCasa ? ` ${mCasa}` : ''} contro ${ospite.nome}${mOspite ? ` ${mOspite}` : ''}`}
+        >
+          <div aria-hidden className="pointer-events-none absolute inset-2 rounded-sm border-2 border-white/40" />
+          <div aria-hidden className="pointer-events-none absolute inset-y-2 left-1/2 border-l-2 border-white/40" />
+          <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 h-32 w-32 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white/40" />
+          <div aria-hidden className="pointer-events-none absolute left-2 top-1/2 h-1/2 w-24 -translate-y-1/2 border-2 border-l-0 border-white/40" />
+          <div aria-hidden className="pointer-events-none absolute right-2 top-1/2 h-1/2 w-24 -translate-y-1/2 border-2 border-r-0 border-white/40" />
+          <div className="relative flex flex-1">
+            <MetaOrizzontale titolari={titolari.casa} l={casa} cronaca={cronaca} lato="casa" />
+            <MetaOrizzontale titolari={titolari.ospite} l={ospite} cronaca={cronaca} lato="ospite" />
+          </div>
+        </div>
+      </div>
       <figcaption className="border-t border-notte/10 px-3 py-2 text-xs leading-relaxed text-grigio">
         Schieramento per ruoli: le linee seguono il ruolo con cui la federazione registra ogni giocatore, non il modulo ufficiale, che
         non viene pubblicato.
