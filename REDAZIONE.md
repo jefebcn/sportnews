@@ -58,7 +58,7 @@ Ogni mattina una sessione automatica di Claude prepara le bozze dalle fonti e ap
 
 1. Legge `CLAUDE.md` e questa guida.
 2. Lancia `node scripts/fonti.mjs --giorni 2`.
-3. Salta le notizie già proposte nelle pull request `bozze/...` ancora aperte (`gh pr list --state open`, gli indirizzi sono nel testo della pull request).
+3. Salta le notizie già proposte nei rami `bozze/...` non ancora uniti a `main`. Per vederle: `git fetch origin 'refs/heads/bozze/*:refs/remotes/origin/bozze/*'`, poi per ogni ramo `git show origin/<ramo>:content/fonti-viste.json`.
 4. Sceglie solo sport di San Marino: squadre, atleti, nazionali, federazioni e manifestazioni di San Marino. Scarta:
    - doppioni (la stessa notizia da più fonti diventa un solo articolo, con tutte le fonti);
    - annunci di dirette TV;
@@ -74,7 +74,7 @@ Ogni mattina una sessione automatica di Claude prepara le bozze dalle fonti e ap
    - stile del sito: frasi brevi, niente aggettivi inutili, nomi completi alla prima citazione.
 7. Segna come viste tutte le notizie considerate, scritte e scartate (`--segna`).
 8. Lancia `npm test` e `npm run build`.
-9. Crea il ramo `bozze/AAAA-MM-GG`, fa commit e push, e apre la pull request «Bozze del <giorno>». Nel testo mette:
+9. Crea il ramo `bozze/AAAA-MM-GG`, fa commit e push (Vercel crea da solo l'anteprima del ramo). Poi apre la pull request «Bozze del <giorno>» con `gh pr create`, se può. Altrimenti lascia il link per aprirla: `https://github.com/jefebcn/sportnews/compare/main...bozze/AAAA-MM-GG?expand=1`. Nel testo mette:
    - per ogni bozza, il titolo e gli indirizzi delle fonti;
    - le notizie scartate, con il motivo.
 10. Non fa mai push su `main` e non fa mai merge: decide Alex.
