@@ -6,10 +6,10 @@ Guida per chi scrive sul sito, anche da un altro account Claude. Le regole sono 
 
 1. Alex aggiunge il collaboratore al repo GitHub `jefebcn/sportnews` (Settings → Collaborators).
 2. Il collaboratore apre Claude Code (web, app o terminale) con il suo account, collega GitHub e sceglie il repo.
-3. Ogni lavoro va su un ramo nuovo (per esempio `articolo/faetano-tre-penne`), mai direttamente su `main`.
-4. Prima di proporre: `npm test` e `npm run build` devono passare.
-5. Si apre una pull request verso `main`. Vercel crea un'anteprima del sito: il link compare nella pull request.
-6. Alex guarda l'anteprima e approva: con il merge l'articolo va online.
+3. Il collaboratore autorizzato da Alex lavora direttamente su `main`.
+4. Prima del push: `npm test` e `npm run build` devono passare. Niente force-push.
+5. Con il push su `main` il sito va online in un paio di minuti: dopo, si controlla la pagina pubblicata, anche da telefono.
+6. Le bozze automatiche (sotto) restano su un ramo con pull request, e le pull request le unisce solo Alex.
 
 Nessuno, oltre ad Alex, tocca Vercel, le variabili d'ambiente o le chiavi.
 

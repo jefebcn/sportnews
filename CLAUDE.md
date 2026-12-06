@@ -18,4 +18,4 @@ Portale di notizie sportive su San Marino, testata indipendente. Non si scrive �
 - Le foto di altre testate o siti non si usano, nemmeno citandole. Per calcio e futsal: foto FSGC, che la federazione dichiara «liberamente utilizzabili, riconoscendo i diritti di immagine alla ©FSGC» (nota in fondo ai suoi comunicati; Alex, 06/12). Prima il catalogo FantaTitano (`scripts/foto-catalogo.mjs`), poi le foto degli articoli FSGC, sempre con il nome del fotografo. Per gli altri sport: senza foto, finché non ne abbiamo di nostre o con permesso scritto.
 - Le notizie di altre testate si riprendono solo verificate sulle fonti ufficiali, riscritte da capo e con il campo `fonti`. Mai copiare frasi.
 - Le classifiche seguono l'ordine ufficiale della federazione quando i punti coincidono (`conOrdineUfficiale`).
-- Chi non è Alex lavora su un ramo e apre una pull request: mai push su `main`, mai merge.
+- I collaboratori autorizzati da Alex fanno push direttamente su `main`, solo dopo `npm test` e `npm run build` e senza mai riscrivere la storia (niente force-push). Le bozze automatiche restano su un ramo `bozze/...` con pull request. Le pull request le unisce solo Alex.
