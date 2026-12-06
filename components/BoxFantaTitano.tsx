@@ -25,9 +25,9 @@ export function BoxFantaTitano({
         alt=""
         aria-hidden
         sizes="(min-width: 640px) 118px, 104px"
-        className="pointer-events-none absolute -bottom-3 right-2 h-auto w-[104px] drop-shadow-[0_6px_12px_rgba(0,0,0,0.35)] sm:right-6 sm:w-[118px]"
+        className="pointer-events-none absolute -bottom-3 right-2 sm:bottom-auto sm:top-1/2 sm:-translate-y-1/2 h-auto w-[104px] drop-shadow-[0_6px_12px_rgba(0,0,0,0.35)] sm:right-8 sm:w-[118px]"
       />
-      <div className="relative flex flex-col items-start gap-4 pr-24 sm:flex-row sm:items-center sm:justify-between sm:pr-36">
+      <div className="relative flex flex-col items-start gap-4 pr-24 sm:flex-row sm:items-center sm:justify-between sm:pr-44">
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-white/75">Gioca su FantaTitano</p>
           <p className="titolo mt-1 text-3xl sm:text-4xl">{titolo}</p>
