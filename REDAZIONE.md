@@ -62,6 +62,8 @@ Nessuno, oltre ad Alex, tocca Vercel, le variabili d'ambiente o le chiavi.
   ```
 
   Su Instagram il credito va nella didascalia: «Foto: Nome / Wikimedia Commons, CC BY-SA 3.0». Con CC BY-SA, una grafica fatta modificando la foto si pubblica con la stessa licenza.
+- Nelle foto di gruppo o di gara (rally, Giro d'Italia) non si nominano piloti o atleti in didascalia se la descrizione su Commons non dice chi sono. Le foto con il marchio di un altro sito sopra non si usano.
+- **Articoli senza foto: copertina grafica.** Se nel frontmatter non c'è `foto:`, il sito mette da solo una copertina con il pittogramma dello sport e il battito di Titan Pulse (`components/CopertinaGrafica.tsx`). Per WhatsApp e i social crea anche l'immagine di condivisione con titolo, sport e logo (`/condivisione/<slug>`). Meglio la grafica che una foto che non c'entra.
 
 ## Le fonti
 
@@ -107,7 +109,7 @@ Ogni mattina una sessione automatica di Claude prepara le bozze dalle fonti e ap
 6. Scrive l'articolo in `content/articoli/`, da 150 a 350 parole:
    - frontmatter completo: `titolo`, `sommario`, `data` (adesso), `sport`, `fonti`;
    - niente `evidenza`;
-   - foto solo per calcio e futsal: prima il catalogo FantaTitano, poi la foto dell'articolo FSGC, con le regole sopra; per gli altri sport nessuna foto;
+   - foto solo per calcio e futsal: prima il catalogo FantaTitano, poi la foto dell'articolo FSGC, con le regole sopra; per gli altri sport nessuna foto (il sito mette la copertina grafica);
    - stile del sito: frasi brevi, niente aggettivi inutili, nomi completi alla prima citazione.
 7. Segna come viste tutte le notizie considerate, scritte e scartate (`--segna`).
 8. Lancia `npm test` e `npm run build`.

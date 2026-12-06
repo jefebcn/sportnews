@@ -37,8 +37,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: a.titolo,
       description: a.sommario,
       publishedTime: a.data.toISOString(),
-      // senza foto si usa il logo della testata (mai una foto a caso)
-      images: a.foto ? [{ url: a.foto.file, alt: a.foto.alt }] : [{ url: '/brand/condivisione.png', width: 1200, height: 630, alt: SITO.nome }],
+      // senza foto, la grafica dell'articolo (titolo e sport sul fondo di Titan Pulse): mai una foto a caso
+      images: a.foto ? [{ url: a.foto.file, alt: a.foto.alt }] : [{ url: `/condivisione/${a.slug}`, width: 1200, height: 630, alt: a.titolo }],
     },
   };
 }
@@ -86,7 +86,7 @@ export default async function PaginaArticolo({ params }: Props) {
     dateModified: (a.correzioni.at(-1)?.data ?? a.data).toISOString(),
     author: { '@type': 'Organization', name: a.autore },
     publisher: { '@type': 'Organization', name: SITO.nome, logo: { '@type': 'ImageObject', url: `${SITO.url}/brand/logo-chiaro.png` } },
-    image: a.foto ? [`${SITO.url}${a.foto.file}`] : [`${SITO.url}/brand/condivisione.png`],
+    image: a.foto ? [`${SITO.url}${a.foto.file}`] : [`${SITO.url}/condivisione/${a.slug}`],
     mainEntityOfPage: url,
   };
 

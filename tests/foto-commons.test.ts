@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error script in JavaScript senza tipi
-import { autoreDa, credito, licenzaLibera, nomeFile, pulito, SALTA } from '../scripts/foto-commons.mjs';
+import { ALTRA_SAN_MARINO, autoreDa, credito, DI_SAN_MARINO, FUORI_TEMA, licenzaLibera, nomeFile, pulito, SALTA } from '../scripts/foto-commons.mjs';
 
 describe('foto libere da Commons', () => {
   it('tiene solo le licenze adatte a una testata e ai social', () => {
@@ -20,5 +20,13 @@ describe('foto libere da Commons', () => {
     expect(autoreDa('Cake6 ( talk )')).toBe('Cake6');
     expect(autoreDa('mwlguide on Flickr (Original version) UCinternational (Crop)')).toBe('mwlguide (Flickr), ritaglio di UCinternational');
     expect(credito({ autore: 'Marco Tiezzi', licenza: 'CC BY-SA 3.0' })).toBe('Foto: Marco Tiezzi / Wikimedia Commons, CC BY-SA 3.0');
+  });
+
+  it('dalle ricerche per parola tiene solo lo sport di San Marino', () => {
+    expect(DI_SAN_MARINO.test('2019 Rally Legend / San Marino')).toBe(true);
+    expect(ALTRA_SAN_MARINO.test('San Marino, California')).toBe(true);
+    for (const t of ['File:U.S. Ambassador to Italy and San Marino visits NSA Naples.jpg', 'File:Targa autoveicolo elettrico S. Marino.jpg'])
+      expect(FUORI_TEMA.test(t)).toBe(true);
+    expect(FUORI_TEMA.test('File:2006 Rally Legend Lancia Delta S4.jpg')).toBe(false);
   });
 });

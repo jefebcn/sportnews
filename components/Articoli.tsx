@@ -3,6 +3,7 @@ import type { Articolo } from '@/lib/contenuti/articoli';
 import { rubrica } from '@/content/rubriche';
 import { dataBreve } from '@/lib/formato';
 import type { Sport } from '@/lib/sport';
+import { CopertinaGrafica } from './CopertinaGrafica';
 import { EtichettaSport } from './EtichettaSport';
 import { FotoConCredito } from './FotoConCredito';
 
@@ -33,7 +34,7 @@ export function ArticoloGrande({ a, riempi = false }: { a: Articolo; riempi?: bo
             <FotoConCredito foto={a.foto} priorita rapporto={`aspect-[4/3] sm:aspect-[16/9] ${alto}`} />
           </div>
         ) : (
-          <div aria-hidden className={`aspect-[4/3] bg-[radial-gradient(120%_90%_at_85%_10%,#1c2b57_0%,#0a1430_60%)] sm:aspect-[21/9] ${alto}`} />
+          <CopertinaGrafica sport={a.sport as Sport | undefined} variante="grande" rapporto={`aspect-[4/3] sm:aspect-[21/9] ${alto}`} />
         )}
         <div className={`${a.foto ? 'absolute inset-x-0 bottom-0 bg-gradient-to-t from-notte via-notte/85 to-transparent pt-24' : 'absolute inset-0 flex flex-col justify-end'} px-5 pb-6 sm:px-8 sm:pb-8`}>
           <Meta a={a} chiaro />
@@ -50,11 +51,14 @@ export function ArticoloLaterale({ a }: { a: Articolo }) {
   return (
     <article className="group scheda overflow-hidden">
       <Link href={href(a)} className="block text-inchiostro no-underline">
-        {a.foto ? <FotoConCredito foto={a.foto} rapporto="aspect-[16/9]" sizes="(min-width: 1024px) 33vw, 100vw" /> : null}
+        {a.foto ? (
+          <FotoConCredito foto={a.foto} rapporto="aspect-[16/9]" sizes="(min-width: 1024px) 33vw, 100vw" />
+        ) : (
+          <CopertinaGrafica sport={a.sport as Sport | undefined} variante="scheda" rapporto="aspect-[16/9]" />
+        )}
         <div className="p-4">
           <Meta a={a} />
           <h3 className="titolo mt-1.5 text-2xl text-notte group-hover:text-profondo">{a.titolo}</h3>
-          {!a.foto ? <p className="mt-2 line-clamp-3 text-sm text-grigio">{a.sommario}</p> : null}
         </div>
       </Link>
     </article>
@@ -66,11 +70,15 @@ export function ArticoloRiga({ a }: { a: Articolo }) {
   return (
     <article className="group">
       <Link href={href(a)} className="flex gap-4 py-4 text-inchiostro no-underline">
-        {a.foto ? (
-          <div className="w-28 shrink-0 sm:w-40">
+        <div className="w-28 shrink-0 sm:w-40">
+          {a.foto ? (
             <FotoConCredito foto={a.foto} rapporto="aspect-[4/3]" sizes="160px" />
-          </div>
-        ) : null}
+          ) : (
+            <div className="overflow-hidden rounded-md">
+              <CopertinaGrafica sport={a.sport as Sport | undefined} variante="piccola" rapporto="aspect-[4/3]" />
+            </div>
+          )}
+        </div>
         <div className="min-w-0">
           <Meta a={a} />
           <h3 className="mt-1 text-lg font-bold leading-snug text-notte group-hover:text-profondo">{a.titolo}</h3>

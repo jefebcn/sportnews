@@ -7,6 +7,10 @@
  *   node scripts/foto-commons.mjs --categoria "San Marino Baseball games"   solo quella categoria
  *   node scripts/foto-commons.mjs --cartella ~/Desktop/foto-libere          in un'altra cartella
  *   node scripts/foto-commons.mjs --solo-elenco                             non scarica, stampa l'elenco
+ *   node scripts/foto-commons.mjs --solo-categorie                          senza le ricerche per parola (più veloce)
+ *
+ * Oltre alle categorie, cerca per parola su Commons (CERCHE): di queste si tengono solo le foto di sport
+ * che nominano davvero San Marino (FUORI_TEMA toglie visite ufficiali, targhe e simili).
  *
  * Tiene solo le licenze che permettono l'uso da parte di una testata e sui social: CC0, pubblico dominio,
  * CC BY e CC BY-SA. Scarta NC (non commerciale), ND (non modificabile) e tutto il resto.
@@ -37,10 +41,24 @@ export const CATEGORIE = [
   'Sports events in San Marino',
   'National sports teams of San Marino',
 ];
+/** Ricerche per parola su Commons: trovano le foto che stanno solo nelle categorie dei giocatori o delle gare. */
+export const CERCHE = [
+  'baseball "San Marino"', 'basket "San Marino"', 'pallacanestro "San Marino"', 'volleyball "San Marino"', 'pallavolo "San Marino"',
+  'ciclismo "San Marino"', 'cycling "San Marino"', 'rally "San Marino"', '"Rally Legend"', 'atletica "San Marino"', 'athletics "San Marino"',
+  'nuoto "San Marino"', 'swimming "San Marino"', 'judo "San Marino"', 'shooting "San Marino"', 'tiro a volo "San Marino"',
+  'tennis "San Marino"', 'bocce "San Marino"', 'Games of the Small States San Marino', 'Giochi dei Piccoli Stati San Marino',
+];
+/** Le foto trovate per parola devono nominare San Marino (titolo, descrizione o categorie): «San Marino» è anche in California e a Miami. */
+export const DI_SAN_MARINO = /San Marino|sammarines|Serravalle|Rally Legend|Borgo Maggiore|Domagnano|Faetano|Fiorentino|Acquaviva|Chiesanuova|Montegiardino/i;
+export const ALTRA_SAN_MARINO = /California|Miami|Florida|Los Angeles|Trinidad|Sardinia|Sardegna|Misano|MotoGP|Repsol/i;
+
 /** Categorie da saltare: il calcio ha le foto FSGC; loghi e mappe non sono foto; squadre e gare non di San Marino. */
 export const SALTA = /football|soccer|calcio|logo|\bmaps?\b|\bflags?\b|Scot Racing|Formula One|Grand Prix|\bF1\b|^(FC|SS|AC|SP|ASD|SC) |San Marino Academy|Tre Fiori FC|stamps|postage|Ferrari|Massimo Bonini|\(city\)/i;
 /** Foto di calcio finite in altre categorie (si riconoscono da titolo o descrizione). */
 export const CALCIO = /football|soccer|calcio|calciator|FIFA|UEFA|Juventus|Scirea/i;
+
+/** Foto trovate per parola che nominano San Marino ma non sono sport: visite di ambasciatori, targhe, ritratti. */
+export const FUORI_TEMA = /ambassador|ambasciator|military|NAVEUR|Aviano|Naples|license plate|repeater plate|targa|Morozov|china-smarino|^File:China/i;
 
 /** La licenza va bene per una testata e per i social? */
 export function licenzaLibera(lic = '') {
@@ -126,6 +144,15 @@ async function leggiCategoria(cat) {
   return { sotto, file };
 }
 
+/** I file trovati da una ricerca per parola su Commons. */
+async function leggiRicerca(q) {
+  const d = await api({
+    action: 'query', generator: 'search', gsrnamespace: '6', gsrsearch: q, gsrlimit: '50',
+    prop: 'imageinfo', iiprop: 'url|size|extmetadata|mime', iiurlwidth: '1600',
+  });
+  return Object.values(d.query?.pages ?? {}).map((p) => ({ p, cat: `ricerca: ${q}` }));
+}
+
 function voce({ p, cat }) {
   const ii = p.imageinfo?.[0];
   if (!ii) return null;
@@ -138,6 +165,7 @@ function voce({ p, cat }) {
     licenza: v('LicenseShortName'),
     data: v('DateTimeOriginal').slice(0, 10) || v('DateTime').slice(0, 10),
     descrizione: v('ImageDescription').slice(0, 400),
+    categorie: v('Categories'),
     larghezza: ii.width,
     altezza: ii.height,
     tipo: ii.mime,
@@ -154,6 +182,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const partenza = valori('--categoria').length ? valori('--categoria') : CATEGORIE;
   const cartella = path.resolve(valori('--cartella')[0] ?? path.join(RADICE, 'foto-libere'));
   const soloElenco = arg.includes('--solo-elenco');
+  const soloCategorie = arg.includes('--solo-categorie') || valori('--categoria').length > 0;
 
   const viste = new Set();
   const tutte = new Map();
@@ -171,11 +200,26 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     if (livello < 2) for (const s of sotto) coda.push({ c: s, livello: livello + 1 });
   }
 
+  // ricerche per parola: si tengono solo le foto che nominano San Marino (e non l'omonima della California)
+  const diSanMarino = (v) => {
+    const testo = `${v.titolo} ${v.descrizione} ${v.categorie ?? ''}`;
+    return DI_SAN_MARINO.test(testo) && !ALTRA_SAN_MARINO.test(testo);
+  };
+  if (!soloCategorie) {
+    for (const q of CERCHE) {
+      console.error(`Ricerca su Commons: ${q}`);
+      for (const f of await leggiRicerca(q)) {
+        const v = voce(f);
+        if (v && !tutte.has(v.titolo) && diSanMarino(v)) tutte.set(v.titolo, v);
+      }
+    }
+  }
+
   const scartate = [];
   const buone = [];
   for (const v of tutte.values()) {
     const motivo = !/^image\/(jpeg|png|webp)$/.test(v.tipo ?? '') ? 'non è una foto'
-      : SALTA.test(v.titolo) || CALCIO.test(`${v.titolo} ${v.descrizione}`) ? 'logo, mappa, calcio o fuori tema'
+      : SALTA.test(v.titolo) || CALCIO.test(`${v.titolo} ${v.descrizione}`) || FUORI_TEMA.test(v.titolo) ? 'logo, mappa, calcio o fuori tema'
       : v.larghezza < 800 ? `troppo piccola (${v.larghezza} px)`
       : !licenzaLibera(v.licenza) ? `licenza non libera (${v.licenza || 'non indicata'})`
       : null;
@@ -212,7 +256,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   fs.writeFileSync(path.join(cartella, 'catalogo.json'), JSON.stringify(catalogo, null, 2) + '\n');
   fs.writeFileSync(
     path.join(cartella, 'CREDITI.md'),
-    `# Foto libere da Wikimedia Commons\n\nOgni foto va pubblicata con il suo credito e il link alla pagina di Commons (sul sito sotto la foto, su Instagram nella didascalia).\nCon CC BY-SA, una grafica fatta modificando la foto si pubblica con la stessa licenza.\nSe la didascalia nomina una persona, controlla nella descrizione che sia davvero lei. Foto vecchie: «foto d'archivio».\n\n` +
+    `# Foto libere (Wikimedia Commons)\n\nOgni foto va pubblicata con il suo credito e il link alla pagina originale (sul sito sotto la foto, su Instagram nella didascalia).\nCon CC BY-SA, una grafica fatta modificando la foto si pubblica con la stessa licenza.\nSe la didascalia nomina una persona, controlla nella descrizione che sia davvero lei. Foto vecchie: «foto d'archivio».\n\n` +
       catalogo.map((v) => `## ${v.file}\n- ${v.credito}\n- ${v.pagina}\n- Data: ${v.data || 'non indicata'} · ${v.larghezza}×${v.altezza} px · categoria: ${v.categoria}\n- ${v.descrizione || 'nessuna descrizione'}\n`).join('\n'),
   );
   console.error(`\nFatto: ${catalogo.length} foto in ${cartella} (crediti in CREDITI.md).`);
