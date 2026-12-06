@@ -41,7 +41,7 @@ export function PiePagina() {
 
       <div className="border-t border-white/10">
         <div className="contenitore flex flex-col gap-2 py-5 text-xs text-white/60 sm:flex-row sm:items-center sm:justify-between">
-          <p className="font-semibold text-white/80">Testata indipendente, non affiliata alla FSGC</p>
+          <p className="font-semibold text-white/80">Testata indipendente</p>
           <p>Foto: © FSGC o Wikimedia Commons, con l&apos;autore indicato su ogni immagine · © {new Date().getFullYear()} Titan Pulse</p>
         </div>
       </div>

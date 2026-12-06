@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Barlow_Condensed, Montserrat } from 'next/font/google';
+import Script from 'next/script';
 import { AvvisoCookie } from '@/components/AvvisoCookie';
 import { Intestazione } from '@/components/Intestazione';
 import { PiePagina } from '@/components/PiePagina';
@@ -32,6 +33,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         </main>
         <PiePagina />
         <AvvisoCookie />
+        {/* Vercel Web Analytics: conta visite e pagine viste, senza cookie e senza dati che identificano chi legge */}
+        <Script id="va" strategy="afterInteractive">{'window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };'}</Script>
+        <Script src="/_vercel/insights/script.js" strategy="afterInteractive" />
       </body>
     </html>
   );

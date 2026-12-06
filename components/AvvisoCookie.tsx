@@ -4,12 +4,12 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 
 /**
- * Avviso sui cookie alla prima visita. Il sito usa solo strumenti tecnici: niente profilazione,
- * pubblicità o statistiche di terze parti, quindi non c'è un consenso da raccogliere.
+ * Avviso sui cookie alla prima visita. Il sito usa solo strumenti tecnici e il conteggio anonimo delle visite
+ * di Vercel Web Analytics (senza cookie): niente profilazione né pubblicità, quindi non c'è un consenso da raccogliere.
  * La conferma resta salvata in questo browser (localStorage), non in un cookie.
  */
 const CHIAVE = 'tp-avviso-cookie';
-const VERSIONE = '1'; // cambiarla se cambia l'uso dei cookie: l'avviso ricompare a tutti
+const VERSIONE = '2'; // cambiarla se cambia l'uso dei cookie: l'avviso ricompare a tutti
 
 export function AvvisoCookie() {
   const [aperto, setAperto] = useState(false);
@@ -41,8 +41,8 @@ export function AvvisoCookie() {
     >
       <div className="contenitore flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
         <p className="text-sm leading-relaxed text-white/85">
-          Titan Pulse usa solo strumenti tecnici, necessari al funzionamento del sito. Nessun cookie di profilazione, di
-          pubblicità o di statistica di terze parti.{' '}
+          Titan Pulse usa solo strumenti tecnici, necessari al funzionamento del sito, e conta le visite in forma anonima,
+          senza cookie. Nessun cookie di profilazione o di pubblicità.{' '}
           <Link href="/info#privacy" className="font-semibold text-brand underline underline-offset-2">
             Privacy e cookie
           </Link>

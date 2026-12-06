@@ -76,8 +76,12 @@ export default function Info() {
 
         <Blocco id="privacy" titolo="Privacy e cookie">
           <p>
-            Titan Pulse non usa cookie di profilazione, pubblicità personalizzata né strumenti di statistica di terze parti, e
-            non chiede dati a chi legge.
+            Titan Pulse non usa cookie di profilazione né pubblicità personalizzata, e non chiede dati a chi legge.
+          </p>
+          <p>
+            Per sapere quante persone leggono il sito e quali pagine, usiamo Vercel Web Analytics, lo strumento di statistica del
+            fornitore che ospita il sito. Non usa cookie e non riconosce chi legge: conta le visite in forma anonima e aggregata
+            (pagina, paese, tipo di dispositivo e sito di provenienza).
           </p>
           <p>
             Il fornitore che ospita il sito, per sicurezza e funzionamento, registra dati tecnici delle richieste (per esempio
