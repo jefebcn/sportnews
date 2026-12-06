@@ -30,6 +30,7 @@ const AGENTE = 'TitanPulse/1.0 (https://titan-pulse-inky.vercel.app; redazione) 
 
 /** Da dove partire. Le sottocategorie si visitano fino a due livelli. */
 export const CATEGORIE = [
+  'San Marino Baseball',
   'Sports in San Marino by sport',
   'Sportspeople from San Marino',
   'Sports venues in San Marino',
@@ -37,7 +38,9 @@ export const CATEGORIE = [
   'National sports teams of San Marino',
 ];
 /** Categorie da saltare: il calcio ha le foto FSGC; loghi e mappe non sono foto; squadre e gare non di San Marino. */
-export const SALTA = /football|soccer|calcio|logo|\bmaps?\b|\bflags?\b|Scot Racing|Formula One|Grand Prix|\bF1\b|^(FC|SS|AC|SP|ASD|SC) |San Marino Academy|Tre Fiori FC/i;
+export const SALTA = /football|soccer|calcio|logo|\bmaps?\b|\bflags?\b|Scot Racing|Formula One|Grand Prix|\bF1\b|^(FC|SS|AC|SP|ASD|SC) |San Marino Academy|Tre Fiori FC|stamps|postage|Ferrari|Massimo Bonini|\(city\)/i;
+/** Foto di calcio finite in altre categorie (si riconoscono da titolo o descrizione). */
+export const CALCIO = /football|soccer|calcio|calciator|FIFA|UEFA|Juventus|Scirea/i;
 
 /** La licenza va bene per una testata e per i social? */
 export function licenzaLibera(lic = '') {
@@ -61,7 +64,8 @@ export function nomeFile(titolo) {
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '')
-    .slice(0, 80);
+    .slice(0, 120)
+    .replace(/-$/, '');
 }
 
 /** Il credito da scrivere sotto la foto. */
@@ -161,7 +165,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const buone = [];
   for (const v of tutte.values()) {
     const motivo = !/^image\/(jpeg|png|webp)$/.test(v.tipo ?? '') ? 'non è una foto'
-      : SALTA.test(v.titolo) ? 'logo, mappa o calcio'
+      : SALTA.test(v.titolo) || CALCIO.test(`${v.titolo} ${v.descrizione}`) ? 'logo, mappa, calcio o fuori tema'
       : v.larghezza < 800 ? `troppo piccola (${v.larghezza} px)`
       : !licenzaLibera(v.licenza) ? `licenza non libera (${v.licenza || 'non indicata'})`
       : null;
@@ -177,8 +181,13 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const { default: sharp } = await import('sharp');
   fs.mkdirSync(cartella, { recursive: true });
   const catalogo = [];
+  const usati = new Set();
   for (const v of buone) {
-    const nome = `${nomeFile(v.titolo)}.jpg`;
+    // due titoli diversi non devono finire nello stesso file
+    let base = nomeFile(v.titolo);
+    for (let n = 2; usati.has(base); n++) base = `${nomeFile(v.titolo)}-${n}`;
+    usati.add(base);
+    const nome = `${base}.jpg`;
     const dest = path.join(cartella, nome);
     if (!fs.existsSync(dest)) {
       await pausa(1000);
