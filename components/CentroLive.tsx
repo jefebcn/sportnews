@@ -31,10 +31,7 @@ export function CentroLive({
         <span className="px-1 text-notte/40">-</span>
         {l.go}
       </span>
-      <span className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-notte">
-        <span aria-hidden className="punto-live !h-1.5 !w-1.5 ring-1 ring-notte/30" />
-        Live
-      </span>
+      <span className="scritta-live text-[10px] font-bold uppercase tracking-wider text-[#D92D20]">Live</span>
     </span>
   );
 }

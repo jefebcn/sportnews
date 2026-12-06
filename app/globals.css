@@ -134,7 +134,11 @@
   0%, 100% { color: inherit; }
   50% { color: var(--color-lime); }
 }
+/* la scritta «Live» nel riquadro della giornata: rossa, lampeggia */
+.scritta-live {
+  animation: lampeggio-live 1.2s ease-in-out infinite;
+}
 @media (prefers-reduced-motion: reduce) {
-  .punto-live, .punto-live::after, .punteggio-gol { animation: none; }
+  .punto-live, .punto-live::after, .punteggio-gol, .scritta-live { animation: none; }
   .punteggio-gol { color: var(--color-lime); }
 }
