@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import { linkFantaTitano } from '@/lib/sport';
 import tito from '@/public/fantatitano/tito-saluta.webp';
+import titano from '@/public/fantatitano/sfondo-titano.webp';
 
 /** L'unico punto del sito in cui entra il viola. */
 export function BoxFantaTitano({
@@ -13,8 +14,9 @@ export function BoxFantaTitano({
 }) {
   return (
     <aside className="relative overflow-hidden rounded-lg bg-fantatitano px-6 py-8 text-white sm:px-10">
-      <div aria-hidden className="absolute -right-10 -top-16 h-56 w-56 rounded-full bg-white/10" />
-      <div aria-hidden className="absolute -bottom-24 -left-16 h-56 w-56 rounded-full bg-white/5" />
+      {/* le Torri dell'app FantaTitano (media/sfondo-titano.jpg), sotto un velo viola perché il testo si legga */}
+      <Image src={titano} alt="" aria-hidden fill sizes="(min-width: 1024px) 1100px, 100vw" className="pointer-events-none object-cover object-[70%_60%]" />
+      <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-fantatitano via-fantatitano/90 to-fantatitano/55" />
       {/* TITO, la mascotte di FantaTitano (media/tito/saluta.webp del repo FantaTitano, non ridisegnato) */}
       <Image
         src={tito}
