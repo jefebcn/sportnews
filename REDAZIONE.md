@@ -25,6 +25,7 @@ Nessuno, oltre ad Alex, tocca Vercel, le variabili d'ambiente o le chiavi.
   ```
 
   L'ultimo comando salva la foto in `public/foto/<anno>/`, già ridimensionata e senza dati EXIF, e stampa il blocco `foto:` da incollare. Bisogna sempre guardare la foto prima di pubblicarla.
+- La federazione scrive in fondo ai suoi comunicati che le sue foto sono «liberamente utilizzabili, riconoscendo i diritti di immagine alla ©FSGC» (Alex le ha ammesse il 06/12). Se il catalogo non ha la foto giusta, per esempio per le Nazionali, si può usare la foto di un articolo FSGC. Il fotografo è nella didascalia dell'articolo («©FSGC/Pruccoli | …»). La foto va ridimensionata a 1024 px, senza dati EXIF.
 - Il credito è sempre «© FSGC / Nome fotografo», sotto la foto. Le foto il cui credito è solo «©FSGC», senza il nome, non si usano.
 - Se il titolo o la didascalia nominano un giocatore, la foto deve essere davvero lui. Altrimenti si usa una foto di squadra o nessuna foto.
 - Le foto di altre testate (San Marino RTV, giornali, siti) non si usano, nemmeno citandole: sono loro. Vale anche per gli altri sport: senza una foto nostra o con permesso scritto, l'articolo esce senza foto.
