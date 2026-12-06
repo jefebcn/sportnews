@@ -53,7 +53,7 @@ export default function Info() {
           <ul>
             <li><strong>Editore:</strong> {SITO.editore}</li>
             <li><strong>Direttore:</strong> {SITO.direttore}</li>
-            <li><strong>Condirettore:</strong> {SITO.condirettore}</li>
+            <li><strong>Vicedirettore:</strong> {SITO.vicedirettore}</li>
             <li><strong>Redazione:</strong> {SITO.sede}</li>
             <li><strong>Privacy e rettifiche:</strong> <a href={`mailto:${SITO.email}`}>{SITO.email}</a></li>
           </ul>

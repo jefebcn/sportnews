@@ -3,7 +3,7 @@ export const SITO = {
   motto: 'Il battito dello sport del Titano',
   editore: 'Mediterranean Digital LTD',
   direttore: 'Alex Conti',
-  condirettore: 'Andrea Forcellini',
+  vicedirettore: 'Andrea Forcellini',
   /** recapito per privacy e richieste di rettifica (non è il contatto della redazione) */
   email: 'support@fantatitano.site',
   sede: 'Cerasolo (Rimini), Italia',
