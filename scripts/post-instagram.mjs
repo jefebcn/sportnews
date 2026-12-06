@@ -2,6 +2,7 @@
 /**
  * Le grafiche dei post Instagram (1080×1350), dai modelli della redazione.
  * Ogni post è un file in content/social/: in testa la grafica, sotto la didascalia.
+ * Con «storia: true» la grafica è una storia 1080×1920 (logo e testi lontani dai bordi coperti da Instagram).
  * L'immagine esce in public/social/<nome>.png, così ha un indirizzo pubblico per Buffer.
  *
  *   node scripts/post-instagram.mjs content/social/01-presentazione.md [altri…]
@@ -41,6 +42,7 @@ export function misure(file) {
 }
 
 export function pagina(g) {
+  const H = g.storia ? 1920 : 1350;
   if (g.foto && g.intera === undefined) {
     // una foto orizzontale ingrandita fino a 1350 px di altezza perde qualità e taglia le persone ai lati
     const m = misure(pubblico(g.foto));
@@ -65,26 +67,26 @@ export function pagina(g) {
 @font-face{font-family:M;font-weight:500;src:url(${font('montserrat', 'montserrat-latin-500-normal.woff2')})}
 @font-face{font-family:M;font-weight:700;src:url(${font('montserrat', 'montserrat-latin-700-normal.woff2')})}
 *{margin:0;box-sizing:border-box}
-body{width:1080px;height:1350px;position:relative;overflow:hidden;font-family:M;background:radial-gradient(ellipse at 45% 32%,#3b4a70,#16203d 62%,${NAVY})}
+body{width:1080px;height:${H}px;position:relative;overflow:hidden;font-family:M;background:radial-gradient(ellipse at 45% 32%,#3b4a70,#16203d 62%,${NAVY})}
 .foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:${g.centro ?? '50% 50%'}}
 /* foto orizzontale: dietro la stessa foto sfocata a tutto schermo, davanti la foto intera e nitida, non ingrandita */
 .foto.dietro{filter:blur(28px) brightness(.5) saturate(1.1);transform:scale(1.15)}
-.davanti{position:absolute;left:0;top:${g.finale ? 200 : 210}px;width:1080px;-webkit-mask-image:linear-gradient(transparent 0,#000 7%,#000 80%,transparent 100%);mask-image:linear-gradient(transparent 0,#000 7%,#000 80%,transparent 100%)}
+.davanti{position:absolute;left:0;top:${g.storia ? 420 : g.finale ? 200 : 210}px;width:1080px;-webkit-mask-image:linear-gradient(transparent 0,#000 7%,#000 80%,transparent 100%);mask-image:linear-gradient(transparent 0,#000 7%,#000 80%,transparent 100%)}
 .sopra{position:absolute;left:0;right:0;top:0;height:300px;background:linear-gradient(rgba(8,13,28,.55),rgba(8,13,28,0))}
 .sotto{position:absolute;left:0;right:0;bottom:0;height:${g.finale ? 62 : 56}%;background:linear-gradient(rgba(8,13,28,0),rgba(8,13,28,.82) 45%,rgba(8,13,28,.97))}
-.logo{position:absolute;left:52px;top:52px;height:86px}
-.credito{position:absolute;left:56px;top:148px;color:rgba(255,255,255,.88);font-size:22px;font-weight:500}
-.sport{position:absolute;right:52px;top:72px;color:#fff;font:700 30px M;letter-spacing:2px;text-transform:uppercase;display:flex;align-items:center;gap:16px}
+.logo{position:absolute;left:52px;top:${g.storia ? 150 : 52}px;height:86px}
+.credito{position:absolute;left:56px;top:${g.storia ? 246 : 148}px;color:rgba(255,255,255,.88);font-size:22px;font-weight:500}
+.sport{position:absolute;right:52px;top:${g.storia ? 170 : 72}px;color:#fff;font:700 30px M;letter-spacing:2px;text-transform:uppercase;display:flex;align-items:center;gap:16px}
 .sport i{width:24px;height:24px;border-radius:50%}
-.titolo{position:absolute;left:40px;right:40px;white-space:nowrap;bottom:${g.finale ? 340 : 96}px;text-align:center;font:900 ${g.corpo ?? 168}px/.95 B;text-transform:uppercase}
+.titolo{position:absolute;left:40px;right:40px;white-space:nowrap;bottom:${(g.finale ? 340 : 96) + (g.storia ? 260 : 0)}px;text-align:center;font:900 ${g.corpo ?? 168}px/.95 B;text-transform:uppercase}
 .virg{font:900 230px/1 B;color:${LIME};text-align:center;height:120px;margin-bottom:10px}
 .freccia{position:absolute;right:52px;bottom:40px;color:${LIME};font:700 96px/1 M}
-.finale{position:absolute;left:52px;right:52px;bottom:96px;text-align:center}
+.finale{position:absolute;left:52px;right:52px;bottom:${g.storia ? 356 : 96}px;text-align:center}
 .etichetta{display:inline-block;background:${LIME};color:${NAVY};font:900 44px/1 B;letter-spacing:5px;padding:12px 48px 10px}
 .barra{border:6px solid ${AZZURRO};background:${NAVY};display:flex;align-items:center;justify-content:space-between;gap:12px;padding:26px 34px;color:#fff}
 .barra b{font:800 50px/1 B;text-transform:uppercase;width:290px}
 .ris{font:900 200px/1 B;white-space:nowrap}
-.simbolo{position:absolute;left:50%;top:250px;transform:translateX(-50%);width:440px;height:440px;border-radius:50%;overflow:hidden;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 10px ${LIME},0 0 0 26px rgba(200,255,46,.18),0 0 60px 30px rgba(46,168,255,.25)}
+.simbolo{position:absolute;left:50%;top:${g.storia ? 520 : 250}px;transform:translateX(-50%);width:440px;height:440px;border-radius:50%;overflow:hidden;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 10px ${LIME},0 0 0 26px rgba(200,255,46,.18),0 0 60px 30px rgba(46,168,255,.25)}
 .simbolo img{width:330px;height:330px;object-fit:contain}
 </style></head><body>
 ${g.foto ? (g.intera ? `<img class="foto dietro" src="${dato(pubblico(g.foto))}"><img class="davanti" src="${dato(pubblico(g.foto))}">` : `<img class="foto" src="${dato(pubblico(g.foto))}">`) : ''}
@@ -98,7 +100,7 @@ ${sport}<div class="titolo">${virgolette}${righe}</div>${finale}${freccia}
 if (import.meta.url === `file://${process.argv[1]}`) {
   const { chromium } = richiedi('playwright');
   const browser = await chromium.launch();
-  const p = await browser.newPage({ viewport: { width: 1080, height: 1350 } });
+  const p = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
   for (const file of process.argv.slice(2)) {
     const { data } = matter(fs.readFileSync(file, 'utf8'));
     await p.setContent(pagina(data), { waitUntil: 'load' });
@@ -112,7 +114,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       while (righe.length && larga() > 980 && corpo > 60) t.style.fontSize = `${(corpo -= 4)}px`;
     });
     const uscita = path.join(RADICE, 'public/social', `${path.basename(file, '.md')}.png`);
-    await p.screenshot({ path: uscita });
+    await p.screenshot({ path: uscita, clip: { x: 0, y: 0, width: 1080, height: data.storia ? 1920 : 1350 } });
     console.log(`${path.relative(RADICE, uscita)}`);
   }
   await browser.close();
