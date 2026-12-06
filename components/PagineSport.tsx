@@ -1,0 +1,175 @@
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { ElencoArticoli, NessunArticolo } from './Articoli';
+import { BoxFantaTitano } from './BoxFantaTitano';
+import { NOTA_PARITA, TabellaClassifica } from './Classifica';
+import { ListaPartite } from './Partite';
+import { Squadra } from './Squadra';
+import { articoli } from '@/lib/contenuti/articoli';
+import { datiDi, type DatiSport } from '@/lib/dati';
+import { classifica, giornataAttuale, marcatori, perGiornata, type SportDati } from '@/lib/dati/modello';
+
+const NOME: Record<SportDati, string> = { calcio: 'Campionato del Titano', futsal: 'Futsal' };
+
+function Testata({ sport, titolo, sotto }: { sport: SportDati; titolo: string; sotto?: string }) {
+  return (
+    <div className="bg-notte text-white">
+      <div className="contenitore py-8 sm:py-10">
+        <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand">{NOME[sport]}</p>
+        <h1 className="titolo mt-1 text-5xl sm:text-6xl">{titolo}</h1>
+        {sotto ? <p className="mt-2 text-sm text-white/70">{sotto}</p> : null}
+        <nav aria-label="Sottosezioni" className="mt-5 flex flex-wrap gap-2">
+          {[
+            [`/${sport}`, 'Notizie'],
+            [`/${sport}/risultati`, 'Risultati'],
+            [`/${sport}/classifica`, 'Classifica'],
+            [`/${sport}/calendario`, 'Calendario'],
+          ].map(([href, nome]) => (
+            <Link key={href} href={href} className="rounded-full border border-white/20 px-3.5 py-1.5 text-sm font-semibold text-white no-underline hover:border-brand hover:text-brand">
+              {nome}
+            </Link>
+          ))}
+        </nav>
+      </div>
+    </div>
+  );
+}
+
+const ultimeGiornate = (d: DatiSport) => Math.max(...d.partite.map((p) => p.giornata));
+
+/** /calcio e /futsal: notizie della sezione più risultati e classifica. */
+export async function PaginaSport({ sport }: { sport: SportDati }) {
+  const d = await datiDi(sport);
+  const notizie = articoli().filter((a) => a.sport === sport);
+  const g = giornataAttuale(d.partite);
+  return (
+    <>
+      <Testata sport={sport} titolo={sport === 'calcio' ? 'Calcio' : 'Futsal'} />
+      <div className="contenitore mt-8 grid gap-8 lg:grid-cols-[1.6fr_1fr]">
+        <section aria-labelledby="notizie">
+          <h2 id="notizie" className="sezione-titolo mb-4">Notizie</h2>
+          {notizie.length ? <ElencoArticoli articoli={notizie} /> : <NessunArticolo />}
+        </section>
+        <aside className="space-y-6">
+          <section className="scheda px-4 py-3">
+            <div className="flex items-center justify-between border-b border-notte/10 pb-2">
+              <h2 className="titolo text-xl text-notte">{g}ª giornata</h2>
+              <Link href={`/${sport}/risultati/${g}`} className="link-sezione">Tutti i risultati</Link>
+            </div>
+            <ListaPartite d={d} partite={perGiornata(d.partite, g)} />
+          </section>
+          <section className="scheda px-3 py-3">
+            <div className="flex items-center justify-between px-1.5 pb-2">
+              <h2 className="titolo text-xl text-notte">Classifica</h2>
+              <Link href={`/${sport}/classifica`} className="link-sezione">Completa</Link>
+            </div>
+            <TabellaClassifica d={d} righe={classifica(d.partite)} compatta />
+          </section>
+        </aside>
+      </div>
+      <div className="contenitore mt-12">
+        <BoxFantaTitano />
+      </div>
+    </>
+  );
+}
+
+export async function PaginaClassifica({ sport }: { sport: SportDati }) {
+  const d = await datiDi(sport);
+  const righe = classifica(d.partite);
+  const club = (id: string) => d.giocatori.get(id)?.club;
+  const capocannonieri = marcatori([...d.referti.values()], club).slice(0, 15);
+  return (
+    <>
+      <Testata sport={sport} titolo="Classifica" sotto={`Dopo la ${giornataAttuale(d.partite)}ª giornata · dai referti ufficiali`} />
+      <div className="contenitore mt-8 grid gap-8 lg:grid-cols-[1.7fr_1fr]">
+        <section className="scheda px-2 py-3 sm:px-4" aria-label="Classifica">
+          <TabellaClassifica d={d} righe={righe} />
+          <p className="mt-3 px-1.5 text-xs text-grigio">{NOTA_PARITA}</p>
+        </section>
+        <section className="scheda px-4 py-3" aria-labelledby="marcatori">
+          <h2 id="marcatori" className="titolo border-b border-notte/10 pb-2 text-xl text-notte">Marcatori</h2>
+          {capocannonieri.length ? (
+            <ol className="divide-y divide-notte/5">
+              {capocannonieri.map((m, i) => {
+                const gio = d.giocatori.get(m.giocatore);
+                const c = d.club.get(m.club);
+                return (
+                  <li key={m.giocatore} className="flex items-center gap-3 py-2 text-sm">
+                    <span className="numero w-5 text-right text-notte/60">{i + 1}</span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate font-semibold">{gio ? `${gio.nome} ${gio.cognome}`.trim() : m.giocatore}</span>
+                      <Squadra nome={c?.nome ?? m.club} colore={c?.colore} className="text-xs text-grigio" />
+                    </span>
+                    <span className="numero text-xl text-notte">{m.gol}</span>
+                  </li>
+                );
+              })}
+            </ol>
+          ) : (
+            <p className="py-4 text-sm text-grigio">Nessun referto ancora disponibile.</p>
+          )}
+          <p className="mt-2 text-[11px] text-grigio">Contano i gol dei referti ufficiali disponibili, autogol esclusi.</p>
+        </section>
+      </div>
+    </>
+  );
+}
+
+export async function PaginaRisultati({ sport, giornata }: { sport: SportDati; giornata: number }) {
+  const d = await datiDi(sport);
+  const ultima = ultimeGiornate(d);
+  if (!Number.isInteger(giornata) || giornata < 1 || giornata > ultima) notFound();
+  const partite = perGiornata(d.partite, giornata);
+  const freccia = 'titolo rounded-md border border-notte/15 bg-white px-3 py-1.5 text-lg text-notte no-underline hover:border-brand';
+  return (
+    <>
+      <Testata sport={sport} titolo={`${giornata}ª giornata`} sotto="Risultati dai referti ufficiali" />
+      <div className="contenitore mt-8 max-w-3xl">
+        <nav aria-label="Giornate" className="mb-4 flex items-center justify-between gap-2">
+          {giornata > 1 ? <Link href={`/${sport}/risultati/${giornata - 1}`} className={freccia}>← {giornata - 1}ª</Link> : <span />}
+          <Link href={`/${sport}/calendario#g${giornata}`} className="link-sezione">Calendario</Link>
+          {giornata < ultima ? <Link href={`/${sport}/risultati/${giornata + 1}`} className={freccia}>{giornata + 1}ª →</Link> : <span />}
+        </nav>
+        <section className="scheda px-4 py-2 sm:px-5">
+          <ListaPartite d={d} partite={partite} />
+        </section>
+      </div>
+    </>
+  );
+}
+
+export async function PaginaCalendario({ sport }: { sport: SportDati }) {
+  const d = await datiDi(sport);
+  const ultima = ultimeGiornate(d);
+  const attuale = giornataAttuale(d.partite);
+  return (
+    <>
+      <Testata sport={sport} titolo="Calendario" sotto={`${ultima} giornate · orari di San Marino`} />
+      <div className="contenitore mt-8">
+        <nav aria-label="Vai alla giornata" className="mb-6 flex flex-wrap gap-1.5">
+          {Array.from({ length: ultima }, (_, i) => i + 1).map((g) => (
+            <a key={g} href={`#g${g}`} className={`numero flex h-9 w-9 items-center justify-center rounded text-base no-underline ${g === attuale ? 'bg-brand text-notte' : 'bg-white text-notte ring-1 ring-notte/10 hover:ring-brand'}`}>
+              {g}
+            </a>
+          ))}
+        </nav>
+        <div className="grid gap-4 md:grid-cols-2">
+          {Array.from({ length: ultima }, (_, i) => i + 1).map((g) => (
+            <section key={g} id={`g${g}`} className="scheda scroll-mt-24 px-4 py-3">
+              <div className="flex items-center justify-between border-b border-notte/10 pb-2">
+                <h2 className="titolo text-xl text-notte">{g}ª giornata</h2>
+                <Link href={`/${sport}/risultati/${g}`} className="link-sezione">Apri</Link>
+              </div>
+              <ListaPartite d={d} partite={perGiornata(d.partite, g)} />
+            </section>
+          ))}
+        </div>
+      </div>
+    </>
+  );
+}
+
+export async function giornataDaMostrare(sport: SportDati) {
+  return giornataAttuale((await datiDi(sport)).partite);
+}

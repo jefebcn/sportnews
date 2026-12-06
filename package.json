@@ -1,0 +1,32 @@
+{
+  "name": "titan-pulse",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "controlla": "node scripts/controlla-testi.mjs",
+    "build": "node scripts/controlla-testi.mjs && next build",
+    "start": "next start",
+    "test": "node scripts/controlla-testi.mjs && vitest run && tsc --noEmit"
+  },
+  "dependencies": {
+    "acorn": "8.19.0",
+    "gray-matter": "4.0.3",
+    "next": "16.5.0",
+    "next-mdx-remote": "6.0.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "server-only": "^0.0.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "tailwindcss": "4.3.5",
+    "typescript": "^5.9",
+    "vitest": "^3"
+  }
+}

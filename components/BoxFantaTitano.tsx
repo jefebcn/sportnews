@@ -1,0 +1,23 @@
+import { FANTATITANO_URL } from '@/lib/sport';
+
+/** L'unico punto del sito in cui entra il viola. */
+export function BoxFantaTitano({ titolo = 'Hai letto le probabili? Schiera la tua squadra' }: { titolo?: string }) {
+  return (
+    <aside className="relative overflow-hidden rounded-lg bg-fantatitano px-6 py-8 text-white sm:px-10">
+      <div aria-hidden className="absolute -right-10 -top-16 h-56 w-56 rounded-full bg-white/10" />
+      <div className="relative flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-white/75">Gioca su FantaTitano</p>
+          <p className="titolo mt-1 text-3xl sm:text-4xl">{titolo}</p>
+          <p className="mt-2 max-w-xl text-sm text-white/85">Il fantacalcio gratuito del campionato del Titano, con i voti dai referti ufficiali.</p>
+        </div>
+        <a
+          href={FANTATITANO_URL}
+          className="titolo shrink-0 rounded-md bg-white px-5 py-3 text-xl text-fantatitano no-underline transition hover:bg-white/90"
+        >
+          Gioca su FantaTitano
+        </a>
+      </div>
+    </aside>
+  );
+}

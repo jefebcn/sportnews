@@ -1,0 +1,43 @@
+/**
+ * Il frontmatter di un articolo (content/articoli/*.mdx). Un campo sbagliato ferma il build:
+ * meglio un errore in redazione che una pagina pubblicata male.
+ */
+import { z } from 'zod';
+import { ELENCO_SPORT } from '@/lib/sport';
+import { RUBRICHE } from '@/content/rubriche';
+
+const slugRubriche = RUBRICHE.map((r) => r.slug) as [string, ...string[]];
+
+export const schemaFoto = z
+  .object({
+    /** percorso in public/ (es. /foto/2026/folgore-murata.jpg) o URL https */
+    file: z.string().regex(/^(\/|https:\/\/)/, 'la foto va in public/ (inizia con /) o è un URL https'),
+    /** obbligatorio: diventa «© FSGC / Nome fotografo» */
+    fotografo: z.string().min(3, 'manca il nome del fotografo'),
+    /** chi ritrae davvero la foto: giocatore:<id>, squadra:<club> oppure ambiente */
+    ritrae: z.string().regex(/^(giocatore:[a-z0-9_]+|squadra:[a-z0-9_]+|ambiente)$/, 'ritrae: giocatore:<id> | squadra:<club> | ambiente'),
+    alt: z.string().min(5, 'serve una descrizione della foto (alt)'),
+    didascalia: z.string().optional(),
+  })
+  .strict();
+
+export const schemaArticolo = z
+  .object({
+    titolo: z.string().min(5).max(140),
+    sommario: z.string().min(10).max(320),
+    data: z.coerce.date(),
+    autore: z.string().default('Redazione Titan Pulse'),
+    /** facoltativo: senza sport l'articolo non ha etichetta (es. notizie della testata) */
+    sport: z.enum(ELENCO_SPORT as [string, ...string[]]).optional(),
+    rubrica: z.enum(slugRubriche).optional(),
+    /** partita collegata: calcio:giornata:casa:ospite o futsal:giornata:casa:ospite */
+    partita: z.string().regex(/^(calcio|futsal):\d{1,2}:[a-z0-9_]+:[a-z0-9_]+$/).optional(),
+    evidenza: z.boolean().default(false),
+    foto: schemaFoto.optional(),
+    /** true = non si pubblica */
+    bozza: z.boolean().default(false),
+  })
+  .strict();
+
+export type Frontmatter = z.infer<typeof schemaArticolo>;
+export type Foto = z.infer<typeof schemaFoto>;

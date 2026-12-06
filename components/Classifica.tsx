@@ -1,0 +1,82 @@
+import type { DatiSport } from '@/lib/dati';
+import type { Esito, RigaClassifica } from '@/lib/dati/modello';
+import { Squadra } from './Squadra';
+
+const COLORE_ESITO: Record<Esito, string> = { V: 'bg-[#1F9D55] text-white', N: 'bg-[#B8C2D6] text-notte', P: 'bg-[#D64545] text-white' };
+const NOME_ESITO: Record<Esito, string> = { V: 'vittoria', N: 'pareggio', P: 'sconfitta' };
+
+export function Forma({ forma }: { forma: Esito[] }) {
+  return (
+    <span className="inline-flex gap-1" aria-label={`Ultime partite: ${forma.map((e) => NOME_ESITO[e]).join(', ')}`}>
+      {forma.map((e, i) => (
+        <span key={i} aria-hidden className={`numero inline-flex h-5 w-5 items-center justify-center rounded-sm text-[11px] ${COLORE_ESITO[e]}`}>
+          {e}
+        </span>
+      ))}
+    </span>
+  );
+}
+
+/**
+ * Tabella della classifica. `compatta` mostra solo posizione, squadra, giocate e punti
+ * (homepage); la completa aggiunge V N P, gol, differenza e forma, con le colonne
+ * secondarie nascoste sul telefono.
+ */
+export function TabellaClassifica({ d, righe, compatta = false }: { d: DatiSport; righe: RigaClassifica[]; compatta?: boolean }) {
+  const th = 'px-1.5 py-2 text-center text-[11px] font-bold uppercase tracking-wider text-grigio';
+  const td = 'px-1.5 py-2 text-center tabular-nums';
+  return (
+    <table className="w-full border-collapse text-sm">
+      <thead>
+        <tr className="border-b border-notte/15">
+          <th scope="col" className={`${th} w-8`}>#</th>
+          <th scope="col" className={`${th} text-left`}>Squadra</th>
+          <th scope="col" className={th} title="Partite giocate">G</th>
+          {!compatta && (
+            <>
+              <th scope="col" className={`${th} hidden sm:table-cell`} title="Vinte">V</th>
+              <th scope="col" className={`${th} hidden sm:table-cell`} title="Pareggiate">N</th>
+              <th scope="col" className={`${th} hidden sm:table-cell`} title="Perse">P</th>
+              <th scope="col" className={`${th} hidden md:table-cell`} title="Gol fatti e subiti">Gol</th>
+              <th scope="col" className={th} title="Differenza reti">DR</th>
+            </>
+          )}
+          <th scope="col" className={th} title="Punti">Pt</th>
+          {!compatta && <th scope="col" className={`${th} hidden lg:table-cell`}>Forma</th>}
+        </tr>
+      </thead>
+      <tbody>
+        {righe.map((r, i) => {
+          const c = d.club.get(r.club);
+          return (
+            <tr key={r.club} className="border-b border-notte/5 last:border-0">
+              <td className={`${td} numero text-base text-notte/70`}>{i + 1}</td>
+              <td className="max-w-0 px-1.5 py-2 text-left">
+                <Squadra nome={c?.nome ?? r.club} colore={c?.colore} className="w-full" />
+              </td>
+              <td className={td}>{r.giocate}</td>
+              {!compatta && (
+                <>
+                  <td className={`${td} hidden sm:table-cell`}>{r.vinte}</td>
+                  <td className={`${td} hidden sm:table-cell`}>{r.pari}</td>
+                  <td className={`${td} hidden sm:table-cell`}>{r.perse}</td>
+                  <td className={`${td} hidden md:table-cell`}>{r.golFatti}-{r.golSubiti}</td>
+                  <td className={td}>{r.diff > 0 ? `+${r.diff}` : r.diff}</td>
+                </>
+              )}
+              <td className={`${td} numero text-lg text-notte`}>{r.punti}</td>
+              {!compatta && (
+                <td className={`${td} hidden lg:table-cell`}>
+                  <Forma forma={r.forma} />
+                </td>
+              )}
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  );
+}
+
+export const NOTA_PARITA =
+  'A pari punti l’ordine segue differenza reti e gol fatti, in attesa dei criteri ufficiali di parità. Risultati dai referti ufficiali.';

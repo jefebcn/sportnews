@@ -1,0 +1,87 @@
+# Titan Pulse
+
+Portale di notizie sportive su San Marino (titanpulse.news). È il braccio editoriale di FantaTitano, ma è una testata indipendente.
+Next.js (App Router) + TypeScript + Tailwind. Gli articoli sono file MDX nel repo, senza CMS.
+
+## Avvio in locale
+
+```bash
+npm install
+npm run dev        # http://localhost:3000
+npm test           # controllo testi + prove + tipi
+npm run build      # build di produzione (fa prima il controllo testi)
+```
+
+## Scrivere un articolo
+
+1. Copia `content/articoli/modello-articolo.mdx` con un nome nuovo, `minuscolo-con-trattini.mdx`. Il nome diventa l'indirizzo `/notizie/<nome>`.
+2. Compila il frontmatter: titolo, sommario, data, sport, rubrica, partita collegata, foto. Togli `bozza: true`.
+3. Le foto vanno in `public/foto/AAAA/`. Il campo `fotografo` è obbligatorio e diventa «© FSGC / Nome». Se il titolo nomina un giocatore, la foto deve ritrarre davvero lui; altrimenti usa una foto di squadra o nessuna foto.
+4. Un articolo con data futura resta nascosto fino a quel giorno.
+
+Il build si ferma se:
+- un campo è sbagliato o manca il fotografo;
+- un'immagine è scritta in Markdown invece che con `<Foto>`;
+- compare un nome vietato («Campionato Sammarinese», «sammarinese», «Coppa Titano», «referto FSGC») o un invito a commentare o taggare.
+
+Il controllo è in `scripts/controlla-testi.mjs`.
+
+## Da dove vengono i dati
+
+| Cosa | Fonte (sola lettura) | Aggiornamento |
+|---|---|---|
+| Calendario e risultati del calcio | `src/calendario-dati.js` del repo FantaTitano | ogni 10 minuti |
+| Referti (marcatori, arbitro) | `src/eventi-dati.js`, `src/listone-dati.js`, `src/listone-extra.js` | ogni 10 minuti |
+| Futsal | `src/futsal-dati.js` | ogni 10 minuti |
+| Nomi e colori delle squadre | `CLUBS` in `src/data.js` | ogni 10 minuti |
+| Punteggi in diretta | tabella `partite_live` del Supabase di FantaTitano, con la chiave pubblica | 30 s (server), 60 s (pagina) |
+
+- I file di FantaTitano li generano i suoi script `scripts/importa-*.py` a partire dai referti ufficiali.
+- Si scaricano da `raw.githubusercontent.com` e si leggono **come dati, senza eseguirli** (`lib/dati/letterali.ts`).
+- Se il download fallisce, resta online l'ultima versione buona della pagina.
+- Questo sito non scrive mai né nel repo FantaTitano né nel suo database.
+- La classifica la calcola il sito (3-1-0). A pari punti per ora ordina per differenza reti e gol fatti, finché non ci sono i criteri ufficiali di parità.
+
+## Variabili d'ambiente (Vercel → Settings → Environment Variables)
+
+Vedi `.env.esempio`. Nessun valore va nel repo.
+
+| Variabile | A cosa serve |
+|---|---|
+| `NEXT_PUBLIC_SITE_URL` | indirizzo del sito, per canonical e sitemap (es. `https://titanpulse.news`) |
+| `SUPABASE_URL`, `SUPABASE_ANON_KEY` | barra live; senza queste la barra mostra solo orari e risultati finali |
+| `FANTATITANO_RAW_BASE` | facoltativa, per leggere i dati da un altro ramo |
+
+## Struttura
+
+```
+app/                pagine (homepage, notizie, calcio, futsal, altri-sport, rubriche, live, info, api/live)
+components/         blocchi grafici (barra live, card, risultati, classifica, box FantaTitano, footer)
+content/articoli/   articoli MDX
+content/rubriche.ts le otto rubriche fisse
+lib/dati/           lettura dei dati FantaTitano, classifica, live
+lib/contenuti/      lettura e controllo degli articoli
+public/brand/       loghi (non si ridisegnano)
+scripts/            controllo dei testi
+tests/              prove (vitest)
+```
+
+## Identità visiva
+
+| Elemento | Valore |
+|---|---|
+| Sfondo | blu notte `#0A1430` |
+| Brand | azzurro `#2EA8FF` |
+| Testi e link su bianco | azzurro profondo `#0B6FCC` |
+| Solo live, finale, MVP | lime `#C8FF2E` |
+| Sfondi chiari | ghiaccio `#EEF4FA` |
+| Solo nel box FantaTitano | viola `#4B06FC` |
+
+- Font: Barlow Condensed 800-900 corsivo maiuscolo per titoli e numeri, Montserrat per i testi.
+- Etichette sport: calcio `#2EA8FF`, futsal `#FF4B2B`, basket `#FF9F1C`, ciclismo `#FFD23F`, motori `#B8C2D6`, tennis `#C8FF2E`.
+- Stemmi di terzi solo con permesso: finché non arriva, le squadre si mostrano con nome e colore.
+
+## Fasi
+
+- **Fase 1 (fatta)**: homepage, articolo, risultati, classifica, calendario, footer.
+- **Fase 2**: pagine partita, squadra e giocatore generate dai dati.

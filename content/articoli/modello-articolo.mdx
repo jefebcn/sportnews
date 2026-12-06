@@ -1,0 +1,26 @@
+---
+# MODELLO: copia questo file con un nuovo nome (minuscolo-con-trattini.mdx) e togli «bozza: true».
+# Il nome del file diventa l'indirizzo: /notizie/<nome-file>
+titolo: Titolo secco, da 5 a 140 caratteri
+sommario: Una o due frasi che dicono la notizia, da 10 a 320 caratteri.
+data: 2026-12-07            # data di uscita; con data futura l'articolo resta nascosto fino a quel giorno
+sport: calcio               # calcio | futsal | basket | ciclismo | motori | tennis (facoltativo)
+rubrica: pagelle            # pagelle | top-11 | numeri | faccia-a-faccia | pulse-futsal | verso-la-giornata | ora-per-ora | weekend-del-titano (facoltativo)
+partita: calcio:12:folgore:cosmos   # sport:giornata:casa:ospite → box con risultato e marcatori (facoltativo)
+evidenza: false             # true = candidato alla notizia grande in homepage
+# foto:                     # facoltativa; se c'è, fotografo e alt sono obbligatori
+#   file: /foto/2026/nome-file.jpg   # il file va in public/foto/2026/
+#   fotografo: Nome Cognome          # diventa «© FSGC / Nome Cognome»
+#   ritrae: squadra:folgore          # giocatore:<id> | squadra:<club> | ambiente — se il titolo nomina un giocatore, la foto è davvero lui
+#   alt: Descrizione di cosa si vede nella foto
+#   didascalia: Testo sotto la foto (facoltativo)
+bozza: true                 # true = non si pubblica
+---
+
+Il testo dell'articolo, in Markdown. Paragrafi separati da una riga vuota.
+
+## Un sottotitolo
+
+Per una foto dentro il testo:
+
+<Foto file="/foto/2026/nome-file.jpg" fotografo="Nome Cognome" alt="Cosa si vede" didascalia="Facoltativa" />

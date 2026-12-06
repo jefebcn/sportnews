@@ -1,0 +1,109 @@
+@import 'tailwindcss';
+
+/* Identità visiva Titan Pulse. Il viola esiste solo nel box FantaTitano. */
+@theme {
+  --color-notte: #0a1430;
+  --color-notte-2: #121f45;
+  --color-notte-3: #1c2b57;
+  --color-brand: #2ea8ff;
+  --color-profondo: #0b6fcc;
+  --color-lime: #c8ff2e;
+  --color-ghiaccio: #eef4fa;
+  --color-inchiostro: #0f172a;
+  --color-grigio: #5b6b85;
+  --color-fantatitano: #4b06fc;
+
+  --font-titoli: var(--font-barlow), 'Arial Narrow', sans-serif;
+  --font-testo: var(--font-montserrat), system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-ghiaccio text-inchiostro font-testo antialiased;
+  }
+  a {
+    @apply text-profondo;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand;
+  }
+}
+
+/* Titoli e numeri: Barlow Condensed 800-900, corsivo, maiuscolo */
+@utility titolo {
+  @apply font-titoli italic font-black uppercase leading-[0.95] tracking-[0.005em];
+}
+@utility numero {
+  @apply font-titoli italic font-extrabold tabular-nums;
+}
+@utility contenitore {
+  @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
+}
+@utility sezione-titolo {
+  @apply titolo text-2xl sm:text-3xl text-notte flex items-center gap-3;
+  &::before {
+    content: '';
+    @apply inline-block h-6 w-1.5 -skew-x-12 bg-brand;
+  }
+}
+@utility scheda {
+  @apply rounded-lg bg-white shadow-[0_1px_2px_rgba(10,20,48,0.08)] ring-1 ring-notte/5;
+}
+@utility link-sezione {
+  @apply text-sm font-semibold text-profondo hover:underline;
+}
+
+/* Testo degli articoli */
+.prosa {
+  @apply text-[17px] leading-[1.7] text-inchiostro;
+}
+.prosa p {
+  @apply my-5;
+}
+.prosa h2 {
+  @apply titolo mt-10 mb-3 text-3xl text-notte;
+}
+.prosa h3 {
+  @apply mt-8 mb-2 text-xl font-bold text-notte;
+}
+.prosa a {
+  @apply underline underline-offset-2;
+}
+.prosa ul,
+.prosa ol {
+  @apply my-5 pl-6;
+}
+.prosa ul {
+  @apply list-disc;
+}
+.prosa ol {
+  @apply list-decimal;
+}
+.prosa li {
+  @apply my-1.5;
+}
+.prosa blockquote {
+  @apply my-6 border-l-4 border-brand pl-4 text-lg font-semibold italic text-notte;
+}
+.prosa strong {
+  @apply font-bold text-notte;
+}
+.prosa table {
+  @apply my-6 w-full text-sm;
+}
+.prosa th {
+  @apply border-b-2 border-notte/20 py-2 text-left font-bold;
+}
+.prosa td {
+  @apply border-b border-notte/10 py-2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
