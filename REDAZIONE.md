@@ -74,7 +74,7 @@ Ogni mattina una sessione automatica di Claude prepara le bozze dalle fonti e ap
 6. Scrive l'articolo in `content/articoli/`, da 150 a 350 parole:
    - frontmatter completo: `titolo`, `sommario`, `data` (adesso), `sport`, `fonti`;
    - niente `evidenza`;
-   - foto solo dal catalogo FantaTitano e solo per il calcio, con le regole sopra; per gli altri sport nessuna foto;
+   - foto solo per calcio e futsal: prima il catalogo FantaTitano, poi la foto dell'articolo FSGC, con le regole sopra; per gli altri sport nessuna foto;
    - stile del sito: frasi brevi, niente aggettivi inutili, nomi completi alla prima citazione.
 7. Segna come viste tutte le notizie considerate, scritte e scartate (`--segna`).
 8. Lancia `npm test` e `npm run build`.
