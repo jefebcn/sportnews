@@ -34,8 +34,8 @@ function* file(cartella) {
 export function controlla(testo) {
   const trovati = [];
   testo.split('\n').forEach((grezza, i) => {
-    // gli indirizzi delle pagine della federazione non sono testo nostro: si saltano solo loro
-    const riga = grezza.replace(/https:\/\/www\.fsgc\.sm\/[^\s'"`)]*/g, '');
+    // gli indirizzi delle pagine (federazione, fonti) non sono testo nostro: si saltano solo loro
+    const riga = grezza.replace(/https:\/\/[^\s'"`)<>]*/g, '');
     if (/!\[[^\]]*\]\(/.test(riga)) trovati.push({ riga: i + 1, parola: '![...](...)', perche: 'le immagini si mettono con <Foto>, che porta il credito' });
     for (const v of VIETATI) {
       const m = riga.match(v.re);

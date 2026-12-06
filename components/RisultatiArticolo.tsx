@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { datiDi } from '@/lib/dati';
 import { giocata, type Partita } from '@/lib/dati/modello';
 import { StatoPartita } from './Partite';
+import { nomeSquadra } from './Squadra';
 
 const COLONNE: Record<number, string> = { 1: '', 2: 'sm:grid-cols-2', 3: 'sm:grid-cols-3' };
 
@@ -48,7 +49,7 @@ export async function RisultatiArticolo({ rif }: { rif: string[] }) {
             <div key={s.id} className="flex items-center justify-between gap-3">
               <span className={`flex min-w-0 items-center gap-2.5 text-base sm:text-lg ${s.v ? 'font-bold text-white' : 'text-white/75'}`}>
                 <span aria-hidden className="h-3 w-3 shrink-0 rounded-full ring-1 ring-white/30" style={{ backgroundColor: s.club?.colore ?? '#5b6b85' }} />
-                <span className="truncate">{s.club?.nome ?? s.id}</span>
+                <span className="min-w-0 leading-tight [overflow-wrap:anywhere]">{nomeSquadra(s.club?.nome ?? s.id)}</span>
               </span>
               <span className={`numero text-3xl leading-none sm:text-4xl ${s.v ? 'text-white' : 'text-white/60'}`}>{s.gol ?? '-'}</span>
             </div>

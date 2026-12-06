@@ -37,9 +37,9 @@ export const esitiFsgc = cache(async (sport: SportDati): Promise<Esito[]> => {
     .map((p) => ({ giornata: p.giornata, casa: p.casa, ospite: p.ospite, stato: p.stato, golCasa: p.gc, golOspite: p.go, nota: p.nota }));
 });
 
-/** La classifica ufficiale del calcio (la pubblica la pagina live). */
-export const classificaFsgc = cache(async (): Promise<RigaUfficiale[]> => {
-  const html = await pagina(LIVE, AGGIORNA_OGNI);
+/** La classifica ufficiale: per il calcio la pubblica la pagina live, per il futsal la pagina del campionato. */
+export const classificaFsgc = cache(async (sport: SportDati = 'calcio'): Promise<RigaUfficiale[]> => {
+  const html = await pagina(sport === 'calcio' ? LIVE : PAGINE.futsal, AGGIORNA_OGNI);
   return html ? classificaUfficiale(html) : [];
 });
 

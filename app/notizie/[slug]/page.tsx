@@ -126,6 +126,18 @@ export default async function PaginaArticolo({ params }: Props) {
               <MDXRemote source={a.corpo} components={componenti} options={{ blockJS: true, blockDangerousJS: true }} />
             </div>
 
+            {a.fonti.length ? (
+              <p className="mt-8 text-sm text-grigio">
+                {a.fonti.length > 1 ? 'Fonti: ' : 'Fonte: '}
+                {a.fonti.map((f, i) => (
+                  <span key={f.url}>
+                    {i ? ', ' : ''}
+                    <a href={f.url} target="_blank" rel="noopener" className="font-semibold text-profondo underline-offset-2 hover:underline">{f.nome}</a>
+                  </span>
+                ))}
+              </p>
+            ) : null}
+
             {a.correzioni.length ? (
               <aside className="mt-8 rounded-md border-l-4 border-brand bg-white px-4 py-3 text-sm" aria-label="Correzioni">
                 {a.correzioni.map((c, i) => (
@@ -175,7 +187,7 @@ export default async function PaginaArticolo({ params }: Props) {
       </div>
 
       <div className="contenitore mt-12">
-        <BoxFantaTitano />
+        <BoxFantaTitano pagina="articolo" />
       </div>
     </article>
   );

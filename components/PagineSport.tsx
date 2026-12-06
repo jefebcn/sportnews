@@ -68,7 +68,7 @@ export async function PaginaSport({ sport }: { sport: SportDati }) {
         </aside>
       </div>
       <div className="contenitore mt-12">
-        <BoxFantaTitano />
+        <BoxFantaTitano pagina={sport} />
       </div>
     </>
   );

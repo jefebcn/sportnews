@@ -42,6 +42,13 @@ export const schemaArticolo = z
     correzioni: z
       .array(z.object({ data: z.coerce.date(), testo: z.string().min(10, 'scrivi cosa è stato corretto') }).strict())
       .default([]),
+    /**
+     * da dove viene la notizia, se non da noi (es. una testata o un comunicato): compare in fondo
+     * all'articolo. I fatti si verificano sulle fonti ufficiali; il testo è sempre nostro.
+     */
+    fonti: z
+      .array(z.object({ nome: z.string().min(2), url: z.string().url().startsWith('https://') }).strict())
+      .default([]),
     /** true = non si pubblica */
     bozza: z.boolean().default(false),
   })

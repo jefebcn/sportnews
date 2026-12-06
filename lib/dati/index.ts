@@ -68,15 +68,21 @@ export const datiCalcio = cache(async (): Promise<DatiSport> => {
 });
 
 export const datiFutsal = cache(async (): Promise<DatiSport> => {
-  const [f, club, fsgc] = await Promise.all([leggiFile('src/futsal-dati.js'), clubCalcio(), esitiFsgc('futsal')]);
+  const [f, club, fsgc, ufficiale] = await Promise.all([
+    leggiFile('src/futsal-dati.js'),
+    clubCalcio(),
+    esitiFsgc('futsal'),
+    classificaFsgc('futsal'),
+  ]);
   const giocatori = giocatoriFutsalDa(f.GIOCATORI);
   const partite = applicaEsiti(partiteDa(f.CALENDARIO, f.PROVVISORI), fsgc, esitiRedazione('futsal'));
+  const tabella = conOrdineUfficiale(classifica(partite), ufficiale);
   // Le società del futsal sono le stesse del calcio: nome e colore si prendono da lì.
   return {
     sport: 'futsal',
     partite,
-    classifica: classifica(partite),
-    ordineUfficiale: false,
+    classifica: tabella.righe,
+    ordineUfficiale: tabella.ufficiale,
     referti: new Map(refertiDa(f.REFERTI).map((r) => [chiavePartita(r), r])),
     club: new Map(club.map((c) => [c.id, c])),
     giocatori: new Map(giocatori.map((g) => [g.id, g])),

@@ -83,7 +83,7 @@ export function TabellaClassifica({ d, righe, compatta = false }: { d: DatiSport
 export function notaClassifica(d: Pick<DatiSport, 'ordineUfficiale' | 'partite'>): string {
   const ordine = d.ordineUfficiale
     ? 'Ordine e punti coincidono con la classifica ufficiale della federazione.'
-    : 'A pari punti l’ordine segue differenza reti e gol fatti, in attesa dei criteri ufficiali di parità.';
+    : 'A pari punti si guardano differenza reti e gol fatti.';
   const tavolino = d.partite.some((p) => p.stato === 'tavolino') ? ' Le partite decise a tavolino contano con il risultato assegnato.' : '';
   return `${ordine}${tavolino} Risultati dai referti ufficiali.`;
 }

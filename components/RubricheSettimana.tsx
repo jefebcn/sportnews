@@ -2,12 +2,15 @@ import Link from 'next/link';
 import { RUBRICHE } from '@/content/rubriche';
 import type { Articolo } from '@/lib/contenuti/articoli';
 
-/** Le otto rubriche con il loro spazio fisso: l'uscita più recente (degli ultimi 7 giorni) o il giorno in cui esce. */
+/** Le rubriche che hanno già almeno un'uscita: le altre in homepage non si mostrano finché non esce il primo pezzo. */
+export const rubricheUscite = (articoli: Articolo[]) => RUBRICHE.filter((r) => articoli.some((a) => a.rubrica === r.slug));
+
+/** Le rubriche già uscite, ognuna con l'uscita più recente (degli ultimi 7 giorni) o il giorno in cui esce. */
 export function RubricheSettimana({ articoli, adesso = new Date() }: { articoli: Articolo[]; adesso?: Date }) {
   const settimana = adesso.getTime() - 7 * 24 * 3600 * 1000;
   return (
     <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-      {RUBRICHE.map((r) => {
+      {rubricheUscite(articoli).map((r) => {
         const ultimo = articoli.find((a) => a.rubrica === r.slug && a.data.getTime() >= settimana);
         return (
           <li key={r.slug} className="scheda flex flex-col p-4">

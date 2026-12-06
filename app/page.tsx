@@ -4,7 +4,7 @@ import { BarraLive } from '@/components/BarraLive';
 import { BoxFantaTitano } from '@/components/BoxFantaTitano';
 import { ClassificaBreve, notaClassifica, TabellaClassifica } from '@/components/Classifica';
 import { TabelloneGiornata } from '@/components/Partite';
-import { RubricheSettimana } from '@/components/RubricheSettimana';
+import { RubricheSettimana, rubricheUscite } from '@/components/RubricheSettimana';
 import { Sezione } from '@/components/Sezione';
 import { articoli as tuttiGliArticoli } from '@/lib/contenuti/articoli';
 import { datiCalcio, datiFutsal } from '@/lib/dati';
@@ -73,9 +73,11 @@ export default async function Home() {
         </>
       )}
 
-      <Sezione id="rubriche" titolo="Le rubriche della settimana" link="/rubriche">
-        <RubricheSettimana articoli={articoli} adesso={adesso} />
-      </Sezione>
+      {rubricheUscite(articoli).length ? (
+        <Sezione id="rubriche" titolo="Le rubriche della settimana" link="/rubriche">
+          <RubricheSettimana articoli={articoli} adesso={adesso} />
+        </Sezione>
+      ) : null}
 
       {futsal ? (
         <Sezione id="futsal" titolo="Futsal" link="/futsal">
@@ -100,7 +102,7 @@ export default async function Home() {
       ) : null}
 
       <div className="contenitore mt-12">
-        <BoxFantaTitano />
+        <BoxFantaTitano pagina="home" />
       </div>
     </>
   );

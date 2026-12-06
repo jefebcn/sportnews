@@ -108,3 +108,17 @@ describe('diretta: unione delle fonti', () => {
     expect(unisciLive([p({ stato: 'finished', gc: 2, tempo: null })], [p({ gc: 1 })])[0].gc).toBe(2);
   });
 });
+
+describe('classifica ufficiale del futsal', () => {
+  it('legge la tabella della pagina del campionato, con «Futsal» nei nomi', () => {
+    const html = `<table><tr><th>Pos</th><th>Squadra</th><th>Punti</th><th>G</th></tr>
+      <tr><td>4</td><td>Tre Penne Futsal</td><td>21</td><td>11</td></tr>
+      <tr><td>5</td><td>Libertas Futsal</td><td>21</td><td>11</td></tr>
+      <tr><td>7</td><td>Juvenes Dogana Futsal</td><td>15</td><td>12</td></tr></table>`;
+    expect(classificaUfficiale(html)).toEqual([
+      { posizione: 4, club: 'trepenne', punti: 21 },
+      { posizione: 5, club: 'libertas', punti: 21 },
+      { posizione: 7, club: 'juvenes', punti: 15 },
+    ]);
+  });
+});
