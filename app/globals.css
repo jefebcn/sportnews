@@ -107,3 +107,34 @@
     transition: none !important;
   }
 }
+
+/* Barra live: il puntino delle partite in corso lampeggia (lime: solo live, finale, MVP) */
+.punto-live {
+  @apply relative inline-block h-2.5 w-2.5 shrink-0 rounded-full bg-lime;
+  animation: lampeggio-live 1.2s ease-in-out infinite;
+}
+.punto-live::after {
+  content: '';
+  @apply absolute inset-0 rounded-full bg-lime;
+  animation: onda-live 1.2s ease-out infinite;
+}
+@keyframes lampeggio-live {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+@keyframes onda-live {
+  0% { transform: scale(1); opacity: 0.7; }
+  100% { transform: scale(2.8); opacity: 0; }
+}
+/* il punteggio appena cambiato lampeggia in lime per qualche secondo */
+.punteggio-gol {
+  animation: gol-live 0.8s ease-in-out 6;
+}
+@keyframes gol-live {
+  0%, 100% { color: inherit; }
+  50% { color: var(--color-lime); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .punto-live, .punto-live::after, .punteggio-gol { animation: none; }
+  .punteggio-gol { color: var(--color-lime); }
+}
