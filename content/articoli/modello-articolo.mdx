@@ -4,7 +4,7 @@
 titolo: Titolo secco, da 5 a 140 caratteri
 sommario: Una o due frasi che dicono la notizia, da 10 a 320 caratteri.
 data: 2026-12-07            # data di uscita; con data futura l'articolo resta nascosto fino a quel giorno
-sport: calcio               # calcio | futsal | basket | ciclismo | motori | tennis (facoltativo)
+sport: calcio               # calcio | futsal | basket | ciclismo | motori | tennis | nuoto | atletica | pallavolo | baseball | tiro | altro (facoltativo)
 rubrica: pagelle            # pagelle | top-11 | numeri | faccia-a-faccia | pulse-futsal | verso-la-giornata | ora-per-ora | weekend-del-titano (facoltativo)
 partita: calcio:12:folgore:cosmos   # sport:giornata:casa:ospite → box con risultato e marcatori (facoltativo)
 evidenza: false             # true = candidato alla notizia grande in homepage
@@ -14,6 +14,10 @@ evidenza: false             # true = candidato alla notizia grande in homepage
 #   ritrae: squadra:folgore          # giocatore:<id> | squadra:<club> | ambiente — se il titolo nomina un giocatore, la foto è davvero lui
 #   alt: Descrizione di cosa si vede nella foto
 #   didascalia: Testo sotto la foto (facoltativo)
+#   centro: 0.4                      # facoltativo: dove tagliare la foto (0 sinistra, 1 destra)
+# fonti:                    # se la notizia viene da un'altra testata o da un comunicato: compare in fondo
+#   - nome: San Marino RTV
+#     url: https://www.sanmarinortv.sm/sport/...
 # correzioni:               # se si corregge un errore dopo l'uscita: si aggiunge, non si cancella
 #   - data: 2026-12-08
 #     testo: Il gol del 2-1 è di Rossi, non di Bianchi.

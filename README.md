@@ -1,6 +1,6 @@
 # Titan Pulse
 
-Portale di notizie sportive su San Marino (titanpulse.news). È il braccio editoriale di FantaTitano, ma è una testata indipendente.
+Portale di notizie sportive su San Marino (titanpulse.news), testata indipendente. Per chi scrive: `REDAZIONE.md`.
 Next.js (App Router) + TypeScript + Tailwind. Gli articoli sono file MDX nel repo, senza CMS.
 
 ## Avvio in locale
@@ -62,7 +62,7 @@ content/rubriche.ts le otto rubriche fisse
 lib/dati/           lettura dei dati FantaTitano, classifica, live
 lib/contenuti/      lettura e controllo degli articoli
 public/brand/       loghi (non si ridisegnano)
-scripts/            controllo dei testi
+scripts/            controllo dei testi, fonti (fonti.mjs), foto del catalogo (foto-catalogo.mjs)
 tests/              prove (vitest)
 ```
 

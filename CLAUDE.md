@@ -1,6 +1,6 @@
 # Titan Pulse
 
-Portale di notizie sportive su San Marino, testata indipendente. Non si scrive «progetto della famiglia FantaTitano» (Alex, 06/12); il box «Gioca su FantaTitano» resta. Proprietario: Alex Conti. Scrivi e rispondi in italiano. Dettagli in `README.md`.
+Portale di notizie sportive su San Marino, testata indipendente. Non si scrive «progetto della famiglia FantaTitano» (Alex, 06/12); il box «Gioca su FantaTitano» resta. Proprietario: Alex Conti. Scrivi e rispondi in italiano. Dettagli in `README.md`; come si lavora in redazione (rami, foto, fonti, bozze automatiche) in `REDAZIONE.md`.
 
 ## Regole (le stesse di FantaTitano)
 - Si scrive «campionato del Titano» e «referti ufficiali». Mai «Campionato Sammarinese», «sammarinese», «Coppa Titano», «referto FSGC». Il controllo è in `scripts/controlla-testi.mjs` e gira prima di ogni build.
@@ -12,3 +12,10 @@ Portale di notizie sportive su San Marino, testata indipendente. Non si scrive �
 - Il repo FantaTitano (jefebcn/fantasyfootballrsm) e il suo database si leggono soltanto: mai modifiche.
 - Chiavi e token solo nelle variabili d'ambiente di Vercel, mai nel repo né in chat.
 - Prima del push: `npm test` e `npm run build`. Il sito deve funzionare bene da telefono.
+
+## Regole della testata
+- Testata indipendente, non affiliata alla FSGC. Chi pubblica (editore, direttore, sede, email) è in `lib/sito.ts`: non si aggiungono indirizzi di vie, telefoni o altri dati personali, da nessuna parte (sito, repo, commit).
+- Le foto di altre testate o siti non si usano, nemmeno citandole. Per calcio e futsal: catalogo FantaTitano (`scripts/foto-catalogo.mjs`), solo con il nome del fotografo. Per gli altri sport: senza foto, finché non ne abbiamo di nostre o con permesso scritto.
+- Le notizie di altre testate si riprendono solo verificate sulle fonti ufficiali, riscritte da capo e con il campo `fonti`. Mai copiare frasi.
+- Le classifiche seguono l'ordine ufficiale della federazione quando i punti coincidono (`conOrdineUfficiale`).
+- Chi non è Alex lavora su un ramo e apre una pull request: mai push su `main`, mai merge.
