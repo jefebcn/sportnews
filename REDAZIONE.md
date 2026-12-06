@@ -6,10 +6,20 @@ Guida per chi scrive sul sito, anche da un altro account Claude. Le regole sono 
 
 1. Alex aggiunge il collaboratore al repo GitHub `jefebcn/sportnews` (Settings → Collaborators).
 2. Il collaboratore apre Claude Code (web, app o terminale) con il suo account, collega GitHub e sceglie il repo.
-3. Ogni lavoro va su un ramo nuovo (per esempio `articolo/faetano-tre-penne`), mai direttamente su `main`.
-4. Prima di proporre: `npm test` e `npm run build` devono passare.
-5. Si apre una pull request verso `main`. Vercel crea un'anteprima del sito: il link compare nella pull request.
-6. Alex guarda l'anteprima e approva: con il merge l'articolo va online.
+3. Prima di ogni push: `npm test` e `npm run build` devono passare.
+
+**Alex e Andrea** (autorizzato da Alex il 06/12) possono fare push direttamente su `main`:
+
+- Commit piccoli, uno per lavoro, con un messaggio chiaro.
+- Prima del push, `git pull --rebase origin main`, così non si cancella il lavoro degli altri. Mai `git push --force` su `main`.
+- Dopo il push, Vercel pubblica in un paio di minuti: si apre la pagina online e si controlla, anche da telefono. Se qualcosa è rotto, si corregge subito con un nuovo commit (o `git revert`).
+- Per cambiamenti grandi al sito (grafica, codice, dati) conviene comunque un ramo con pull request: l'anteprima Vercel mostra il risultato prima che vada online.
+
+**Tutti gli altri**, comprese le bozze automatiche, lavorano su un ramo:
+
+- Ogni lavoro va su un ramo nuovo (per esempio `articolo/faetano-tre-penne`), mai direttamente su `main`.
+- Si apre una pull request verso `main`. Vercel crea un'anteprima del sito: il link compare nella pull request.
+- Alex guarda l'anteprima e approva: con il merge l'articolo va online.
 
 Nessuno, oltre ad Alex, tocca Vercel, le variabili d'ambiente o le chiavi.
 
