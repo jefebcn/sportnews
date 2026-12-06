@@ -47,10 +47,12 @@ Caratteri: titoli e menu in un sans serif in maiuscolo spaziato (verde); testi i
    - Abhyanga
    - Shirodhara
    - Garshan
-   - Udvartana/Ubtan
-   - Marma/Abhyangam
+   - Undharshana
+   - Muriabhyangam
    - Pindasweda
    - Pinda e Otham
+
+   I nomi dei trattamenti sono letti dalla registrazione: da ricontrollare.
 7. **OSTEOPATIA**: testo lungo (medicina manuale, British Medical Association, «disciplina clinica a sé stante», per tutte le età) e immagini della colonna.
 8. **Tappetino per agopressione**: descrizione («Come funziona»), un video e la scritta «In vendita presso la nostra sede».
 9. **CONTATTI**: foto di sfondo, la frase «Contattaci tramite il nostro form o clicca sul pulsante verde per fissare il tuo appuntamento automaticamente», il pulsante verde «Prenota Appuntamento» e un modulo (Nome, Email, Subject, Your message, Invia).
