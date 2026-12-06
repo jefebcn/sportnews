@@ -79,8 +79,13 @@ export default function Info() {
             non chiede dati a chi legge.
           </p>
           <p>
-            Il sito è ospitato su Vercel, che per sicurezza e funzionamento registra dati tecnici delle richieste (per esempio
+            Il fornitore che ospita il sito, per sicurezza e funzionamento, registra dati tecnici delle richieste (per esempio
             indirizzo IP e pagina visitata) e li conserva per un tempo limitato.
+          </p>
+          <p>
+            Alla prima visita un avviso spiega l&apos;uso dei cookie. Quando premi «Ho capito», il browser lo ricorda nella
+            memoria locale del tuo dispositivo, senza cookie e senza inviarlo a nessuno. Per rivedere l&apos;avviso basta
+            cancellare i dati del sito dal browser.
           </p>
           <p>
             Titolare del trattamento è {SITO.editore}. Per qualunque richiesta sui dati personali (accesso, rettifica,
