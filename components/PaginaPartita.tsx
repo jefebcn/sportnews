@@ -4,9 +4,10 @@ import { articoli } from '@/lib/contenuti/articoli';
 import { datiDi } from '@/lib/dati';
 import { schedaPartita, urlPartitaFsgc } from '@/lib/dati/fsgc';
 import { tempoDaCronaca, type Giocatore, type RigaCronaca, type SchedaPartita, type VoceCronaca } from '@/lib/dati/fsgc-partita';
-import { chiavePartita, giocata, golDellaPartita, type Partita, type SportDati } from '@/lib/dati/modello';
+import { chiavePartita, giocata, golDellaPartita, precedenti, type Partita, type SportDati } from '@/lib/dati/modello';
 import { dataLunga, ora } from '@/lib/formato';
 import { ArticoloRiga } from './Articoli';
+import { ListaPartite } from './Partite';
 import { CampoFormazioni, type GiocatoreCampo } from './CampoFormazioni';
 import { personaggi } from '@/lib/dati/personaggi';
 import { personaggioDi, type Personaggi } from '@/lib/dati/personaggi-lettura';
@@ -221,6 +222,7 @@ export async function PaginaPartita({ sport, p, d }: { sport: SportDati; p: Part
   const nomeGiocatore = (id: string) => d.giocatori.get(id)?.breve ?? id;
 
   const chiave = `${sport}:${p.giornata}:${p.casa}:${p.ospite}`;
+  const altre = precedenti(d.partite, p);
   const correlati = articoli().filter((a) => a.partita === chiave || a.partite.includes(chiave)).slice(0, 4);
   const luogo = s?.luogo ?? p.luogo;
 
@@ -322,6 +324,15 @@ export async function PaginaPartita({ sport, p, d }: { sport: SportDati; p: Part
         <p className="mt-4 text-xs text-grigio">
           Cronaca, formazioni e statistiche dai referti ufficiali.{live ? ' La pagina si aggiorna da sola ogni 30 secondi.' : ''}
         </p>
+
+        {altre.length ? (
+          <section className="mt-8" aria-labelledby="precedenti">
+            <h2 id="precedenti" className="sezione-titolo mb-3">{altre.some((q) => q.giornata < p.giornata) ? 'Precedenti in stagione' : 'Il ritorno'}</h2>
+            <div className="scheda px-4 py-1 sm:px-5">
+              <ListaPartite d={d} partite={altre} conGiornata />
+            </div>
+          </section>
+        ) : null}
 
         {correlati.length ? (
           <section className="mt-10" aria-labelledby="leggi-anche">

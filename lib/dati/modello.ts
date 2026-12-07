@@ -43,6 +43,12 @@ export type Referto = {
   ospite: string;
   arbitro?: string;
   eventi: Evento[];
+  /** calcio: gli undici di casa e ospiti */
+  titolari?: [string[], string[]];
+  /** calcio: [entra, esce, minuto] */
+  cambi?: [string, string, number][];
+  /** futsal: i convocati di casa e ospiti */
+  distinte?: [string[], string[]];
 };
 
 export type Club = { id: string; nome: string; sigla: string; colore: string | null };
@@ -103,7 +109,23 @@ export function refertiDa(raw: unknown): Referto[] {
         }
       }
     }
-    out.push({ giornata: o.g as number, casa: o.casa, ospite: o.ospite, arbitro: testo(o.arbitro) ?? undefined, eventi });
+    const elenco = (v: unknown) => (Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : []);
+    const coppia = (v: unknown): [string[], string[]] | undefined =>
+      Array.isArray(v) && v.length === 2 ? [elenco(v[0]), elenco(v[1])] : undefined;
+    const cambi = Array.isArray(o.cambi)
+      ? o.cambi.flatMap((c) =>
+          Array.isArray(c) && typeof c[0] === 'string' && typeof c[1] === 'string' && intero(c[2]) !== null
+            ? [[c[0], c[1], c[2] as number] as [string, string, number]]
+            : [],
+        )
+      : undefined;
+    const ref: Referto = { giornata: o.g as number, casa: o.casa, ospite: o.ospite, arbitro: testo(o.arbitro) ?? undefined, eventi };
+    const titolari = coppia(o.titolari);
+    const distinte = coppia(o.distinte);
+    if (titolari) ref.titolari = titolari;
+    if (cambi) ref.cambi = cambi;
+    if (distinte) ref.distinte = distinte;
+    out.push(ref);
   }
   return out;
 }
@@ -318,4 +340,91 @@ export function golDellaPartita(r: Referto, clubDiGiocatore: (id: string) => str
       return { giocatore: e.giocatore, minuto: e.minuto, autogol, perCasa };
     })
     .sort((a, b) => a.minuto - b.minuto);
+}
+
+/* ---------------------------------------------------------------- squadra */
+
+export type VoceRosa = {
+  giocatore: string;
+  /** calcio: titolare o entrato; futsal: in distinta */
+  presenze: number;
+  /** solo calcio */
+  titolare: number;
+  gol: number;
+  assist: number;
+  gialli: number;
+  rossi: number;
+};
+
+/**
+ * La rosa di una squadra dai referti: chi ha giocato, quante volte, gol, assist e cartellini.
+ * Calcio: presenza = titolare o entrato dalla panchina. Futsal: i referti hanno solo i convocati,
+ * quindi la presenza è la convocazione. Solo i referti arrivati: le partite senza referto non contano.
+ */
+export function rosaDi(referti: Referto[], club: string, clubDiGiocatore: (id: string) => string | undefined): VoceRosa[] {
+  const voci = new Map<string, VoceRosa>();
+  const voce = (id: string) =>
+    voci.get(id) ?? (voci.set(id, { giocatore: id, presenze: 0, titolare: 0, gol: 0, assist: 0, gialli: 0, rossi: 0 }), voci.get(id)!);
+  const nostro = (id: string) => clubDiGiocatore(id) === club;
+  for (const r of referti) {
+    if (r.casa !== club && r.ospite !== club) continue;
+    const lato = r.casa === club ? 0 : 1;
+    const presenti = new Set<string>();
+    if (r.titolari) {
+      for (const id of r.titolari[lato]) {
+        presenti.add(id);
+        voce(id).titolare++;
+      }
+      for (const [entra] of r.cambi ?? []) if (nostro(entra)) presenti.add(entra);
+    } else if (r.distinte) {
+      for (const id of r.distinte[lato]) presenti.add(id);
+    }
+    for (const id of presenti) voce(id).presenze++;
+    for (const e of r.eventi) {
+      if (!nostro(e.giocatore)) continue;
+      const v = voce(e.giocatore);
+      if (e.tipo === 'goal') v.gol++;
+      else if (e.tipo === 'assist') v.assist++;
+      else if (e.tipo === 'yellow') v.gialli++;
+      else if (e.tipo === 'red' || e.tipo === 'red_direct' || e.tipo === 'second_yellow') v.rossi++;
+    }
+  }
+  return [...voci.values()].sort(
+    (a, b) => b.presenze - a.presenze || b.titolare - a.titolare || b.gol - a.gol || a.giocatore.localeCompare(b.giocatore),
+  );
+}
+
+export type Bilancio = { giocate: number; vinte: number; pari: number; perse: number; golFatti: number; golSubiti: number; punti: number };
+
+/** Il rendimento di una squadra in casa e in trasferta (partite con risultato definitivo). */
+export function casaFuori(partite: Partita[], club: string): { casa: Bilancio; fuori: Bilancio } {
+  const vuoto = (): Bilancio => ({ giocate: 0, vinte: 0, pari: 0, perse: 0, golFatti: 0, golSubiti: 0, punti: 0 });
+  const out = { casa: vuoto(), fuori: vuoto() };
+  for (const p of partite) {
+    if (!giocata(p) || p.provvisorio || (p.casa !== club && p.ospite !== club)) continue;
+    const inCasa = p.casa === club;
+    const b = inCasa ? out.casa : out.fuori;
+    const f = (inCasa ? p.golCasa : p.golOspite) as number;
+    const s = (inCasa ? p.golOspite : p.golCasa) as number;
+    b.giocate++;
+    b.golFatti += f;
+    b.golSubiti += s;
+    if (f > s) { b.vinte++; b.punti += 3; } else if (f === s) { b.pari++; b.punti++; } else b.perse++;
+  }
+  return out;
+}
+
+/** La prossima partita da giocare di una squadra (la prima senza risultato e non annullata). */
+export function prossimaDi(partite: Partita[], club: string): Partita | null {
+  return (
+    partite
+      .filter((p) => (p.casa === club || p.ospite === club) && !giocata(p) && p.stato !== 'annullata')
+      .sort((a, b) => a.giornata - b.giornata || (a.inizio ?? '9').localeCompare(b.inizio ?? '9'))[0] ?? null
+  );
+}
+
+/** Le altre partite della stagione tra le stesse due squadre, in ordine di giornata. */
+export function precedenti(partite: Partita[], p: Partita): Partita[] {
+  const stesse = (q: Partita) => (q.casa === p.casa && q.ospite === p.ospite) || (q.casa === p.ospite && q.ospite === p.casa);
+  return partite.filter((q) => stesse(q) && q.giornata !== p.giornata).sort((a, b) => a.giornata - b.giornata);
 }

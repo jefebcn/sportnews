@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import {
   applicaEsiti,
+  casaFuori,
+  precedenti,
+  prossimaDi,
+  rosaDi,
   classifica,
   conOrdineUfficiale,
   giocatoriCalcioDa,
@@ -123,5 +127,42 @@ describe('esiti speciali e ordine ufficiale', () => {
     expect(conOrdineUfficiale(righe, [{ posizione: 1, club: 'bb', punti: 1 }, { posizione: 2, club: 'aa', punti: 1 }]))
       .toMatchObject({ ufficiale: true, righe: [{ club: 'bb' }, { club: 'aa' }] });
     expect(conOrdineUfficiale(righe, [{ posizione: 1, club: 'bb', punti: 3 }, { posizione: 2, club: 'aa', punti: 1 }]).ufficiale).toBe(false);
+  });
+});
+
+describe('pagina squadra', () => {
+  const partite = partiteDa(CAL);
+  it('casa e trasferta', () => {
+    const { casa, fuori } = casaFuori(partite, 'folgore');
+    expect(casa).toMatchObject({ giocate: 1, vinte: 1, golFatti: 5, golSubiti: 0, punti: 3 });
+    expect(fuori).toMatchObject({ giocate: 1, vinte: 1, golFatti: 3, golSubiti: 0, punti: 3 });
+  });
+  it('prossima partita e precedenti', () => {
+    expect(prossimaDi(partite, 'folgore')).toMatchObject({ giornata: 3, casa: 'folgore', ospite: 'cailungo' });
+    const andata = partite.find((p) => p.giornata === 3 && p.casa === 'folgore')!;
+    expect(precedenti([...partite, { ...andata, giornata: 9, casa: 'cailungo', ospite: 'folgore' }], andata).map((p) => p.giornata)).toEqual([9]);
+    expect(precedenti(partite, andata)).toEqual([]);
+  });
+  it('rosa dai referti: titolari, entrati dalla panchina, gol, assist e cartellini', () => {
+    const [r] = refertiDa([
+      {
+        g: 1,
+        casa: 'folgore',
+        ospite: 'murata',
+        titolari: [['folgore_1', 'folgore_2'], ['murata_1']],
+        cambi: [['folgore_3', 'folgore_2', 60], ['murata_2', 'murata_1', 70]],
+        eventi: [['folgore_3', 80, 'goal'], ['folgore_1', 80, 'assist'], ['folgore_2', 30, 'yellow'], ['murata_1', 50, 'red_direct']],
+      },
+    ]);
+    const club = (id: string) => id.replace(/_\d+$/, '');
+    const rosa = rosaDi([r], 'folgore', club);
+    expect(rosa.map((v) => v.giocatore)).toEqual(['folgore_1', 'folgore_2', 'folgore_3']);
+    expect(rosa.find((v) => v.giocatore === 'folgore_3')).toMatchObject({ presenze: 1, titolare: 0, gol: 1 });
+    expect(rosa.find((v) => v.giocatore === 'folgore_1')).toMatchObject({ presenze: 1, titolare: 1, assist: 1 });
+    expect(rosaDi([r], 'murata', club).find((v) => v.giocatore === 'murata_1')).toMatchObject({ rossi: 1 });
+    const [f] = refertiDa([{ g: 1, casa: 'folgore', ospite: 'murata', distinte: [['f1', 'f2'], ['f3']], eventi: [['f1', 3, 'goal']] }]);
+    const futsal = rosaDi([f], 'folgore', (id) => (id === 'f3' ? 'murata' : 'folgore'));
+    expect(futsal).toHaveLength(2);
+    expect(futsal[0]).toMatchObject({ giocatore: 'f1', presenze: 1, gol: 1 });
   });
 });

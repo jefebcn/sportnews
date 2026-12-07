@@ -19,6 +19,17 @@ export function Forma({ forma }: { forma: Esito[] }) {
   );
 }
 
+/** Forma in piccolo per il telefono: cinque quadratini colorati, dalla più vecchia alla più recente. */
+export function FormaMini({ forma }: { forma: Esito[] }) {
+  return (
+    <span className="inline-flex gap-[2px]" aria-label={`Ultime partite: ${forma.map((e) => NOME_ESITO[e]).join(', ')}`}>
+      {forma.map((e, i) => (
+        <span key={i} aria-hidden className={`h-2.5 w-2 rounded-[2px] ${COLORE_ESITO[e].split(' ')[0]}`} />
+      ))}
+    </span>
+  );
+}
+
 /**
  * Tabella della classifica. `compatta` mostra solo posizione, squadra, giocate e punti
  * (homepage); la completa aggiunge V N P, gol, differenza e forma, con le colonne
@@ -32,8 +43,9 @@ export function TabellaClassifica({ d, righe, compatta = false }: { d: DatiSport
       <thead>
         <tr className="border-b border-notte/15">
           <th scope="col" className={`${th} w-8`}>#</th>
-          <th scope="col" className={`${th} text-left`}>Squadra</th>
-          <th scope="col" className={th} title="Partite giocate">G</th>
+          <th scope="col" className={`${th} w-full text-left sm:w-auto sm:min-w-36`}>Squadra</th>
+          {/* da telefono la tabella completa lascia il posto alla forma: le giocate sono uguali per quasi tutte */}
+          <th scope="col" className={`${th} ${compatta ? '' : 'hidden sm:table-cell'}`} title="Partite giocate">G</th>
           {!compatta && (
             <>
               <th scope="col" className={`${th} hidden sm:table-cell`} title="Vinte">V</th>
@@ -44,6 +56,7 @@ export function TabellaClassifica({ d, righe, compatta = false }: { d: DatiSport
             </>
           )}
           <th scope="col" className={th} title="Punti">Pt</th>
+          {!compatta && <th scope="col" className={`${th} lg:hidden`} title="Ultime cinque partite">Forma</th>}
           {!compatta && <th scope="col" className={`${th} hidden lg:table-cell`}>Forma</th>}
         </tr>
       </thead>
@@ -53,12 +66,12 @@ export function TabellaClassifica({ d, righe, compatta = false }: { d: DatiSport
           return (
             <tr key={r.club} className="border-b border-notte/5 last:border-0">
               <td className={`${td} numero text-base text-notte/70`}>{i + 1}</td>
-              <td className="max-w-0 px-1.5 py-2 text-left">
+              <td className="max-w-0 px-1.5 py-2 text-left [&_*]:[overflow-wrap:break-word]">
                 <Link href={hrefSquadra(d.sport, r.club)} className="flex w-full text-notte no-underline hover:text-profondo hover:underline">
                   <Squadra nome={c?.nome ?? r.club} colore={c?.colore} className="w-full" />
                 </Link>
               </td>
-              <td className={td}>{r.giocate}</td>
+              <td className={`${td} ${compatta ? '' : 'hidden sm:table-cell'}`}>{r.giocate}</td>
               {!compatta && (
                 <>
                   <td className={`${td} hidden sm:table-cell`}>{r.vinte}</td>
@@ -69,6 +82,11 @@ export function TabellaClassifica({ d, righe, compatta = false }: { d: DatiSport
                 </>
               )}
               <td className={`${td} numero text-lg text-notte`}>{r.punti}</td>
+              {!compatta && (
+                <td className={`${td} lg:hidden`}>
+                  <FormaMini forma={r.forma} />
+                </td>
+              )}
               {!compatta && (
                 <td className={`${td} hidden lg:table-cell`}>
                   <Forma forma={r.forma} />
