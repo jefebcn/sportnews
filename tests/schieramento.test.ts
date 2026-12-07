@@ -18,14 +18,27 @@ describe('schieramento per ruoli', () => {
     expect(l.linee.map((x) => x.length)).toEqual([3, 4, 3]);
   });
   it('un modulo che non esiste diventa il modulo reale più vicino', () => {
-    expect(moduloVicino(4, 6, 0)).toEqual([4, 5, 1]);
-    expect(moduloVicino(2, 6, 2)).toEqual([3, 5, 2]);
-    expect(moduloVicino(6, 3, 1)).toEqual([5, 4, 1]);
-    expect(moduloVicino(5, 3, 2)).toEqual([5, 3, 2]);
-    const t = squadra(4, 6, 0).map((x, i) => (x.ruolo === 'Centrocampista' ? { ...x, numero: ['4', '8', '6', '10', '14', '21'][i - 5] } : x));
+    const m = (d: number, c: number, a: number) => moduloVicino(d, c, a).linee.join('-');
+    expect(m(4, 6, 0)).toBe('4-2-3-1');
+    expect(m(4, 5, 1)).toBe('4-2-3-1');
+    expect(m(4, 2, 4)).toBe('4-2-3-1'); // trequartisti registrati come attaccanti
+    expect(m(2, 6, 2)).toBe('3-5-2');
+    expect(m(3, 6, 1)).toBe('3-4-2-1');
+    expect(m(3, 2, 5)).toBe('3-2-4-1');
+    expect(m(4, 1, 5)).toBe('4-1-4-1');
+    expect(m(6, 3, 1)).toBe('5-4-1');
+    expect(m(5, 3, 2)).toBe('5-3-2');
+    expect(m(4, 4, 2)).toBe('4-4-2');
+    expect(m(4, 3, 3)).toBe('4-3-3');
+  });
+  it('divide il centrocampo in linee: i numeri offensivi davanti', () => {
+    const numeri = ['4', '8', '6', '10', '14', '21'];
+    const t = squadra(4, 6, 0).map((x, i) => (x.ruolo === 'Centrocampista' ? { ...x, numero: numeri[i - 5] } : x));
     const l = lineeDa(t);
-    expect(l.modulo).toBe('4-5-1');
-    expect(l.linee[2].map((x) => x.numero)).toEqual(['10']); // va avanti il numero 10
+    expect(l.modulo).toBe('4-2-3-1');
+    expect(l.linee.map((x) => x.length)).toEqual([4, 2, 3, 1]);
+    expect(l.linee[1].map((x) => x.numero)).toEqual(['4', '6']); // i mediani
+    expect(l.linee[3].map((x) => x.numero)).toEqual(['10']); // la punta
     expect(l.linee.flat()).toHaveLength(10);
   });
   it('senza tutti i ruoli niente numeri, ma i giocatori restano in campo', () => {
