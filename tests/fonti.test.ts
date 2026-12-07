@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error: modulo .mjs senza tipi
-import { FONTI, leggiFsgc, leggiRss, pulisci } from '../scripts/fonti.mjs';
+import { FONTI, leggiFip, leggiFsgc, leggiRss, pulisci } from '../scripts/fonti.mjs';
 
 describe('lettore delle fonti', () => {
   it('pulisce CDATA, tag ed entità', () => {
@@ -30,5 +30,27 @@ describe('lettore delle fonti', () => {
     expect(leggiFsgc(html)).toEqual([
       { titolo: 'Futsal: Moretti al 59’', url: 'https://www.fsgc.sm/it/notizia/futsal-moretti/2517', data: '2026-12-04T12:00:00.000Z', sommario: 'Il Fiorentino...', categorie: [] },
     ]);
+  });
+
+  it('legge i risultati ufficiali FIP del Basket 2000, senza dati personali', () => {
+    const fip = FONTI.find((f: { id: string }) => f.id === 'fip-basket2000');
+    const base = { ora_partita: '21:15', campo_gioco: 'PALESTRA', citta_campo_gioco: 'VERUCCHIO', giornata: 9, codice_andata_ritorno: 1, cognome_primo_arbitro: 'ROSSI' };
+    const json = {
+      giornata: 9,
+      partite: [
+        { ...base, numero_gara: '002865', data_partita: '2026-12-04', casa: 'VILLANOVA BASKET TIGERS VERUCC', ospite: 'BASKET 2000 SAN MARINO', punti_casa: 68, punti_ospite: 66, punti_casa_uff: -1, punti_ospite_uff: -1 },
+        { ...base, numero_gara: '002866', data_partita: '2026-12-04', casa: 'TIGERS BK 2014', ospite: 'LIVIO NERI CESENA', punti_casa: 70, punti_ospite: 60, punti_casa_uff: -1, punti_ospite_uff: -1 },
+        { ...base, numero_gara: '002870', data_partita: '2026-12-11', casa: 'BASKET 2000 SAN MARINO', ospite: 'SPORTING CLUB CATTOLICA', punti_casa: -1, punti_ospite: -1, punti_casa_uff: -1, punti_ospite_uff: -1 },
+      ],
+    };
+    const classifica = [{ nome_squadra: 'BASKET 2000 SAN MARINO', posizione: 5, punti_classifica: 10, vinte: 5, perse: 3, squadra_dirigente: 'NOME COGNOME' }];
+    const voci = leggiFip(json, fip, classifica);
+    expect(voci).toHaveLength(1);
+    expect(voci[0].titolo).toBe('Villanova Basket Tigers Verucc – Basket 2000 San Marino 68-66 (DR2 girone F, 9ª giornata)');
+    expect(voci[0].sommario).toContain('non ancora omologato');
+    expect(voci[0].sommario).toContain('5° con 10 punti');
+    expect(voci[0].url).toContain('giornata=9#gara-002865');
+    expect(voci[0].data).toBe('2026-12-04T20:15:00.000Z');
+    expect(JSON.stringify(voci)).not.toMatch(/ROSSI|COGNOME/i);
   });
 });

@@ -72,7 +72,7 @@ Nessuno, oltre ad Alex, tocca Vercel, le variabili d'ambiente o le chiavi.
 
 - **tutti gli sport**: San Marino RTV, GiornaleSM, Libertas, Comitato Olimpico (CONS);
 - **solo calcio e futsal**: il sito della federazione calcio (FSGC);
-- **basket**: per ora solo il Basket 2000 San Marino (Divisione Regionale 2 dell'Emilia-Romagna, girone F). Risultati e classifica si verificano sul sito della federazione italiana, fip.it, sezione Risultati (Andrea, 07/12). PlayBasket aiuta a trovare la partita ma non è una fonte ufficiale.
+- **basket**: per ora solo il Basket 2000 San Marino (Divisione Regionale 2 dell'Emilia-Romagna, girone F). Risultati e classifica si verificano sul sito della federazione italiana, fip.it, sezione Risultati (Andrea, 07/12). Lo script legge da solo le partite del Basket 2000 dai dati ufficiali FIP (fonte «FIP, risultati ufficiali»: risultato, se è già omologato, posto in classifica). Il resoconto settimanale con parziali e marcatori è nella newsletter DR2 del comitato FIP Emilia-Romagna (emiliaromagna.fip.it, esce il martedì): i fatti si prendono da lì, il testo si scrive da capo. Dei dati FIP si usano solo squadre, punteggi, date e campi: mai arbitri, dirigenti o indirizzi. PlayBasket aiuta a trovare la partita ma non è una fonte ufficiale (e non si lascia leggere dai programmi).
 
 Una notizia di un'altra testata si può riprendere solo così:
 

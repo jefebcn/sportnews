@@ -20,7 +20,8 @@ const AGENTE = 'Mozilla/5.0 (compatible; TitanPulse/1.0; redazione)';
 
 /**
  * Le fonti, con la regola per tenere solo lo sport di San Marino (scelte da Alex, 06/12):
- * RTV, GiornaleSM, Libertas e CONS per tutti gli sport; FSGC solo per calcio e futsal.
+ * RTV, GiornaleSM, Libertas e CONS per tutti gli sport; FSGC solo per calcio e futsal;
+ * per il basket i risultati ufficiali FIP del Basket 2000 San Marino (Alex, 07/12).
  */
 export const FONTI = [
   {
@@ -58,6 +59,17 @@ export const FONTI = [
     // solo calcio e futsal
     url: 'https://www.fsgc.sm/it/news',
     tipo: 'fsgc',
+    tieni: () => true,
+  },
+  {
+    id: 'fip-basket2000',
+    nome: 'FIP, risultati ufficiali',
+    // Divisione Regionale 2 dell'Emilia-Romagna (codice FIP «PM»), girone F, dove gioca il Basket 2000 San Marino
+    url: 'https://backend.fip.it/api/v1/',
+    tipo: 'fip',
+    girone: { sesso: 'M', comitato_codice: 'REM', codice_campionato: 'PM', codice_fase: '1', codice_girone: '85838' },
+    nomeGirone: 'DR2 girone F',
+    squadra: /BASKET 2000 SAN MARINO/i,
     tieni: () => true,
   },
 ];
@@ -115,6 +127,36 @@ export function leggiFsgc(html) {
   return out;
 }
 
+/** «LIVIO NERI CESENA» → «Livio Neri Cesena». */
+const nomeSquadra = (s = '') => s.toLowerCase().replace(/(^|[\s'.(-])([a-zàèéìòù])/g, (m, a, b) => a + b.toUpperCase()).replace(/\s+/g, ' ').trim();
+
+/** La pagina pubblica di fip.it con i risultati di una giornata. */
+export const paginaFip = (g, giornata, ar = 1) =>
+  `https://fip.it/risultati/?${new URLSearchParams({ group: 'campionati-regionali', regione_codice: 'EM', ...g, codice_ar: String(ar), giornata: String(giornata) })}`;
+
+/**
+ * Le partite giocate da una squadra in una giornata, dai dati ufficiali FIP.
+ * Si usano solo squadre, punteggio, data e campo: mai arbitri, dirigenti o indirizzi.
+ */
+export function leggiFip(json, fonte, classifica = []) {
+  const riga = classifica.find((r) => fonte.squadra.test(r.nome_squadra ?? ''));
+  const posto = riga ? ` In classifica: ${riga.posizione}° con ${riga.punti_classifica} punti (${riga.vinte} vinte, ${riga.perse} perse).` : '';
+  return (json?.partite ?? [])
+    .filter((p) => fonte.squadra.test(`${p.casa} ${p.ospite}`) && p.punti_casa >= 0 && p.punti_ospite >= 0)
+    .map((p) => {
+      const omologata = p.punti_casa_uff >= 0;
+      const [pc, po] = omologata ? [p.punti_casa_uff, p.punti_ospite_uff] : [p.punti_casa, p.punti_ospite];
+      const data = new Date(`${p.data_partita}T${p.ora_partita || '21:00'}:00+01:00`);
+      return {
+        titolo: `${nomeSquadra(p.casa)} – ${nomeSquadra(p.ospite)} ${pc}-${po} (${fonte.nomeGirone}, ${p.giornata}ª giornata)`,
+        url: `${paginaFip(fonte.girone, p.giornata, p.codice_andata_ritorno ?? json.codice_andata_ritorno)}#gara-${p.numero_gara}`,
+        data: Number.isNaN(data.getTime()) ? null : data.toISOString(),
+        sommario: `${omologata ? 'Risultato omologato' : 'Risultato del sito FIP, non ancora omologato'}. Giocata il ${p.data_partita.split('-').reverse().join('/')} alle ${p.ora_partita} a ${nomeSquadra(p.campo_gioco)} (${nomeSquadra(p.citta_campo_gioco)}).${posto}`,
+        categorie: ['Basket'],
+      };
+    });
+}
+
 /* ------------------------------------------------------------------ viste */
 
 export function indirizziVisti(radice = RADICE) {
@@ -142,6 +184,18 @@ async function scarica(url) {
   return r.text();
 }
 
+/** Le ultime tre giornate del girone (la risposta senza giornata è quella in corso) e la classifica. */
+async function voceFip(f) {
+  const chiedi = async (percorso, extra = {}) => JSON.parse(await scarica(`${f.url}${percorso}?${new URLSearchParams({ ...f.girone, ...extra })}`));
+  const ora = await chiedi('risultati');
+  const classifica = await chiedi('classifica').catch(() => []);
+  const voci = leggiFip(ora, f, classifica);
+  for (const g of [ora.giornata - 1, ora.giornata - 2].filter((g) => g >= 1)) {
+    voci.push(...leggiFip(await chiedi('risultati', { giornata: String(g), codice_andata_ritorno: String(ora.codice_andata_ritorno ?? 1) }), f, classifica));
+  }
+  return voci;
+}
+
 if (import.meta.url === `file://${process.argv[1]}`) {
   const arg = process.argv.slice(2);
   if (arg[0] === '--segna') {
@@ -156,8 +210,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const errori = [];
   for (const f of FONTI) {
     try {
-      const testo = await scarica(f.url);
-      const voci = f.tipo === 'rss' ? leggiRss(testo) : leggiFsgc(testo);
+      const voci = f.tipo === 'fip' ? await voceFip(f) : f.tipo === 'rss' ? leggiRss(await scarica(f.url)) : leggiFsgc(await scarica(f.url));
       for (const v of voci) {
         if (!v.url || visti.has(v.url) || !f.tieni(v)) continue;
         if (v.data && new Date(v.data).getTime() < dal) continue;
