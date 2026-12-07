@@ -140,6 +140,10 @@ ed esce in `public/social/<nome>.png`. Una volta online ha un indirizzo pubblico
 - Le citazioni sono parole vere, con chi le ha dette e dove.
 - Su Buffer i post del piano settimanale approvato si programmano direttamente (Andrea, 06/12). Il piano Buffer gratuito tiene al massimo 10 post programmati: quando si liberano posti si programmano i successivi. Quello che è fuori dal piano approvato si crea come bozza e lo decide la redazione.
 
+### Ritmo
+
+Due post al giorno, alle 12:00 e alle 18:00, e una storia al giorno: alle 20:00 nei giorni normali, alle 9:30 se annuncia un evento del giorno stesso, a fine partita nei giorni di gara (Andrea, 07/12). Con il piano gratuito di Buffer (10 programmati) si coprono circa tre giorni alla volta.
+
 ### Senza foto
 
 Quando non c'è una foto dell'argomento, si usa la copertina illustrata dello sport (`public/copertine/<sport>.jpg`), sul sito e su Instagram («copertina: atletica» nel post). Il castello è `altro`, per gli argomenti senza uno sport preciso (Andrea, 07/12).
