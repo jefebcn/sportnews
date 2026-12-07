@@ -18,7 +18,7 @@ import matter from 'gray-matter';
 const RADICE = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const richiedi = createRequire(import.meta.url);
 const NAVY = '#0A1430', AZZURRO = '#2EA8FF', LIME = '#C8FF2E';
-const SPORT = { futsal: '#FF4B2B', basket: '#FF9F1C', ciclismo: '#FFD23F', motori: '#B8C2D6', tennis: LIME, multisport: '#FFD23F' };
+const SPORT = { futsal: '#FF4B2B', basket: '#FF9F1C', ciclismo: '#FFD23F', motori: '#B8C2D6', tennis: LIME, multisport: '#FFD23F', atletica: '#E76F51', calcio: AZZURRO };
 
 const dato = (p) => {
   const est = path.extname(p).slice(1).replace('jpg', 'jpeg');
@@ -41,7 +41,71 @@ export function misure(file) {
   return null;
 }
 
+/**
+ * Le grafiche senza foto con dati: risultati («elenco»), classifica («tabella»), informazioni («info»)
+ * e una cifra grande («numero»). Testi e numeri vengono solo dai referti ufficiali o da fonti citate.
+ */
+export function scheda(g) {
+  const H = g.storia ? 1920 : 1350;
+  const alto = g.storia ? 330 : 190;
+  const sport = g.sport && SPORT[g.sport] ? `<div class="sport"><i style="background:${SPORT[g.sport]}"></i>${esc(g.sport)}</div>` : '';
+  // l'asterisco colora d'azzurro quello che segue, anche a metà riga («12ª *giornata»)
+  const titolo = (g.titolo ?? []).map((r) => {
+    const [prima, dopo] = r.split('*');
+    return `<div>${esc(prima)}${dopo !== undefined ? `<span style="color:${AZZURRO}">${esc(dopo)}</span>` : ''}</div>`;
+  }).join('');
+  let corpo = '';
+  if (g.elenco) {
+    corpo = `<div class="elenco">${g.elenco.map((r) => `<div class="riga${r.evidenza ? ' evid' : ''}"><b class="a">${esc(r.a)}</b><span class="r${r.ora ? ' ora' : ''}">${esc(r.r ?? r.ora)}</span><b class="b">${esc(r.b)}</b>${r.luogo ? `<small>${esc(r.luogo)}</small>` : ''}</div>`).join('')}</div>`;
+  } else if (g.tabella) {
+    corpo = `<table class="tab"><tr><th>#</th><th class="sq">Squadra</th><th>G</th><th>DR</th><th>PT</th></tr>${g.tabella.map(([pos, sq, gi, dr, pt]) => `<tr><td class="pos">${pos}</td><td class="sq">${esc(sq)}</td><td>${gi}</td><td>${esc(dr)}</td><td class="pt">${pt}</td></tr>`).join('')}</table>`;
+  } else if (g.info) {
+    corpo = `<ul class="info">${g.info.map((r) => `<li><i></i><span>${esc(r)}</span></li>`).join('')}</ul>`;
+  } else if (g.numero) {
+    corpo = `<div class="numero">${esc(g.numero)}</div><div class="sottonumero">${(g.dopo ?? []).map((r) => `<div>${esc(r)}</div>`).join('')}</div>`;
+  }
+  return `<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:B;font-weight:900;src:url(${font('barlow-condensed', 'barlow-condensed-latin-900-normal.woff2')})}
+@font-face{font-family:B;font-weight:800;src:url(${font('barlow-condensed', 'barlow-condensed-latin-800-normal.woff2')})}
+@font-face{font-family:M;font-weight:500;src:url(${font('montserrat', 'montserrat-latin-500-normal.woff2')})}
+@font-face{font-family:M;font-weight:700;src:url(${font('montserrat', 'montserrat-latin-700-normal.woff2')})}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:${H}px;position:relative;overflow:hidden;font-family:M;color:#fff;background:radial-gradient(ellipse at 50% 18%,#2b3a62,#141d38 60%,${NAVY})}
+body::after{content:'';position:absolute;left:0;right:0;bottom:0;height:10px;background:linear-gradient(90deg,${AZZURRO},#7fd0ff)}
+.logo{position:absolute;left:52px;top:${g.storia ? 150 : 52}px;height:86px}
+.sport{position:absolute;right:52px;top:${g.storia ? 170 : 72}px;font:700 30px M;letter-spacing:2px;text-transform:uppercase;display:flex;align-items:center;gap:16px}
+.sport i{width:24px;height:24px;border-radius:50%}
+.testa{position:absolute;left:60px;right:60px;top:${alto}px}
+.occhiello{font:700 28px M;letter-spacing:3px;text-transform:uppercase;color:${AZZURRO};margin-bottom:8px}
+.tit{font:900 ${g.corpo ?? 120}px/.95 B;text-transform:uppercase;white-space:nowrap}
+.elenco{margin-top:34px;display:flex;flex-direction:column;gap:${g.storia ? 22 : 14}px}
+.riga{display:grid;grid-template-columns:1fr 190px 1fr;align-items:center;background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.08);border-radius:14px;padding:${g.storia ? 24 : 16}px 24px}
+.riga.evid{border-color:${AZZURRO};background:rgba(46,168,255,.16)}
+.riga b{font:800 44px/1 B;text-transform:uppercase;white-space:nowrap}
+.riga .a{text-align:right}.riga .b{text-align:left}
+.riga .r{text-align:center;font:900 64px/1 B;color:#fff}
+.riga .r.ora{font-size:52px;color:${AZZURRO}}
+.riga small{grid-column:1/4;text-align:center;font:500 24px M;color:rgba(255,255,255,.7);margin-top:8px}
+.tab{margin-top:22px;width:100%;border-collapse:collapse;font:700 29px M}
+.tab th{font:700 22px M;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.6);text-align:center;padding:0 0 10px}
+.tab td{text-align:center;padding:5px 0;border-top:1px solid rgba(255,255,255,.1)}
+.tab .sq{text-align:left}.tab .pos{width:70px;font:900 34px B;color:rgba(255,255,255,.75)}
+.tab .pt{font:900 38px B;color:${AZZURRO};width:110px}
+.info{list-style:none;margin-top:60px;display:flex;flex-direction:column;gap:38px}
+.info li{display:flex;gap:26px;align-items:flex-start;font:700 46px/1.2 M}
+.info i{flex:none;width:22px;height:22px;border-radius:50%;background:${g.sport && SPORT[g.sport] ? SPORT[g.sport] : AZZURRO};margin-top:16px}
+.numero{font:900 560px/.9 B;color:${AZZURRO};text-align:center;margin-top:30px}
+.sottonumero{text-align:center;font:500 40px/1.35 M;color:rgba(255,255,255,.9)}
+.nota{margin-top:${g.numero ? 120 : 44}px;font:500 28px/1.35 M;color:rgba(255,255,255,.8);text-align:center}
+.freccia{position:absolute;right:52px;bottom:40px;color:${AZZURRO};font:700 96px/1 M}
+</style></head><body>
+<img class="logo" src="${dato(pubblico('brand/logo-scuro.webp'))}">${sport}
+<div class="testa">${g.occhiello ? `<div class="occhiello">${esc(g.occhiello)}</div>` : ''}<div class="tit">${titolo}</div>${corpo}${g.nota ? `<div class="nota">${esc(g.nota)}</div>` : ''}</div>${g.carosello ? '<div class="freccia">⟶</div>' : ''}
+</body></html>`;
+}
+
 export function pagina(g) {
+  if (g.elenco || g.tabella || g.info || g.numero) return scheda(g);
   const H = g.storia ? 1920 : 1350;
   if (g.foto && g.intera === undefined) {
     // una foto orizzontale ingrandita fino a 1350 px di altezza perde qualità e taglia le persone ai lati
@@ -80,7 +144,7 @@ body{width:1080px;height:${H}px;position:relative;overflow:hidden;font-family:M;
 .sport i{width:24px;height:24px;border-radius:50%}
 .titolo{position:absolute;left:40px;right:40px;white-space:nowrap;bottom:${(g.finale ? 340 : 96) + (g.storia ? 260 : 0)}px;text-align:center;font:900 ${g.corpo ?? 168}px/.95 B;text-transform:uppercase}
 .virg{font:900 230px/1 B;color:${LIME};text-align:center;height:120px;margin-bottom:10px}
-.freccia{position:absolute;right:52px;bottom:40px;color:${LIME};font:700 96px/1 M}
+.freccia{position:absolute;right:52px;bottom:40px;color:${AZZURRO};font:700 96px/1 M}
 .finale{position:absolute;left:52px;right:52px;bottom:${g.storia ? 356 : 96}px;text-align:center}
 .etichetta{display:inline-block;background:${LIME};color:${NAVY};font:900 44px/1 B;letter-spacing:5px;padding:12px 48px 10px}
 .barra{border:6px solid ${AZZURRO};background:${NAVY};display:flex;align-items:center;justify-content:space-between;gap:12px;padding:26px 34px;color:#fff}
@@ -107,7 +171,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     await p.evaluate(() => document.fonts.ready);
     // il titolo resta su una riga per voce: se una riga è troppo larga, il corpo scende
     await p.evaluate(() => {
-      const t = document.querySelector('.titolo');
+      const t = document.querySelector('.titolo') || document.querySelector('.tit');
       const righe = [...t.querySelectorAll(':scope > div:not(.virg)')];
       let corpo = parseFloat(getComputedStyle(t).fontSize);
       const larga = () => Math.max(...righe.map((r) => { r.style.display = 'inline-block'; const w = r.offsetWidth; r.style.display = ''; return w; }));
