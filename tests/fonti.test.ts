@@ -49,7 +49,7 @@ describe('lettore delle fonti', () => {
     expect(voci[0].titolo).toBe('Villanova Basket Tigers Verucc – Basket 2000 San Marino 68-66 (DR2 girone F, 9ª giornata)');
     expect(voci[0].sommario).toContain('non ancora omologato');
     expect(voci[0].sommario).toContain('5° con 10 punti');
-    expect(voci[0].url).toContain('giornata=9#gara-002865');
+    expect(voci[0].url).toBe('https://fip.it/risultati/?group=campionati-regionali&regione_codice=EM&comitato_codice=REM&sesso=M&codice_campionato=PM&codice_fase=1&codice_girone=85838&codice_ar=1&giornata=9');
     expect(voci[0].data).toBe('2026-12-04T20:15:00.000Z');
     expect(JSON.stringify(voci)).not.toMatch(/ROSSI|COGNOME/i);
   });

@@ -132,7 +132,8 @@ const nomeSquadra = (s = '') => s.toLowerCase().replace(/(^|[\s'.(-])([a-zàèé
 
 /** La pagina pubblica di fip.it con i risultati di una giornata. */
 export const paginaFip = (g, giornata, ar = 1) =>
-  `https://fip.it/risultati/?${new URLSearchParams({ group: 'campionati-regionali', regione_codice: 'EM', ...g, codice_ar: String(ar), giornata: String(giornata) })}`;
+  // stesso ordine dei parametri di fip.it, così l'indirizzo coincide con quello copiato dal sito
+  `https://fip.it/risultati/?${new URLSearchParams({ group: 'campionati-regionali', regione_codice: 'EM', comitato_codice: g.comitato_codice, sesso: g.sesso, codice_campionato: g.codice_campionato, codice_fase: g.codice_fase, codice_girone: g.codice_girone, codice_ar: String(ar), giornata: String(giornata) })}`;
 
 /**
  * Le partite giocate da una squadra in una giornata, dai dati ufficiali FIP.
@@ -149,7 +150,8 @@ export function leggiFip(json, fonte, classifica = []) {
       const data = new Date(`${p.data_partita}T${p.ora_partita || '21:00'}:00+01:00`);
       return {
         titolo: `${nomeSquadra(p.casa)} – ${nomeSquadra(p.ospite)} ${pc}-${po} (${fonte.nomeGirone}, ${p.giornata}ª giornata)`,
-        url: `${paginaFip(fonte.girone, p.giornata, p.codice_andata_ritorno ?? json.codice_andata_ritorno)}#gara-${p.numero_gara}`,
+        // una partita del Basket 2000 per giornata: l’indirizzo della giornata basta, ed è quello citato negli articoli
+        url: paginaFip(fonte.girone, p.giornata, p.codice_andata_ritorno ?? json.codice_andata_ritorno),
         data: Number.isNaN(data.getTime()) ? null : data.toISOString(),
         sommario: `${omologata ? 'Risultato omologato' : 'Risultato del sito FIP, non ancora omologato'}. Giocata il ${p.data_partita.split('-').reverse().join('/')} alle ${p.ora_partita} a ${nomeSquadra(p.campo_gioco)} (${nomeSquadra(p.citta_campo_gioco)}).${posto}`,
         categorie: ['Basket'],
