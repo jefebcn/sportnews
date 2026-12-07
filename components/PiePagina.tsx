@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { MENU } from '@/lib/sport';
+import { PreferenzeCookie } from './AvvisoCookie';
 
 export function PiePagina() {
   return (
@@ -34,6 +35,7 @@ export function PiePagina() {
             <li><Link href="/info#correzioni" className="text-white/80 no-underline hover:text-brand">Correzioni</Link></li>
             <li><Link href="/info#note-legali" className="text-white/80 no-underline hover:text-brand">Note legali</Link></li>
             <li><Link href="/info#privacy" className="text-white/80 no-underline hover:text-brand">Privacy e cookie</Link></li>
+            <li><PreferenzeCookie className="text-left text-white/80 hover:text-brand" /></li>
             <li><Link href="/info#foto" className="text-white/80 no-underline hover:text-brand">Crediti foto</Link></li>
           </ul>
         </div>

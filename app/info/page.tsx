@@ -81,16 +81,17 @@ export default function Info() {
           <p>
             Per sapere quante persone leggono il sito e quali pagine, usiamo Vercel Web Analytics, lo strumento di statistica del
             fornitore che ospita il sito. Non usa cookie e non riconosce chi legge: conta le visite in forma anonima e aggregata
-            (pagina, paese, tipo di dispositivo e sito di provenienza).
+            (pagina, paese, tipo di dispositivo e sito di provenienza). Parte solo se lo accetti.
           </p>
           <p>
             Il fornitore che ospita il sito, per sicurezza e funzionamento, registra dati tecnici delle richieste (per esempio
             indirizzo IP e pagina visitata) e li conserva per un tempo limitato.
           </p>
           <p>
-            Alla prima visita un avviso spiega l&apos;uso dei cookie. Quando premi «Ho capito», il browser lo ricorda nella
-            memoria locale del tuo dispositivo, senza cookie e senza inviarlo a nessuno. Per rivedere l&apos;avviso basta
-            cancellare i dati del sito dal browser.
+            Alla prima visita un avviso ti chiede se accettare il conteggio anonimo delle visite: «Accetta» e «Rifiuta» hanno lo
+            stesso peso, e chiudere l&apos;avviso con la X vale come rifiuto. Il sito funziona allo stesso modo in tutti i casi. La
+            scelta resta nella memoria locale del tuo dispositivo, senza cookie e senza inviarla a nessuno, per sei mesi; puoi
+            cambiarla quando vuoi da «Preferenze cookie», in fondo a ogni pagina.
           </p>
           <p>
             Titolare del trattamento è {SITO.editore}. Per qualunque richiesta sui dati personali (accesso, rettifica,
