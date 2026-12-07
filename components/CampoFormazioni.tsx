@@ -8,6 +8,9 @@ export type GiocatoreCampo = Giocatore & { personaggio?: string | null };
 
 type Lato = { id: string; nome: string; colore: string };
 
+/** Dieci strisce in percentuale: cinque per metà campo, sempre allineate alle linee bianche. */
+const STRISCE = (gradi: number) => `repeating-linear-gradient(${gradi}deg, #2f7d4b 0 10%, #2a7344 10% 20%)`;
+
 /** Un titolare sul campo: cerchio nel colore della squadra con il numero, sotto il nome. */
 function Pedina({ g, colore, segni, larghezza = 'w-[19%] max-w-[88px]' }: { g: GiocatoreCampo; colore: string; segni?: Segni; larghezza?: string }) {
   const s = segni;
@@ -157,13 +160,15 @@ export function CampoFormazioni({
       <Intestazione l={casa} modulo={mCasa} />
       <div
         className="relative mx-auto flex min-h-[620px] flex-col overflow-hidden sm:min-h-[720px]"
-        style={{ background: 'repeating-linear-gradient(180deg, #2f7d4b 0 48px, #2a7344 48px 96px)' }}
+        style={{ backgroundColor: '#2f7d4b' }}
         role="img"
-        aria-label={`Schieramento per ruoli: ${casa.nome}${mCasa ? ` ${mCasa}` : ''} contro ${ospite.nome}${mOspite ? ` ${mOspite}` : ''}`}
+        aria-label={`Schieramento indicativo: ${casa.nome}${mCasa ? ` ${mCasa}` : ''} contro ${ospite.nome}${mOspite ? ` ${mOspite}` : ''}`}
       >
+        {/* strisce dell'erba: dieci, dentro le linee, così metà campo e linee di fondo cadono sul cambio di colore */}
+        <div aria-hidden className="pointer-events-none absolute inset-2" style={{ background: STRISCE(180) }} />
         {/* linee del campo */}
         <div aria-hidden className="pointer-events-none absolute inset-2 rounded-sm border-2 border-white/40" />
-        <div aria-hidden className="pointer-events-none absolute inset-x-2 top-1/2 border-t-2 border-white/40" />
+        <div aria-hidden className="pointer-events-none absolute inset-x-2 top-1/2 -translate-y-px border-t-2 border-white/40" />
         <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 h-24 w-24 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white/40" />
         <div aria-hidden className="pointer-events-none absolute left-1/2 top-2 h-16 w-1/2 -translate-x-1/2 border-2 border-t-0 border-white/40" />
         <div aria-hidden className="pointer-events-none absolute bottom-2 left-1/2 h-16 w-1/2 -translate-x-1/2 border-2 border-b-0 border-white/40" />
@@ -185,12 +190,13 @@ export function CampoFormazioni({
         </div>
         <div
           className="relative flex h-[600px] overflow-hidden"
-          style={{ background: 'repeating-linear-gradient(90deg, #2f7d4b 0 64px, #2a7344 64px 128px)' }}
+          style={{ backgroundColor: '#2f7d4b' }}
           role="img"
-          aria-label={`Schieramento per ruoli: ${casa.nome}${mCasa ? ` ${mCasa}` : ''} contro ${ospite.nome}${mOspite ? ` ${mOspite}` : ''}`}
+          aria-label={`Schieramento indicativo: ${casa.nome}${mCasa ? ` ${mCasa}` : ''} contro ${ospite.nome}${mOspite ? ` ${mOspite}` : ''}`}
         >
+          <div aria-hidden className="pointer-events-none absolute inset-2" style={{ background: STRISCE(90) }} />
           <div aria-hidden className="pointer-events-none absolute inset-2 rounded-sm border-2 border-white/40" />
-          <div aria-hidden className="pointer-events-none absolute inset-y-2 left-1/2 border-l-2 border-white/40" />
+          <div aria-hidden className="pointer-events-none absolute inset-y-2 left-1/2 -translate-x-px border-l-2 border-white/40" />
           <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 h-32 w-32 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white/40" />
           <div aria-hidden className="pointer-events-none absolute left-2 top-1/2 h-1/2 w-24 -translate-y-1/2 border-2 border-l-0 border-white/40" />
           <div aria-hidden className="pointer-events-none absolute right-2 top-1/2 h-1/2 w-24 -translate-y-1/2 border-2 border-r-0 border-white/40" />
@@ -201,8 +207,8 @@ export function CampoFormazioni({
         </div>
       </div>
       <figcaption className="border-t border-notte/10 px-3 py-2 text-xs leading-relaxed text-grigio">
-        Schieramento per ruoli: le linee seguono il ruolo con cui la federazione registra ogni giocatore, non il modulo ufficiale, che
-        non viene pubblicato.
+        Schieramento indicativo: parte dal ruolo con cui la federazione registra ogni giocatore e lo adatta al modulo reale più
+        vicino. Non è il modulo ufficiale, che non viene pubblicato.
         {conPersonaggio ? (
           <>
             {' '}I personaggi a fumetto sono di{' '}

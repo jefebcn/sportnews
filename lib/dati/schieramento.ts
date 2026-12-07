@@ -1,7 +1,9 @@
 /**
  * Lo schieramento disegnato sul campo. La federazione non pubblica il modulo: le linee si fanno
  * con il ruolo registrato di ogni titolare (Portiere, Difensore, Centrocampista, Attaccante).
- * È uno schieramento per ruoli, non il modulo ufficiale: la pagina lo dice.
+ * Se i ruoli danno un modulo che in campo non esiste (un «4-6»), si sposta il minimo di giocatori
+ * in una linea vicina per arrivare al modulo reale più simile. È uno schieramento indicativo,
+ * non il modulo ufficiale: la pagina lo dice.
  */
 import type { Giocatore, Lato, RigaCronaca } from './fsgc-partita';
 
@@ -14,6 +16,40 @@ const LINEA: [RegExp, number][] = [
   [/^attacc/i, 3],
 ];
 
+/** Moduli che si vedono davvero in campo, dal più comune: si sceglie il più vicino ai ruoli. */
+const MODULI: [number, number, number][] = [
+  [4, 4, 2],
+  [4, 3, 3],
+  [3, 5, 2],
+  [4, 5, 1],
+  [5, 3, 2],
+  [3, 4, 3],
+  [5, 4, 1],
+];
+
+// numeri di maglia da attaccante e da difensore, per decidere chi cambia linea
+const AVANTI = [9, 10, 11, 7, 8];
+const DIETRO = [2, 3, 4, 5, 6];
+const voglia = (g: Giocatore, lista: number[]) => {
+  const i = lista.indexOf(Number(g.numero));
+  return i < 0 ? lista.length : i;
+};
+
+/**
+ * Il modulo realistico più vicino ai ruoli: pochi giocatori spostati (sempre in una linea vicina),
+ * a parità il modulo più comune. Un «4-6» diventa un 4-5-1, un «2-6-2» un 3-5-2.
+ */
+export function moduloVicino(d: number, c: number, a: number): [number, number, number] {
+  let meglio = MODULI[0];
+  let costo = Infinity;
+  for (const m of MODULI) {
+    // spostando i giocatori solo tra linee vicine, si muovono |ΔD| + |ΔA| giocatori
+    const k = Math.abs(m[0] - d) + Math.abs(m[2] - a);
+    if (k < costo) [meglio, costo] = [m, k];
+  }
+  return meglio;
+}
+
 export function lineeDa<G extends Giocatore>(titolari: G[]): Linee<G> {
   const gruppi: G[][] = [[], [], [], []];
   const ignoti: G[] = [];
@@ -24,10 +60,27 @@ export function lineeDa<G extends Giocatore>(titolari: G[]): Linee<G> {
   }
   const [portieri, d, c, a] = gruppi;
   const ok = !ignoti.length && portieri.length === 1 && d.length + c.length + a.length === 10;
-  const modulo = ok ? [d, c, a].filter((x) => x.length).map((x) => x.length).join('-') : null;
-  // chi non ha un ruolo scritto va a centrocampo: meglio sul campo che sparito
-  const linee = [d, [...c, ...ignoti], a].filter((x) => x.length);
-  return { portieri, linee, modulo };
+  if (!ok) {
+    // chi non ha un ruolo scritto va a centrocampo: meglio sul campo che sparito
+    const linee = [d, [...c, ...ignoti], a].filter((x) => x.length);
+    return { portieri, linee, modulo: null };
+  }
+  const [D, , A] = moduloVicino(d.length, c.length, a.length);
+  const dif = [...d];
+  const cen = [...c];
+  const att = [...a];
+  // chi cambia linea: il più «offensivo» va avanti, il più «difensivo» indietro
+  const prendi = (da: G[], lista: number[]) => {
+    const scelto = [...da].sort((x, y) => voglia(x, lista) - voglia(y, lista))[0];
+    da.splice(da.indexOf(scelto), 1);
+    return scelto;
+  };
+  while (dif.length > D) cen.unshift(prendi(dif, AVANTI));
+  while (att.length > A) cen.push(prendi(att, DIETRO));
+  while (dif.length < D) dif.push(prendi(cen, DIETRO));
+  while (att.length < A) att.unshift(prendi(cen, AVANTI));
+  const linee = [dif, cen, att].filter((x) => x.length);
+  return { portieri, linee, modulo: linee.map((x) => x.length).join('-') };
 }
 
 export type Segni = { gol: number; autogol: number; giallo: boolean; rosso: boolean; uscito: string | null; entrato: string | null };

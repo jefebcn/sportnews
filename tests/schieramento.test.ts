@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Giocatore, RigaCronaca } from '@/lib/dati/fsgc-partita';
-import { lineeDa, segniDa, testoSu } from '@/lib/dati/schieramento';
+import { lineeDa, moduloVicino, segniDa, testoSu } from '@/lib/dati/schieramento';
 
 const g = (nome: string, ruolo: string | null): Giocatore => ({ numero: null, nome, ruolo, capitano: false, slug: null });
 const squadra = (d: number, c: number, a: number) => [
@@ -16,6 +16,17 @@ describe('schieramento per ruoli', () => {
     expect(l.modulo).toBe('3-4-3');
     expect(l.portieri).toHaveLength(1);
     expect(l.linee.map((x) => x.length)).toEqual([3, 4, 3]);
+  });
+  it('un modulo che non esiste diventa il modulo reale più vicino', () => {
+    expect(moduloVicino(4, 6, 0)).toEqual([4, 5, 1]);
+    expect(moduloVicino(2, 6, 2)).toEqual([3, 5, 2]);
+    expect(moduloVicino(6, 3, 1)).toEqual([5, 4, 1]);
+    expect(moduloVicino(5, 3, 2)).toEqual([5, 3, 2]);
+    const t = squadra(4, 6, 0).map((x, i) => (x.ruolo === 'Centrocampista' ? { ...x, numero: ['4', '8', '6', '10', '14', '21'][i - 5] } : x));
+    const l = lineeDa(t);
+    expect(l.modulo).toBe('4-5-1');
+    expect(l.linee[2].map((x) => x.numero)).toEqual(['10']); // va avanti il numero 10
+    expect(l.linee.flat()).toHaveLength(10);
   });
   it('senza tutti i ruoli niente numeri, ma i giocatori restano in campo', () => {
     const t = squadra(4, 3, 2);
