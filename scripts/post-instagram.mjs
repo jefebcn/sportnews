@@ -44,6 +44,8 @@ export function misure(file) {
 /**
  * Le grafiche senza foto con dati: risultati («elenco»), classifica («tabella»), informazioni («info»)
  * e una cifra grande («numero»). Testi e numeri vengono solo dai referti ufficiali o da fonti citate.
+ * Senza foto si può mettere in fondo la copertina illustrata dello sport («copertina: atletica»,
+ * public/copertine/<sport>.jpg, le stesse degli articoli; Andrea 07/12).
  */
 export function scheda(g) {
   const H = g.storia ? 1920 : 1350;
@@ -98,7 +100,9 @@ body::after{content:'';position:absolute;left:0;right:0;bottom:0;height:10px;bac
 .sottonumero{text-align:center;font:500 40px/1.35 M;color:rgba(255,255,255,.9)}
 .nota{margin-top:${g.numero ? 120 : 44}px;font:500 28px/1.35 M;color:rgba(255,255,255,.8);text-align:center}
 .freccia{position:absolute;right:52px;bottom:40px;color:${AZZURRO};font:700 96px/1 M}
+.cop{position:absolute;left:0;bottom:-70px;width:1080px;-webkit-mask-image:linear-gradient(transparent 18%,#000 55%);mask-image:linear-gradient(transparent 18%,#000 55%)}
 </style></head><body>
+${g.copertina ? `<img class="cop" src="${dato(pubblico(`copertine/${g.copertina}.jpg`))}">` : ''}
 <img class="logo" src="${dato(pubblico('brand/logo-scuro.webp'))}">${sport}
 <div class="testa">${g.occhiello ? `<div class="occhiello">${esc(g.occhiello)}</div>` : ''}<div class="tit">${titolo}</div>${corpo}${g.nota ? `<div class="nota">${esc(g.nota)}</div>` : ''}</div>${g.carosello ? '<div class="freccia">⟶</div>' : ''}
 </body></html>`;

@@ -2,6 +2,7 @@
 formato: info
 storia: true
 sport: atletica
+copertina: atletica
 occhiello: Martedì 8 dicembre
 titolo: ["Christmas", "*Run"]
 corpo: 190

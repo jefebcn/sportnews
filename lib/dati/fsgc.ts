@@ -39,9 +39,16 @@ export const esitiFsgc = cache(async (sport: SportDati): Promise<Esito[]> => {
 });
 
 /** La classifica ufficiale: per il calcio la pubblica la pagina live, per il futsal la pagina del campionato. */
+/**
+ * La classifica ufficiale si legge dalla pagina del campionato, che la mostra sempre. La pagina live
+ * del calcio la mostra solo mentre si gioca: resta come riserva, se la pagina del campionato non risponde.
+ */
 export const classificaFsgc = cache(async (sport: SportDati = 'calcio'): Promise<RigaUfficiale[]> => {
-  const html = await pagina(sport === 'calcio' ? LIVE : PAGINE.futsal, AGGIORNA_OGNI);
-  return html ? classificaUfficiale(html) : [];
+  const html = await pagina(PAGINE[sport], AGGIORNA_OGNI);
+  const righe = html ? classificaUfficiale(html) : [];
+  if (righe.length || sport !== 'calcio') return righe;
+  const live = await pagina(LIVE, AGGIORNA_OGNI);
+  return live ? classificaUfficiale(live) : [];
 });
 
 /** Le partite di oggi come le mostra la federazione, aggiornate ogni 30 secondi (null se non risponde). */

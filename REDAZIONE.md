@@ -139,3 +139,7 @@ ed esce in `public/social/<nome>.png`. Una volta online ha un indirizzo pubblico
 - Didascalia: titolo, poi 1-3 righe di fatti, poi «📸 © FSGC / Nome fotografo» e gli hashtag. Al massimo 1-2 emoji, niente inviti a commentare o taggare.
 - Le citazioni sono parole vere, con chi le ha dette e dove.
 - Su Buffer i post si creano come bozza: la pubblicazione la decide la redazione.
+
+### Senza foto
+
+Quando non c'è una foto dell'argomento, si usa la copertina illustrata dello sport (`public/copertine/<sport>.jpg`), sul sito e su Instagram («copertina: atletica» nel post). Il castello è `altro`, per gli argomenti senza uno sport preciso (Andrea, 07/12).

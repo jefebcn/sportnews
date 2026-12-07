@@ -2,8 +2,8 @@ import Image from 'next/image';
 import { SPORT, type Sport } from '@/lib/sport';
 
 /**
- * La copertina degli articoli senza foto: un'illustrazione per sport, disegnata in Figma
- * (file «Titan Pulse — copertine sport») ed esportata in public/copertine/<sport>.jpg, 1600×900.
+ * La copertina degli articoli senza foto: un'illustrazione per sport in public/copertine/<sport>.jpg,
+ * 1600×893, scelte dalla redazione (Andrea, 07/12). Le stesse servono per le grafiche Instagram senza foto.
  * Nessuna foto di ripiego: meglio una grafica dichiarata che una foto che non c'entra.
  */
 const LIME = '#C8FF2E'; // il lime è riservato a live, finale e MVP: qui non si usa
