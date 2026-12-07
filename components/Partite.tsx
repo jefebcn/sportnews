@@ -41,7 +41,7 @@ function LinkPartita({ d, p }: { d: DatiSport; p: Partita }) {
 }
 
 /** Una partita: stato a sinistra, le due squadre una sotto l'altra con i gol (si legge bene anche sul telefono). */
-export function RigaPartita({ d, p, adesso }: { d: DatiSport; p: Partita; adesso?: Date }) {
+export function RigaPartita({ d, p, adesso, conGiornata = false }: { d: DatiSport; p: Partita; adesso?: Date; conGiornata?: boolean }) {
   const c = d.club.get(p.casa);
   const o = d.club.get(p.ospite);
   const fatta = giocata(p);
@@ -49,6 +49,7 @@ export function RigaPartita({ d, p, adesso }: { d: DatiSport; p: Partita; adesso
   const fissa = (
     <>
       <div className="flex flex-col items-start gap-1">
+        {conGiornata ? <span className="numero text-sm text-notte/70">{p.giornata}ª giornata</span> : null}
         <StatoPartita p={p} adesso={adesso} />
         {p.nota ? <span className="line-clamp-2 text-[11px] leading-snug text-grigio">{p.nota}</span> : null}
         {p.luogo && !p.stato ? <span className="line-clamp-1 text-[11px] text-grigio">{p.luogo.replace(/^Stadio di /, '')}</span> : null}
@@ -79,11 +80,11 @@ export function RigaPartita({ d, p, adesso }: { d: DatiSport; p: Partita; adesso
   );
 }
 
-export function ListaPartite({ d, partite, adesso }: { d: DatiSport; partite: Partita[]; adesso?: Date }) {
+export function ListaPartite({ d, partite, adesso, conGiornata }: { d: DatiSport; partite: Partita[]; adesso?: Date; conGiornata?: boolean }) {
   return (
     <ul className="divide-y divide-notte/10">
       {partite.map((p) => (
-        <RigaPartita key={`${p.giornata}-${p.casa}-${p.ospite}`} d={d} p={p} adesso={adesso} />
+        <RigaPartita key={`${p.giornata}-${p.casa}-${p.ospite}`} d={d} p={p} adesso={adesso} conGiornata={conGiornata} />
       ))}
     </ul>
   );

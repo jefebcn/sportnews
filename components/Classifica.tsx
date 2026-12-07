@@ -2,6 +2,7 @@ import Link from 'next/link';
 import type { DatiSport } from '@/lib/dati';
 import type { EsitoForma as Esito, RigaClassifica } from '@/lib/dati/modello';
 import { Squadra } from './Squadra';
+import { hrefSquadra } from '@/lib/indirizzi';
 
 const COLORE_ESITO: Record<Esito, string> = { V: 'bg-[#1F9D55] text-white', N: 'bg-[#B8C2D6] text-notte', P: 'bg-[#D64545] text-white' };
 const NOME_ESITO: Record<Esito, string> = { V: 'vittoria', N: 'pareggio', P: 'sconfitta' };
@@ -53,7 +54,9 @@ export function TabellaClassifica({ d, righe, compatta = false }: { d: DatiSport
             <tr key={r.club} className="border-b border-notte/5 last:border-0">
               <td className={`${td} numero text-base text-notte/70`}>{i + 1}</td>
               <td className="max-w-0 px-1.5 py-2 text-left">
-                <Squadra nome={c?.nome ?? r.club} colore={c?.colore} className="w-full" />
+                <Link href={hrefSquadra(d.sport, r.club)} className="flex w-full text-notte no-underline hover:text-profondo hover:underline">
+                  <Squadra nome={c?.nome ?? r.club} colore={c?.colore} className="w-full" />
+                </Link>
               </td>
               <td className={td}>{r.giocate}</td>
               {!compatta && (

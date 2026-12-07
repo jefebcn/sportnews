@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ElencoArticoli, NessunArticolo } from './Articoli';
 import { BoxFantaTitano } from './BoxFantaTitano';
-import { notaClassifica, TabellaClassifica } from './Classifica';
+import { Forma, notaClassifica, TabellaClassifica } from './Classifica';
 import { ListaPartite } from './Partite';
 import { Squadra } from './Squadra';
 import { articoli } from '@/lib/contenuti/articoli';
@@ -165,6 +165,80 @@ export async function PaginaCalendario({ sport }: { sport: SportDati }) {
             </section>
           ))}
         </div>
+      </div>
+    </>
+  );
+}
+
+/** /calcio/squadra/fiorentino: la riga in classifica e tutte le partite della squadra, giornata per giornata. */
+export async function PaginaSquadra({ sport, club }: { sport: SportDati; club: string }) {
+  const d = await datiDi(sport);
+  const c = d.club.get(club);
+  if (!c) notFound();
+  const pos = d.classifica.findIndex((r) => r.club === club);
+  const r = d.classifica[pos];
+  const partite = d.partite.filter((p) => p.casa === club || p.ospite === club).sort((a, b) => a.giornata - b.giornata);
+  const clubDi = (id: string) => d.giocatori.get(id)?.club;
+  const gol = marcatori([...d.referti.values()], clubDi).filter((m) => m.club === club);
+  const cella = 'flex flex-col items-center gap-0.5 rounded-md bg-ghiaccio px-2 py-2';
+  return (
+    <>
+      <Testata
+        sport={sport}
+        titolo={c.nome}
+        sotto={r ? `${pos + 1}ª in classifica · ${r.punti} punti dopo ${r.giocate} partite` : 'Tutte le partite della stagione'}
+      />
+      <div className="contenitore mt-8 grid gap-8 lg:grid-cols-[1.7fr_1fr]">
+        <div className="space-y-6">
+          {r ? (
+            <section className="scheda px-4 py-4" aria-label="In classifica">
+              <dl className="grid grid-cols-3 gap-2 text-center sm:grid-cols-6">
+                {[
+                  ['Punti', r.punti],
+                  ['Giocate', r.giocate],
+                  ['Vinte', r.vinte],
+                  ['Pari', r.pari],
+                  ['Perse', r.perse],
+                  ['Gol', `${r.golFatti}-${r.golSubiti}`],
+                ].map(([k, v]) => (
+                  <div key={k} className={cella}>
+                    <dt className="text-[11px] font-bold uppercase tracking-wider text-grigio">{k}</dt>
+                    <dd className="numero text-xl text-notte">{v}</dd>
+                  </div>
+                ))}
+              </dl>
+              {r.forma.length ? (
+                <p className="mt-3 flex items-center gap-2 text-xs font-semibold text-grigio">
+                  Ultime partite <Forma forma={r.forma} />
+                </p>
+              ) : null}
+              <Link href={`/${sport}/classifica`} className="link-sezione mt-3 inline-block">Classifica completa</Link>
+            </section>
+          ) : null}
+          <section className="scheda px-4 py-2 sm:px-5" aria-labelledby="partite">
+            <h2 id="partite" className="titolo border-b border-notte/10 py-2 text-xl text-notte">Tutte le partite</h2>
+            {partite.length ? <ListaPartite d={d} partite={partite} conGiornata /> : <p className="py-4 text-sm text-grigio">Nessuna partita in calendario.</p>}
+          </section>
+        </div>
+        <section className="scheda self-start px-4 py-3" aria-labelledby="marcatori">
+          <h2 id="marcatori" className="titolo border-b border-notte/10 pb-2 text-xl text-notte">Marcatori</h2>
+          {gol.length ? (
+            <ol className="divide-y divide-notte/5">
+              {gol.map((m) => {
+                const gio = d.giocatori.get(m.giocatore);
+                return (
+                  <li key={m.giocatore} className="flex items-center gap-3 py-2 text-sm">
+                    <span className="min-w-0 flex-1 truncate font-semibold">{gio ? `${gio.nome} ${gio.cognome}`.trim() : m.giocatore}</span>
+                    <span className="numero text-xl text-notte">{m.gol}</span>
+                  </li>
+                );
+              })}
+            </ol>
+          ) : (
+            <p className="py-4 text-sm text-grigio">Nessun gol nei referti disponibili.</p>
+          )}
+          <p className="mt-2 text-[11px] text-grigio">Contano i gol dei referti ufficiali disponibili, autogol esclusi.</p>
+        </section>
       </div>
     </>
   );
