@@ -64,6 +64,7 @@ Nessuno, oltre ad Alex, tocca Vercel, le variabili d'ambiente o le chiavi.
   Su Instagram il credito va nella didascalia: «Foto: Nome / Wikimedia Commons, CC BY-SA 3.0». Con CC BY-SA, una grafica fatta modificando la foto si pubblica con la stessa licenza.
 - Nelle foto di gruppo o di gara (rally, Giro d'Italia) non si nominano piloti o atleti in didascalia se la descrizione su Commons non dice chi sono. Le foto con il marchio di un altro sito sopra non si usano.
 - **Articoli senza foto: copertina grafica.** Se nel frontmatter non c'è `foto:`, il sito mette da solo la copertina illustrata dello sport (`public/copertine/<sport>.jpg`, 1600×900). Le copertine sono disegnate in Figma nel file «Titan Pulse — copertine sport» (https://www.figma.com/design/tFJA0pwagwoL6Z5vMLeB5m): per cambiarne una si modifica lì e si esporta di nuovo con lo stesso nome. Per WhatsApp e i social crea anche l'immagine di condivisione con titolo, sport e logo (`/condivisione/<slug>`). Meglio la grafica che una foto che non c'entra.
+- **Squadre dell'articolo.** Gli articoli collegati a una partita (`partita` o `partite`) compaiono da soli nella pagina delle due squadre (`/calcio/squadra/<id>`). Per gli altri (mercato, interviste, società) si scrive nel frontmatter `squadre: [folgore]`, con l'id come negli indirizzi. Conta lo `sport` dell'articolo: calcio e futsal hanno gli stessi id.
 
 ## Le fonti
 

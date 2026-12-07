@@ -6,6 +6,7 @@ import { schedaPartita, urlPartitaFsgc } from '@/lib/dati/fsgc';
 import { tempoDaCronaca, type Giocatore, type RigaCronaca, type SchedaPartita, type VoceCronaca } from '@/lib/dati/fsgc-partita';
 import { chiavePartita, giocata, golDellaPartita, precedenti, type Partita, type SportDati } from '@/lib/dati/modello';
 import { dataLunga, ora } from '@/lib/formato';
+import { hrefSquadra } from '@/lib/indirizzi';
 import { ArticoloRiga } from './Articoli';
 import { ListaPartite } from './Partite';
 import { CampoFormazioni, type GiocatoreCampo } from './CampoFormazioni';
@@ -187,12 +188,17 @@ function Statistiche({ s, casa, ospite }: { s: SchedaPartita; casa: Lato; ospite
 
 /* ------------------------------------------------------------- pagina */
 
-function Squadrona({ l, vince }: { l: Lato; vince: boolean }) {
+/** Una squadra nell'intestazione: tocca e apri la sua pagina. */
+function Squadrona({ l, vince, sport }: { l: Lato; vince: boolean; sport: SportDati }) {
   return (
-    <div className="flex min-w-0 flex-col items-center gap-2 text-center">
+    <Link
+      href={hrefSquadra(sport, l.id)}
+      className="group flex min-w-0 flex-col items-center gap-2 rounded-md py-1 text-center text-white no-underline"
+    >
       <span aria-hidden className="h-10 w-10 rounded-full ring-2 ring-white/25 sm:h-14 sm:w-14" style={{ backgroundColor: l.colore }} />
       <span className={`titolo text-xl leading-none [overflow-wrap:anywhere] sm:text-3xl ${vince ? 'text-white' : 'text-white/85'}`}>{nomeSquadra(l.nome)}</span>
-    </div>
+      <span className="text-[11px] font-semibold text-white/50 group-hover:text-brand">Pagina squadra</span>
+    </Link>
   );
 }
 
@@ -241,7 +247,7 @@ export async function PaginaPartita({ sport, p, d }: { sport: SportDati; p: Part
             {conPunteggio ? ` ${gc}-${go}` : ''}
           </h1>
           <div className="mt-6 grid grid-cols-[1fr_auto_1fr] items-center gap-3 sm:gap-8">
-            <Squadrona l={casa} vince={conPunteggio && gc! > go!} />
+            <Squadrona l={casa} vince={conPunteggio && gc! > go!} sport={sport} />
             <div className="flex flex-col items-center gap-2">
               {p.stato ? (
                 <span className="rounded-sm bg-white px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-notte">{ETICHETTA_STATO[p.stato]}</span>
@@ -264,7 +270,7 @@ export async function PaginaPartita({ sport, p, d }: { sport: SportDati; p: Part
               )}
               {tempo ? <p className="numero text-base text-lime">{tempo}</p> : null}
             </div>
-            <Squadrona l={ospite} vince={conPunteggio && go! > gc!} />
+            <Squadrona l={ospite} vince={conPunteggio && go! > gc!} sport={sport} />
           </div>
           <p className="mt-6 text-center text-sm text-white/70">
             {inizio ? <span className="first-letter:uppercase">{dataLunga(inizio)}, ore {ora(inizio)}</span> : 'Data da definire'}

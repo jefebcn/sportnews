@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  andamento,
   applicaEsiti,
   casaFuori,
   precedenti,
@@ -164,5 +165,17 @@ describe('pagina squadra', () => {
     const futsal = rosaDi([f], 'folgore', (id) => (id === 'f3' ? 'murata' : 'folgore'));
     expect(futsal).toHaveLength(2);
     expect(futsal[0]).toMatchObject({ giocatore: 'f1', presenze: 1, gol: 1 });
+  });
+});
+
+describe('andamento in classifica', () => {
+  it('posizione dopo ogni giornata giocata', () => {
+    const partite = partiteDa(CAL);
+    expect(andamento(partite, 'folgore')).toEqual([
+      { giornata: 1, posizione: 1 },
+      { giornata: 2, posizione: 1 },
+    ]);
+    expect(andamento(partite, 'cailungo').map((x) => x.posizione)).toEqual([3, 3]);
+    expect(andamento(partite, 'cailungo', 2).at(-1)).toEqual({ giornata: 2, posizione: 2 });
   });
 });

@@ -43,3 +43,20 @@ export const articoli = cache((): Articolo[] => {
 });
 
 export const articolo = (slug: string) => articoli().find((a) => a.slug === slug);
+
+/**
+ * Gli articoli che parlano di una squadra: quelli con la squadra nel campo `squadre` (dello stesso sport,
+ * o senza sport) e quelli collegati a una sua partita (`partita` o `partite`).
+ */
+export function articoliDiSquadra(sport: 'calcio' | 'futsal', club: string): Articolo[] {
+  const suaPartita = (k: string) => {
+    const [sp, , casa, ospite] = k.split(':');
+    return sp === sport && (casa === club || ospite === club);
+  };
+  return articoli().filter(
+    (a) =>
+      (a.squadre.includes(club) && (a.sport ?? sport) === sport) ||
+      (a.partita && suaPartita(a.partita)) ||
+      a.partite.some(suaPartita),
+  );
+}

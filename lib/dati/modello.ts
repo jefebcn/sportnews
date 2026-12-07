@@ -428,3 +428,22 @@ export function precedenti(partite: Partita[], p: Partita): Partita[] {
   const stesse = (q: Partita) => (q.casa === p.casa && q.ospite === p.ospite) || (q.casa === p.ospite && q.ospite === p.casa);
   return partite.filter((q) => stesse(q) && q.giornata !== p.giornata).sort((a, b) => a.giornata - b.giornata);
 }
+
+/**
+ * La posizione in classifica di una squadra dopo ogni giornata giocata. Conta le partite di quella
+ * giornata e delle precedenti (i recuperi nella loro giornata); a pari punti differenza reti e gol fatti.
+ * L'ultima posizione si può prendere dalla classifica ufficiale con `adesso`.
+ */
+export function andamento(partite: Partita[], club: string, adesso?: number): { giornata: number; posizione: number }[] {
+  const tutte = [...new Set(partite.flatMap((p) => [p.casa, p.ospite]))];
+  const ultima = giornataAttuale(partite);
+  const out: { giornata: number; posizione: number }[] = [];
+  for (let g = 1; g <= ultima; g++) {
+    const fino = partite.filter((p) => p.giornata <= g);
+    if (!fino.some((p) => p.giornata === g && giocata(p) && !p.provvisorio)) continue;
+    const pos = classifica(fino, tutte).findIndex((r) => r.club === club);
+    if (pos >= 0) out.push({ giornata: g, posizione: pos + 1 });
+  }
+  if (adesso && out.length && out[out.length - 1].giornata === ultima) out[out.length - 1].posizione = adesso;
+  return out;
+}

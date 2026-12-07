@@ -1,13 +1,14 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ElencoArticoli, NessunArticolo } from './Articoli';
+import { Andamento } from './Andamento';
+import { ArticoloRiga, ElencoArticoli, NessunArticolo } from './Articoli';
 import { BoxFantaTitano } from './BoxFantaTitano';
 import { Forma, notaClassifica, TabellaClassifica } from './Classifica';
 import { ListaPartite } from './Partite';
 import { Squadra } from './Squadra';
-import { articoli } from '@/lib/contenuti/articoli';
+import { articoli, articoliDiSquadra } from '@/lib/contenuti/articoli';
 import { datiDi, type DatiSport } from '@/lib/dati';
-import { casaFuori, giornataAttuale, marcatori, perGiornata, prossimaDi, rosaDi, type Bilancio, type Partita, type SportDati } from '@/lib/dati/modello';
+import { andamento, casaFuori, giornataAttuale, marcatori, perGiornata, prossimaDi, rosaDi, type Bilancio, type Partita, type SportDati } from '@/lib/dati/modello';
 import { dataLunga, ora } from '@/lib/formato';
 import { hrefPartita } from '@/lib/indirizzi';
 
@@ -201,6 +202,8 @@ export async function PaginaSquadra({ sport, club }: { sport: SportDati; club: s
   const bilancio = casaFuori(d.partite, club);
   const prossima = prossimaDi(d.partite, club);
   const futsal = sport === 'futsal';
+  const posizioni = andamento(d.partite, club, d.ordineUfficiale && r ? pos + 1 : undefined);
+  const notizie = articoliDiSquadra(sport, club).slice(0, 5);
   const cella = 'flex flex-col items-center gap-0.5 rounded-md bg-ghiaccio px-2 py-2';
   const th = 'px-1.5 py-1.5 text-center text-[11px] font-bold uppercase tracking-wider text-grigio';
   return (
@@ -256,6 +259,20 @@ export async function PaginaSquadra({ sport, club }: { sport: SportDati; club: s
                 </table>
               ) : null}
               <Link href={`/${sport}/classifica`} className="link-sezione mt-3 inline-block">Classifica completa</Link>
+            </section>
+          ) : null}
+          {posizioni.length > 1 ? (
+            <section className="scheda px-4 py-3" aria-labelledby="andamento">
+              <h2 id="andamento" className="titolo border-b border-notte/10 pb-2 text-xl text-notte">Andamento in classifica</h2>
+              <div className="mt-3">
+                <Andamento punti={posizioni} squadre={d.classifica.length} colore={c.colore ?? '#0b6fcc'} />
+              </div>
+            </section>
+          ) : null}
+          {notizie.length ? (
+            <section aria-labelledby="notizie-squadra">
+              <h2 id="notizie-squadra" className="sezione-titolo mb-3">Notizie</h2>
+              <div className="space-y-3">{notizie.map((a) => <ArticoloRiga key={a.slug} a={a} />)}</div>
             </section>
           ) : null}
           <section className="scheda px-4 py-2 sm:px-5" aria-labelledby="partite">
