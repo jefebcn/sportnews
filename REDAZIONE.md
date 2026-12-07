@@ -70,7 +70,8 @@ Nessuno, oltre ad Alex, tocca Vercel, le variabili d'ambiente o le chiavi.
 `node scripts/fonti.mjs` elenca le notizie nuove sullo sport di San Marino. Non scarica testi né foto: solo titolo, riassunto e indirizzo. Le fonti (scelte da Alex, 06/12):
 
 - **tutti gli sport**: San Marino RTV, GiornaleSM, Libertas, Comitato Olimpico (CONS);
-- **solo calcio e futsal**: il sito della federazione calcio (FSGC).
+- **solo calcio e futsal**: il sito della federazione calcio (FSGC);
+- **basket**: per ora solo il Basket 2000 San Marino (Divisione Regionale 2 dell'Emilia-Romagna, girone F). Risultati e classifica si verificano sul sito della federazione italiana, fip.it, sezione Risultati (Andrea, 07/12). PlayBasket aiuta a trovare la partita ma non è una fonte ufficiale.
 
 Una notizia di un'altra testata si può riprendere solo così:
 
