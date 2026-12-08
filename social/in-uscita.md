@@ -1,6 +1,6 @@
 # Articoli in uscita su titanpulse.site
 
-Aggiornato il martedì 8 dicembre alle 09:00 (ora di Roma) da `node scripts/in-uscita.mjs`. Non si modifica a mano.
+Aggiornato il martedì 8 dicembre alle 09:09 (ora di Roma) da `node scripts/in-uscita.mjs`. Non si modifica a mano.
 
 Per i post su Buffer: un articolo è online solo dall'ora indicata. Foto e crediti seguono le regole di REDAZIONE.md; senza foto si usa la copertina dello sport.
 
@@ -111,7 +111,7 @@ In tre settimane il club ha annunciato Marc Rodriguez, Javier Fandiño e tre gio
 
 - Link: https://titanpulse.site/notizie/baseball-roster-2027
 - Sport: baseball
-- Foto: nessuna, copertina https://titanpulse.site/copertine/baseball.jpg
+- Foto: https://titanpulse.site/foto/2026/baseball-stadio-serravalle.jpg · Foto: Biello di Biella / Wikimedia Commons, CC BY-SA 3.0 (https://commons.wikimedia.org/wiki/File:Stadio_del_baseball_di_Serravalle_(24-08-2012).jpg)
 - Fonte: San Marino RTV (comunicato del San Marino Baseball su Rodriguez) (https://www.sanmarinortv.sm/sport/sport-sammarinese-c16/san-marino-baseball-arriva-lo-spagnolo-marc-rodriguez-a298662)
 - Fonte: San Marino RTV (comunicato del San Marino Baseball su Fandiño) (https://www.sanmarinortv.sm/sport/sport-sammarinese-c16/javier-fandino-al-san-marino-baseball-a299138)
 - Fonte: San Marino RTV (tre giovani nel roster) (https://www.sanmarinortv.sm/sport/sport-sammarinese-c16/tre-giovani-per-il-roster-del-san-marino-baseball-a299011)
