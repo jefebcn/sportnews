@@ -1,6 +1,6 @@
 # Articoli in uscita su titanpulse.site
 
-Aggiornato il martedì 8 dicembre alle 09:09 (ora di Roma) da `node scripts/in-uscita.mjs`. Non si modifica a mano.
+Aggiornato il martedì 8 dicembre alle 09:12 (ora di Roma) da `node scripts/in-uscita.mjs`. Non si modifica a mano.
 
 Per i post su Buffer: un articolo è online solo dall'ora indicata. Foto e crediti seguono le regole di REDAZIONE.md; senza foto si usa la copertina dello sport.
 
@@ -90,7 +90,7 @@ Il corridore della XDS Astana, residente sul Titano dal 2025, è stato terzo nel
 
 - Link: https://titanpulse.site/notizie/ciclismo-romele-vuelta-2027
 - Sport: ciclismo
-- Foto: nessuna, copertina https://titanpulse.site/copertine/ciclismo.jpg
+- Foto: https://titanpulse.site/foto/2026/romele-mondiali-2023.jpg · Foto: Cs-wolves / Wikimedia Commons, CC BY-SA 4.0 (https://commons.wikimedia.org/wiki/File:Alessandro_Romele_-_2023_UCI_Road_World_Championships_(Men%27s_under-23_road_race).jpg)
 - Fonte: La Vuelta, classifiche ufficiali 2026 (https://www.lavuelta.es/en/rankings/stage-21)
 - Fonte: San Marino RTV (https://www.sanmarinortv.sm/sport/sport-sammarinese-c16/romele-felice-del-mio-percorso-fin-qui-il-sogno-per-il-2027-e-la-milano-sanremo-a299465)
 
