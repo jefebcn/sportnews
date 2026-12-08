@@ -22,12 +22,57 @@ export default function Info() {
       </div>
       <div className="mx-auto max-w-3xl px-4 sm:px-6">
         <Blocco id="chi-siamo" titolo="Chi siamo">
-          <p>
-            Titan Pulse racconta lo sport di San Marino: il campionato del Titano prima di tutto, poi il futsal e le altre
-            discipline. Notizie, risultati, classifiche e rubriche fisse, ognuna con il suo giorno della settimana.
+          <p className="text-xl leading-relaxed">
+            San Marino è uno dei paesi più piccoli del mondo. Il suo sport non lo è.
           </p>
           <p>
-            Risultati, classifiche e statistiche vengono dai referti ufficiali. Le pagelle e i giudizi sono della redazione.
+            Ogni fine settimana si gioca il campionato del Titano, nelle sere d&apos;inverno scende in campo il futsal, e
+            intanto c&apos;è chi nuota ai Mondiali, chi corre la Vuelta, chi lancia una palla da baseball contro le squadre
+            italiane. Sono storie che spesso finiscono in un risultato di due righe. Titan Pulse è nato per raccontarle per
+            intero, ogni giorno.
+          </p>
+          <h3>Dietro ogni risultato ci sono persone</h3>
+          <p>
+            Molti dei giocatori del campionato del Titano studiano o lavorano di giorno e si allenano la sera. Ci sono ragazzi
+            all&apos;esordio e veterani che non hanno nessuna voglia di smettere, gol all&apos;ultimo minuto e salvezze decise
+            per un punto. Per chi li vive valgono quanto una finale. Meritano lo stesso racconto che si riserva ai campionati
+            più grandi: preciso, appassionato, senza fretta.
+          </p>
+          <h3>Cosa trovi qui</h3>
+          <p>
+            Risultati, classifiche e statistiche presi dai referti ufficiali e aggiornati partita dopo partita: formazioni,
+            marcatori, cambi, il minuto della partita mentre si gioca. Poi le rubriche fisse, una per ogni giorno della settimana:
+          </p>
+          <ul>
+            <li><strong>Lunedì:</strong> Le Pagelle e La Top 11 del Titano</li>
+            <li><strong>Martedì:</strong> I Numeri del Titano</li>
+            <li><strong>Mercoledì:</strong> Faccia a faccia</li>
+            <li><strong>Giovedì:</strong> Pulse Futsal</li>
+            <li><strong>Venerdì:</strong> Verso la giornata</li>
+            <li><strong>Sabato e domenica:</strong> Ora per ora</li>
+            <li><strong>Domenica sera:</strong> Il weekend del Titano</li>
+          </ul>
+          <p>
+            E accanto al calcio tutto il resto: futsal, basket, pallavolo, baseball, ciclismo, nuoto, atletica, Hyrox e gli
+            altri sport in cui San Marino si fa vedere.
+          </p>
+          <h3>Come lavoriamo</h3>
+          <p>
+            Ogni dato ha una fonte, e la indichiamo in fondo all&apos;articolo. Le notizie uscite altrove le verifichiamo sulle
+            fonti ufficiali e le riscriviamo da capo. Le pagelle e i giudizi sono nostri, e li firmiamo come redazione. Se
+            sbagliamo lo correggiamo e lo scriviamo, senza cancellare in silenzio.
+          </p>
+          <p>
+            Siamo una testata indipendente: non apparteniamo alla federazione né alle società, e per questo possiamo raccontare
+            tutte le squadre con lo stesso sguardo.
+          </p>
+          <h3>Chi lo fa</h3>
+          <p>
+            Titan Pulse è diretto da {SITO.direttore}, con {SITO.vicedirettore} vicedirettore. È pensato per essere letto dal
+            telefono: in tribuna, sul divano, sull&apos;autobus, nella pausa tra un impegno e l&apos;altro.
+          </p>
+          <p>
+            Il nostro motto è «{SITO.motto}». Lo ascoltiamo ogni giorno, e ogni giorno proviamo a raccontarlo.
           </p>
         </Blocco>
 
