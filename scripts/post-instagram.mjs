@@ -96,7 +96,7 @@ export function scheda(g) {
   }).join('');
   let corpo = '';
   if (g.elenco) {
-    corpo = `<div class="elenco">${g.elenco.map((r) => `<div class="riga${r.evidenza ? ' evid' : ''}"><b class="a">${esc(r.a)}</b><span class="r${r.ora ? ' ora' : ''}">${esc(r.r ?? r.ora)}</span><b class="b">${esc(r.b)}</b>${r.luogo ? `<small>${esc(r.luogo)}</small>` : ''}</div>`).join('')}</div>`;
+    corpo = `<div class="elenco${g.elenco.length === 1 ? ' uno' : ''}">${g.elenco.map((r) => `<div class="riga${r.evidenza ? ' evid' : ''}"><b class="a">${esc(r.a)}</b><span class="r${r.ora ? ' ora' : ''}">${esc(r.r ?? r.ora)}</span><b class="b">${esc(r.b)}</b>${r.luogo ? `<small>${esc(r.luogo)}</small>` : ''}</div>`).join('')}</div>`;
   } else if (g.tabella) {
     corpo = `<table class="tab"><tr><th>#</th><th class="sq">Squadra</th><th>G</th><th>DR</th><th>PT</th></tr>${g.tabella.map(([pos, sq, gi, dr, pt]) => `<tr><td class="pos">${pos}</td><td class="sq">${esc(sq)}</td><td>${gi}</td><td>${esc(dr)}</td><td class="pt">${pt}</td></tr>`).join('')}</table>`;
   } else if (g.info) {
@@ -120,6 +120,8 @@ body::after{content:'';position:absolute;left:0;right:0;bottom:0;height:10px;bac
 .tit{font:900 ${g.corpo ?? 120}px/.95 B;text-transform:uppercase;white-space:nowrap}
 .elenco{margin-top:34px;display:flex;flex-direction:column;gap:${g.storia ? 22 : 14}px}
 .riga{display:grid;grid-template-columns:calc((100% - 150px) / 2) 150px calc((100% - 150px) / 2);align-items:center;background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.08);border-radius:14px;padding:${g.storia ? 24 : 16}px 24px}
+.uno .riga{grid-template-columns:calc((100% - 210px) / 2) 210px calc((100% - 210px) / 2);padding:40px 28px}
+.uno .riga b{font-size:64px}.uno .riga .r.ora{font-size:88px}.uno .riga small{font-size:32px;margin-top:14px}
 .riga.evid{border-color:${AZZURRO};background:rgba(46,168,255,.16)}
 .riga b{font:800 44px/1 B;text-transform:uppercase;white-space:nowrap}
 .riga .a{text-align:right}.riga .b{text-align:left}
@@ -231,6 +233,14 @@ if (import.meta.url === `file://${process.argv[1]}`) {
         let px = parseFloat(getComputedStyle(b).fontSize);
         while (b.scrollWidth > b.clientWidth + 1 && px > 26) b.style.fontSize = `${(px -= 2)}px`;
       }
+    });
+    // nelle storie con pochi contenuti il blocco va al centro dello spazio utile (sotto il rimando,
+    // sopra la barra delle risposte), così non resta un vuoto in basso (Andrea 08/12)
+    if (data.storia) await p.evaluate(() => {
+      const t = document.querySelector('.testa');
+      if (!t) return;
+      const su = parseFloat(getComputedStyle(t).top), giu = 1620, h = t.offsetHeight;
+      if (h < giu - su) t.style.top = `${su + (giu - su - h) / 2}px`;
     });
     // il campo da calcio occupa solo lo spazio libero sotto i contenuti; se ne resta poco, non compare
     await p.evaluate(() => {
