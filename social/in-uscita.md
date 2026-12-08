@@ -1,6 +1,6 @@
 # Articoli in uscita su titanpulse.site
 
-Aggiornato il martedì 8 dicembre alle 10:48 (ora di Roma) da `node scripts/in-uscita.mjs`. Non si modifica a mano.
+Aggiornato il martedì 8 dicembre alle 17:44 (ora di Roma) da `node scripts/in-uscita.mjs`. Non si modifica a mano.
 
 Per i post su Buffer: un articolo è online solo dall'ora indicata. Foto e crediti seguono le regole di REDAZIONE.md; senza foto si usa la copertina dello sport.
 
@@ -159,3 +159,30 @@ A Beroide, nel Campionato Italiano Dryland valido anche per la Coppa del Mondo, 
 - Fonte: San Marino RTV (comunicato del Team Canicross San Marino sui titoli italiani) (https://www.sanmarinortv.sm/sport/comunicati-sport-c22/canicross-il-team-canicross-san-marino-vince-due-titoli-italiani-al-campionato-italiano-fidasc-a299282)
 - Fonte: San Marino RTV (comunicato del Team Canicross San Marino sulla tappa in Franciacorta) (https://www.sanmarinortv.sm/sport/comunicati-sport-c22/canicross-esordio-con-i-fiocchi-per-il-team-canicross-san-marino-a297793)
 - Fonte: GiornaleSM (le gare di Milano Marittima e Maserada) (https://giornalesm.com/san-marino-canicross-successi-sammarinesi-a-milano-marittima-e-maserada/)
+
+### 13:00 · Atletica, Alessandra Gasparelli è l'atleta dell'anno. E sulla strada arrivano un record e un esordio in maratona
+
+Alla serata della federazione la velocista dell'Olimpus vince con 1117 punti in 22 gare. Martina Tomassini abbassa il record dei 10 km su strada, Melissa Michelotti chiude la sua prima maratona a Firenze.
+
+- Link: https://titanpulse.site/notizie/atletica-gasparelli-atleta-anno
+- Sport: atletica
+- Foto: nessuna, copertina https://titanpulse.site/copertine/atletica.jpg
+- Fonte: San Marino RTV (comunicato della FSAL sulla serata di gala) (https://www.sanmarinortv.sm/sport/comunicati-sport-c22/l-atletica-leggera-sammarinese-celebra-i-suoi-atleti-a299285)
+- Fonte: San Marino RTV (comunicato della FSAL sul raduno di Ancona) (https://www.sanmarinortv.sm/sport/comunicati-sport-c22/atletica-2027-la-nazionale-sammarinese-in-raduno-ad-ancona-a298839)
+- Fonte: San Marino RTV (comunicato della San Marino Athletics Academy sul record di Tomassini) (https://www.sanmarinortv.sm/sport/comunicati-sport-c22/atletica-leggera-nuovo-record-sammarinese-sui-10-km-su-strada-per-martina-tomassini-a298574)
+- Fonte: San Marino RTV (comunicato della San Marino Athletics Academy sulla mezza di Ravenna) (https://www.sanmarinortv.sm/sport/comunicati-sport-c22/atletica-leggera-martina-tomassini-esordisce-alla-maratona-di-ravenna-a298387)
+- Fonte: San Marino RTV (comunicato sulla maratona di Firenze di Michelotti) (https://www.sanmarinortv.sm/sport/comunicati-sport-c22/atletica-leggera-ottimo-esordio-di-melissa-michelotti-nella-maratona-a299266)
+
+## Domenica 13 dicembre
+
+### 09:00 · Le partite di San Marino fino a Natale, ultima settimana prima della pausa
+
+Oggi si chiude la 13ª del campionato del Titano, lunedì e martedì il futsal gioca la 14ª, sabato e domenica l'ultima giornata dell'anno nel calcio. Il volley va a Osimo, il basket chiude a Russi.
+
+- Link: https://titanpulse.site/notizie/partite-fino-a-natale
+- Sport: altro
+- Foto: nessuna, copertina https://titanpulse.site/copertine/altro.jpg
+- Fonte: FSGC, calendario del campionato del Titano (https://www.fsgc.sm/it/campionato/campionato-sammarinese/1)
+- Fonte: FSGC, calendario del futsal (https://www.fsgc.sm/it/campionato/campionato-sammarinese-di-futsal/4)
+- Fonte: FIPAV, calendario della Serie B maschile girone E (https://media.myvolley.net/public/json/2026/B/M/E/calendario.json)
+- Fonte: FIP, calendario della Divisione Regionale 2 Emilia-Romagna (https://backend.fip.it/api/v1/risultati?sesso=M&comitato_codice=REM&codice_campionato=PM&codice_fase=1&codice_girone=85838&giornata=11&codice_andata_ritorno=1)
