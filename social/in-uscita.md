@@ -1,6 +1,6 @@
 # Articoli in uscita su titanpulse.site
 
-Aggiornato il martedì 8 dicembre alle 08:51 (ora di Roma) da `node scripts/in-uscita.mjs`. Non si modifica a mano.
+Aggiornato il martedì 8 dicembre alle 08:54 (ora di Roma) da `node scripts/in-uscita.mjs`. Non si modifica a mano.
 
 Per i post su Buffer: un articolo è online solo dall'ora indicata. Foto e crediti seguono le regole di REDAZIONE.md; senza foto si usa la copertina dello sport.
 
@@ -61,7 +61,7 @@ Mai così tanti gol in una giornata in questa stagione. Mema passa da solo in te
 
 - Link: https://titanpulse.site/notizie/numeri-dodicesima-giornata
 - Sport: calcio · rubrica numeri
-- Foto: nessuna, copertina https://titanpulse.site/copertine/calcio.jpg
+- Foto: https://titanpulse.site/foto/2026/pennarossa-mema.jpg · © FSGC / Onofri
 
 ### 13:00 · Nuoto, Giacomo Casadei ai Mondiali di Pechino migliora il record nazionale dei 200 rana
 
@@ -81,7 +81,7 @@ Dopo La Fiorita-Tre Fiori 2-1 i due allenatori leggono la stessa partita in due 
 
 - Link: https://titanpulse.site/notizie/faccia-a-faccia-selva-girolomoni
 - Sport: calcio · rubrica faccia-a-faccia
-- Foto: nessuna, copertina https://titanpulse.site/copertine/calcio.jpg
+- Foto: https://titanpulse.site/foto/2026/lafiorita-gioia.jpg · © FSGC / Montanari
 - Fonte: San Marino RTV (https://www.sanmarinortv.sm/sport/calcio-sammarinese-c15/la-fiorita-tre-fiori-selva-prova-di-maturita-girolomoni-loro-bravi-a-sfruttare-le-occasioni-a299517)
 
 ### 13:00 · Ciclismo, Alessandro Romele chiude l'anno a San Marino e guarda alla Milano-Sanremo
@@ -124,7 +124,7 @@ Si comincia venerdì sera con Juvenes/Dogana-Academy. Sabato giocano Virtus, La 
 
 - Link: https://titanpulse.site/notizie/verso-la-tredicesima
 - Sport: calcio · rubrica verso-la-giornata
-- Foto: nessuna, copertina https://titanpulse.site/copertine/calcio.jpg
+- Foto: https://titanpulse.site/foto/2026/folgore-squadra-novelli.jpg · © FSGC / Novelli
 
 ### 13:00 · Volley, la Gemini Med cerca punti salvezza contro Montorio
 
