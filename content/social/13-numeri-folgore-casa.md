@@ -10,7 +10,7 @@ nota: "L'unico gol: 1-1 con il Tre Penne, alla 7ª giornata. Dai referti ufficia
 ---
 I numeri del Titano: 1
 È il gol subito dalla Folgore nelle sette partite giocate da squadra di casa: sei vittorie e un pareggio, 18 gol fatti. L'unico a segnarle è stato il Tre Penne, nell'1-1 della 7ª giornata.
-In trasferta la capolista ha vinto quattro partite su cinque, con 12 gol fatti e 6 subiti. Tutti i numeri sono nella pagina della squadra su titan-pulse-inky.vercel.app.
+In trasferta la capolista ha vinto quattro partite su cinque, con 12 gol fatti e 6 subiti. Tutti i numeri sono nella pagina della squadra su titanpulse.site.
 
 Dai referti ufficiali.
 Foto di sfondo: W.carter / Wikimedia Commons, CC0

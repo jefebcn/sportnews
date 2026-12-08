@@ -30,7 +30,7 @@ const pubblico = (p) => path.join(RADICE, 'public', p.replace(/^\//, ''));
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
 /** il rimando al sito, in basso su ogni grafica (Andrea 08/12); nelle storie in alto, sotto il logo, lontano dalla barra delle risposte */
-const SITO_TESTO = 'Leggi di più su titan-pulse-inky.vercel.app';
+const SITO_TESTO = 'Leggi di più su titanpulse.site';
 const rimando = (storia) =>
   `<div style="position:absolute;left:0;right:0;${storia ? 'top:262px' : 'bottom:34px'};text-align:center;font:500 24px M;letter-spacing:.5px;color:rgba(255,255,255,.78);z-index:5">${SITO_TESTO}</div>`;
 
