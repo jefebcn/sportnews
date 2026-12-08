@@ -4,6 +4,7 @@ import { EtichettaSport } from '@/components/EtichettaSport';
 import { articoli } from '@/lib/contenuti/articoli';
 import { ALTRI_SPORT } from '@/lib/sport';
 
+export const revalidate = 600;
 export const metadata: Metadata = { title: 'Altri sport', alternates: { canonical: '/altri-sport' } };
 
 export default function AltriSport() {

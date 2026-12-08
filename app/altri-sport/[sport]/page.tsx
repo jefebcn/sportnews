@@ -20,6 +20,8 @@ export async function generateMetadata({ params }: Parametri): Promise<Metadata>
   return { title: SPORT[sport].nome, alternates: { canonical: `/altri-sport/${sport}` } };
 }
 
+export const revalidate = 600;
+
 export default async function PaginaSport({ params }: Parametri) {
   const sport = sportDi((await params).sport);
   if (!sport) notFound();
