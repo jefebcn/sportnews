@@ -1,6 +1,6 @@
 # Articoli in uscita su titanpulse.site
 
-Aggiornato il martedì 8 dicembre alle 09:12 (ora di Roma) da `node scripts/in-uscita.mjs`. Non si modifica a mano.
+Aggiornato il martedì 8 dicembre alle 10:35 (ora di Roma) da `node scripts/in-uscita.mjs`. Non si modifica a mano.
 
 Per i post su Buffer: un articolo è online solo dall'ora indicata. Foto e crediti seguono le regole di REDAZIONE.md; senza foto si usa la copertina dello sport.
 
@@ -93,6 +93,17 @@ Il corridore della XDS Astana, residente sul Titano dal 2025, è stato terzo nel
 - Foto: https://titanpulse.site/foto/2026/romele-mondiali-2023.jpg · Foto: Cs-wolves / Wikimedia Commons, CC BY-SA 4.0 (https://commons.wikimedia.org/wiki/File:Alessandro_Romele_-_2023_UCI_Road_World_Championships_(Men%27s_under-23_road_race).jpg)
 - Fonte: La Vuelta, classifiche ufficiali 2026 (https://www.lavuelta.es/en/rankings/stage-21)
 - Fonte: San Marino RTV (https://www.sanmarinortv.sm/sport/sport-sammarinese-c16/romele-felice-del-mio-percorso-fin-qui-il-sogno-per-il-2027-e-la-milano-sanremo-a299465)
+
+### 18:00 · Apnea, Daniele Mazza vince due ori ai Mondiali parasport di Lignano Sabbiadoro
+
+Nella dinamica senza attrezzi migliora il personale di oltre dieci metri, nella dinamica con attrezzi arriva a 135,8 metri. I record del mondo di statica e dinamica con attrezzi restano suoi.
+
+- Link: https://titanpulse.site/notizie/apnea-mazza-due-ori-lignano
+- Sport: altro
+- Foto: nessuna, copertina https://titanpulse.site/copertine/altro.jpg
+- Fonte: San Marino RTV (https://www.sanmarinortv.sm/sport/sport-sammarinese-c16/apnea-due-ori-mondiali-per-daniele-mazza-a299391)
+- Fonte: Comunicato del CONS (Tribuna Politica Web) (https://news.tribunapoliticaweb.sm/sport/2026/12/02/cons-bis-di-ori-per-daniele-mazza-ai-mondiali-di-parasport-freediving-a-lignano-sabbiadoro/)
+- Fonte: Tribuna Politica Web (i record di Chișinău) (https://news.tribunapoliticaweb.sm/sport/2026/11/05/apnea-daniele-mazza-firma-due-record-del-mondo-a-chisinau/)
 
 ## Giovedì 10 dicembre
 
