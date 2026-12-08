@@ -1,6 +1,6 @@
 # Articoli in uscita su titanpulse.site
 
-Aggiornato il martedì 8 dicembre alle 10:35 (ora di Roma) da `node scripts/in-uscita.mjs`. Non si modifica a mano.
+Aggiornato il martedì 8 dicembre alle 10:48 (ora di Roma) da `node scripts/in-uscita.mjs`. Non si modifica a mano.
 
 Per i post su Buffer: un articolo è online solo dall'ora indicata. Foto e crediti seguono le regole di REDAZIONE.md; senza foto si usa la copertina dello sport.
 
@@ -146,3 +146,16 @@ Undicesima con 9 punti nel girone E della Serie B maschile, la squadra di San Ma
 - Foto: nessuna, copertina https://titanpulse.site/copertine/pallavolo.jpg
 - Fonte: FIPAV, calendario e classifica ufficiali (Serie B maschile, girone E) (https://www.federvolley.it/campionati/serie-a-b#home/2026/B/M/E)
 - Fonte: San Marino RTV (https://www.sanmarinortv.sm/sport/sport-sammarinese-c16/titan-services-altra-vittoria-cade-la-gemini-med-a299500)
+
+## Sabato 12 dicembre
+
+### 09:00 · Canicross, Paola Carinato e Chiara Capezzone campionesse italiane con il Team San Marino
+
+A Beroide, nel Campionato Italiano Dryland valido anche per la Coppa del Mondo, Carinato vince lo scooter con Ragnar e Capezzone il canicross con Calliope. Poi la vittoria nel kart a sei cani.
+
+- Link: https://titanpulse.site/notizie/canicross-titoli-italiani-beroide
+- Sport: altro
+- Foto: nessuna, copertina https://titanpulse.site/copertine/altro.jpg
+- Fonte: San Marino RTV (comunicato del Team Canicross San Marino sui titoli italiani) (https://www.sanmarinortv.sm/sport/comunicati-sport-c22/canicross-il-team-canicross-san-marino-vince-due-titoli-italiani-al-campionato-italiano-fidasc-a299282)
+- Fonte: San Marino RTV (comunicato del Team Canicross San Marino sulla tappa in Franciacorta) (https://www.sanmarinortv.sm/sport/comunicati-sport-c22/canicross-esordio-con-i-fiocchi-per-il-team-canicross-san-marino-a297793)
+- Fonte: GiornaleSM (le gare di Milano Marittima e Maserada) (https://giornalesm.com/san-marino-canicross-successi-sammarinesi-a-milano-marittima-e-maserada/)
