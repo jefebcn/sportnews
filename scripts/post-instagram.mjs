@@ -29,6 +29,21 @@ const font = (pacchetto, file) => dato(path.join(RADICE, 'node_modules/@fontsour
 const pubblico = (p) => path.join(RADICE, 'public', p.replace(/^\//, ''));
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
+/** il rimando al sito, in basso su ogni grafica (Andrea 08/12); nelle storie in alto, sotto il logo, lontano dalla barra delle risposte */
+const SITO_TESTO = 'Leggi di più su titan-pulse-inky.vercel.app';
+const rimando = (storia) =>
+  `<div style="position:absolute;left:0;right:0;${storia ? 'top:262px' : 'bottom:34px'};text-align:center;font:500 24px M;letter-spacing:.5px;color:rgba(255,255,255,.78);z-index:5">${SITO_TESTO}</div>`;
+
+/**
+ * Le linee di un campo da calcio, viste dall'alto, in fondo alle grafiche di calcio e futsal senza
+ * copertina: l'area vuota non resta solo blu (Andrea 08/12). Bianco tenue, sfuma verso l'alto.
+ */
+const campo = () => `<svg class="campo" preserveAspectRatio="xMidYMax slice" style="position:absolute;left:0;bottom:0;width:1080px;height:760px;z-index:0;-webkit-mask-image:linear-gradient(transparent,#000 40%);mask-image:linear-gradient(transparent,#000 40%)" viewBox="0 0 1080 760" fill="none" stroke="rgba(255,255,255,.10)" stroke-width="4">
+<path d="M40 0V720H1040V0"/><path d="M245 720V477H835V720"/><path d="M405 720V639H675V720"/>
+<circle cx="540" cy="558" r="5" fill="rgba(255,255,255,.12)" stroke="none"/><path d="M432 477A135 135 0 0 1 648 477"/>
+<path d="M40 700A20 20 0 0 0 60 720"/><path d="M1020 720A20 20 0 0 0 1040 700"/><path d="M500 720V738H580V720"/>
+</svg>`;
+
 /** larghezza e altezza di un JPEG o PNG, senza dipendenze */
 export function misure(file) {
   const b = fs.readFileSync(file);
@@ -77,11 +92,11 @@ body::after{content:'';position:absolute;left:0;right:0;bottom:0;height:10px;bac
 .logo{position:absolute;left:52px;top:${g.storia ? 150 : 52}px;height:86px}
 .sport{position:absolute;right:52px;top:${g.storia ? 170 : 72}px;font:700 30px M;letter-spacing:2px;text-transform:uppercase;display:flex;align-items:center;gap:16px}
 .sport i{width:24px;height:24px;border-radius:50%}
-.testa{position:absolute;left:60px;right:60px;top:${alto}px}
+.testa{position:absolute;left:60px;right:60px;top:${alto}px;z-index:1}
 .occhiello{font:700 28px M;letter-spacing:3px;text-transform:uppercase;color:${AZZURRO};margin-bottom:8px}
 .tit{font:900 ${g.corpo ?? 120}px/.95 B;text-transform:uppercase;white-space:nowrap}
 .elenco{margin-top:34px;display:flex;flex-direction:column;gap:${g.storia ? 22 : 14}px}
-.riga{display:grid;grid-template-columns:1fr 190px 1fr;align-items:center;background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.08);border-radius:14px;padding:${g.storia ? 24 : 16}px 24px}
+.riga{display:grid;grid-template-columns:calc((100% - 150px) / 2) 150px calc((100% - 150px) / 2);align-items:center;background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.08);border-radius:14px;padding:${g.storia ? 24 : 16}px 24px}
 .riga.evid{border-color:${AZZURRO};background:rgba(46,168,255,.16)}
 .riga b{font:800 44px/1 B;text-transform:uppercase;white-space:nowrap}
 .riga .a{text-align:right}.riga .b{text-align:left}
@@ -102,9 +117,10 @@ body::after{content:'';position:absolute;left:0;right:0;bottom:0;height:10px;bac
 .freccia{position:absolute;right:52px;bottom:40px;color:${AZZURRO};font:700 96px/1 M}
 .cop{position:absolute;left:0;bottom:-70px;width:1080px;-webkit-mask-image:linear-gradient(transparent 18%,#000 55%);mask-image:linear-gradient(transparent 18%,#000 55%)}
 </style></head><body>
-${g.copertina ? `<img class="cop" src="${dato(pubblico(`copertine/${g.copertina}.jpg`))}">` : ''}
+${g.copertina ? `<img class="cop" src="${dato(pubblico(`copertine/${g.copertina}.jpg`))}">` : g.sport === 'calcio' || g.sport === 'futsal' ? campo() : ''}
 <img class="logo" src="${dato(pubblico('brand/logo-scuro.webp'))}">${sport}
 <div class="testa">${g.occhiello ? `<div class="occhiello">${esc(g.occhiello)}</div>` : ''}<div class="tit">${titolo}</div>${corpo}${g.nota ? `<div class="nota">${esc(g.nota)}</div>` : ''}</div>${g.carosello ? '<div class="freccia">⟶</div>' : ''}
+${rimando(g.storia)}
 </body></html>`;
 }
 
@@ -162,6 +178,7 @@ ${g.foto ? (g.intera ? `<img class="foto dietro" src="${dato(pubblico(g.foto))}"
 <img class="logo" src="${dato(pubblico('brand/logo-scuro.webp'))}">
 ${g.foto ? `<div class="credito">© FSGC / ${esc(g.fotografo)}</div>` : ''}
 ${sport}<div class="titolo">${virgolette}${righe}</div>${finale}${freccia}
+${rimando(g.storia)}
 </body></html>`;
 }
 
@@ -180,6 +197,23 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       let corpo = parseFloat(getComputedStyle(t).fontSize);
       const larga = () => Math.max(...righe.map((r) => { r.style.display = 'inline-block'; const w = r.offsetWidth; r.style.display = ''; return w; }));
       while (righe.length && larga() > 980 && corpo > 60) t.style.fontSize = `${(corpo -= 4)}px`;
+    });
+    // nomi lunghi negli elenchi: si rimpiccioliscono finché stanno nella colonna, così i numeri restano in fila
+    await p.evaluate(() => {
+      for (const b of document.querySelectorAll('.riga b')) {
+        let px = parseFloat(getComputedStyle(b).fontSize);
+        while (b.scrollWidth > b.clientWidth + 1 && px > 26) b.style.fontSize = `${(px -= 2)}px`;
+      }
+    });
+    // il campo da calcio occupa solo lo spazio libero sotto i contenuti; se ne resta poco, non compare
+    await p.evaluate(() => {
+      const c = document.querySelector('.campo');
+      const t = document.querySelector('.testa');
+      if (!c || !t) return;
+      const fondo = t.getBoundingClientRect().bottom + 30;
+      const alto = document.body.clientHeight - fondo;
+      if (alto < 240) c.remove();
+      else c.style.height = `${Math.min(alto, 760)}px`;
     });
     const uscita = path.join(RADICE, 'public/social', `${path.basename(file, '.md')}.png`);
     await p.screenshot({ path: uscita, clip: { x: 0, y: 0, width: 1080, height: data.storia ? 1920 : 1350 } });
