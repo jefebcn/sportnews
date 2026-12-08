@@ -142,6 +142,10 @@ ed esce in `public/social/<nome>.png`. Una volta online ha un indirizzo pubblico
 - Le citazioni sono parole vere, con chi le ha dette e dove.
 - Su Buffer i post del piano settimanale approvato si programmano direttamente (Andrea, 06/12). Il piano Buffer gratuito tiene al massimo 10 post programmati: quando si liberano posti si programmano i successivi. Quello che è fuori dal piano approvato si crea come bozza e lo decide la redazione.
 
+### Articoli in uscita (per Buffer)
+
+Sul sito escono almeno 2 articoli al giorno, programmati con la data futura (Alex, 08/12). L'elenco di quelli in uscita da oggi ai prossimi 7 giorni è in `social/in-uscita.md`: ora, titolo, sommario, link, foto con credito (o copertina dello sport) e fonti. Lo scrive `node scripts/in-uscita.mjs` e la routine quotidiana lo aggiorna ogni mattina dopo aver programmato gli articoli: non si modifica a mano. Chi prepara i post su Buffer parte da lì; un articolo è online solo dall'ora indicata.
+
 ### Ritmo
 
 Due post al giorno, alle 12:00 e alle 18:00, e una storia al giorno: alle 20:00 nei giorni normali, alle 9:30 se annuncia un evento del giorno stesso, a fine partita nei giorni di gara (Andrea, 07/12). Con il piano gratuito di Buffer (10 programmati) si coprono circa tre giorni alla volta.
