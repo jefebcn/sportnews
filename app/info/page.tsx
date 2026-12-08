@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { SITO } from '@/lib/sito';
 
-export const metadata: Metadata = { title: 'Info', description: 'Chi siamo, chi pubblica, correzioni, note legali, privacy e crediti foto di Titan Pulse.', alternates: { canonical: '/info' } };
+export const metadata: Metadata = { title: 'Info', description: 'Chi siamo, contatti, chi pubblica, correzioni, note legali, privacy e crediti foto di Titan Pulse.', alternates: { canonical: '/info' } };
 
 function Blocco({ id, titolo, children }: { id: string; titolo: string; children: React.ReactNode }) {
   return (
@@ -76,6 +76,13 @@ export default function Info() {
           </p>
         </Blocco>
 
+        <Blocco id="contatti" titolo="Contatti">
+          <p>
+            Hai una notizia, un risultato da segnalare o una foto di una partita? Per la redazione, per le rettifiche e per le
+            richieste sulla privacy scrivi a <a href={`mailto:${SITO.email}`}>{SITO.email}</a>.
+          </p>
+        </Blocco>
+
         <Blocco id="correzioni" titolo="Correzioni">
           <p>
             Se un articolo contiene un errore, lo correggiamo nel testo e lo diciamo in fondo all&apos;articolo, con la data
@@ -100,7 +107,7 @@ export default function Info() {
             <li><strong>Direttore:</strong> {SITO.direttore}</li>
             <li><strong>Vicedirettore:</strong> {SITO.vicedirettore}</li>
             <li><strong>Redazione:</strong> {SITO.sede}</li>
-            <li><strong>Privacy e rettifiche:</strong> <a href={`mailto:${SITO.email}`}>{SITO.email}</a></li>
+            <li><strong>Email:</strong> <a href={`mailto:${SITO.email}`}>{SITO.email}</a></li>
           </ul>
           <p>
             Come piccola testata solo online, senza contributi pubblici, non è tenuta alla registrazione presso il tribunale

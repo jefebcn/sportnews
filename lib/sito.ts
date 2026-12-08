@@ -4,8 +4,8 @@ export const SITO = {
   editore: 'Mediterranean Digital LTD',
   direttore: 'Alex Conti',
   vicedirettore: 'Andrea Forcellini',
-  /** recapito per privacy e richieste di rettifica (non è il contatto della redazione) */
-  email: 'support@fantatitano.site',
+  /** l'email della redazione: segnalazioni, rettifiche e privacy (Alex, 08/12; quando sarà pronta redazione@titanpulse.site si cambia qui) */
+  email: 'redazione.titanpulse@gmail.com',
   sede: 'Cerasolo (Rimini), Italia',
   descrizione: 'Notizie, risultati, classifiche e rubriche dello sport di San Marino: campionato del Titano, futsal e altri sport.',
   url: (

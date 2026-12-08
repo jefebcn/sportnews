@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { MENU } from '@/lib/sport';
+import { SITO } from '@/lib/sito';
 import { PreferenzeCookie } from './AvvisoCookie';
 
 export function PiePagina() {
@@ -11,6 +12,9 @@ export function PiePagina() {
           <Image src="/brand/logo-scuro.webp" alt="Titan Pulse" width={480} height={151} className="h-12 w-auto" />
           <p className="mt-4 max-w-sm text-sm leading-relaxed">
             Notizie, risultati e classifiche dello sport di San Marino. Risultati e statistiche dai referti ufficiali.
+          </p>
+          <p className="mt-3 text-sm">
+            <a href={`mailto:${SITO.email}`} className="text-white/80 hover:text-brand">{SITO.email}</a>
           </p>
         </div>
 
@@ -31,6 +35,7 @@ export function PiePagina() {
           <p className="titolo text-lg text-white">La testata</p>
           <ul className="mt-3 space-y-2 text-sm">
             <li><Link href="/info#chi-siamo" className="text-white/80 no-underline hover:text-brand">Chi siamo</Link></li>
+            <li><Link href="/info#contatti" className="text-white/80 no-underline hover:text-brand">Contatti</Link></li>
             <li><Link href="/info#chi-pubblica" className="text-white/80 no-underline hover:text-brand">Chi pubblica</Link></li>
             <li><Link href="/info#correzioni" className="text-white/80 no-underline hover:text-brand">Correzioni</Link></li>
             <li><Link href="/info#note-legali" className="text-white/80 no-underline hover:text-brand">Note legali</Link></li>
