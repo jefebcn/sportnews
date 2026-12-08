@@ -1,6 +1,6 @@
 # Articoli in uscita su titanpulse.site
 
-Aggiornato il martedì 8 dicembre alle 08:54 (ora di Roma) da `node scripts/in-uscita.mjs`. Non si modifica a mano.
+Aggiornato il martedì 8 dicembre alle 09:00 (ora di Roma) da `node scripts/in-uscita.mjs`. Non si modifica a mano.
 
 Per i post su Buffer: un articolo è online solo dall'ora indicata. Foto e crediti seguono le regole di REDAZIONE.md; senza foto si usa la copertina dello sport.
 
@@ -96,7 +96,7 @@ Il corridore della XDS Astana, residente sul Titano dal 2025, è stato terzo nel
 
 ## Giovedì 10 dicembre
 
-### 09:00 · Basket, il Basket 2000 San Marino riceve l'ultima in classifica
+### 09:00 · Basket 2000 San Marino, venerdì al Multieventi arriva l'ultima in classifica
 
 Venerdì alle 21:30 al Multieventi arriva lo Sporting Club Cattolica, ancora senza vittorie dopo nove giornate. Il Basket 2000, quinto con 10 punti, in casa ha vinto tre partite su quattro.
 
