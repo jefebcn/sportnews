@@ -12,7 +12,7 @@ export function EtichettaSport({ sport, chiaro = false, link = false }: { sport:
     </>
   );
   if (!link) return <span className={classi}>{contenuto}</span>;
-  const href = sport === 'calcio' || sport === 'futsal' ? `/${sport}` : '/altri-sport';
+  const href = sport === 'calcio' || sport === 'futsal' ? `/${sport}` : `/altri-sport/${sport}`;
   return (
     <Link href={href} className={`${classi} no-underline hover:underline`}>
       {contenuto}

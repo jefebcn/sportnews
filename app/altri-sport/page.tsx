@@ -16,7 +16,7 @@ export default function AltriSport() {
           <p className="mt-2 max-w-2xl text-sm text-white/70">Basket, ciclismo, motori, tennis e le altre discipline di San Marino.</p>
           <div className="mt-4 flex flex-wrap gap-4">
             {ALTRI_SPORT.map((s) => (
-              <EtichettaSport key={s} sport={s} chiaro />
+              <EtichettaSport key={s} sport={s} chiaro link />
             ))}
           </div>
         </div>

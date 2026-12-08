@@ -11,12 +11,18 @@ export const SPORT = {
   pallavolo: { nome: 'Pallavolo', colore: '#F4A261' },
   baseball: { nome: 'Baseball', colore: '#8D6E63' },
   tiro: { nome: 'Tiro', colore: '#6C7A89' },
+  hyrox: { nome: 'Hyrox', colore: '#FF5D8F' },
   altro: { nome: 'Sport', colore: '#B8C2D6' },
 } as const;
 
 export type Sport = keyof typeof SPORT;
 export const ELENCO_SPORT = Object.keys(SPORT) as Sport[];
-export const ALTRI_SPORT: Sport[] = ['basket', 'ciclismo', 'motori', 'tennis', 'nuoto', 'atletica', 'pallavolo', 'baseball', 'tiro', 'altro'];
+/** Due righe per la pagina di ogni sport in /altri-sport/<sport>. */
+export const DESCRIZIONE_SPORT: Partial<Record<Sport, string>> = {
+  basket: 'Il Basket 2000 San Marino nella Divisione Regionale 2 dell\'Emilia-Romagna e le altre squadre del Titano.',
+  hyrox: 'Le gare di fitness racing HYROX: 8 chilometri di corsa alternati a 8 prove di forza. Risultati degli atleti di San Marino dalle classifiche ufficiali.',
+};
+export const ALTRI_SPORT: Sport[] = ['basket', 'ciclismo', 'motori', 'tennis', 'nuoto', 'atletica', 'pallavolo', 'baseball', 'tiro', 'hyrox', 'altro'];
 
 export const MENU = [
   { href: '/calcio', nome: 'Calcio' },

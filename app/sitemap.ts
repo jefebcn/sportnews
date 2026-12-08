@@ -4,6 +4,7 @@ import { articoli } from '@/lib/contenuti/articoli';
 import { datiDi } from '@/lib/dati';
 import { hrefPartita, hrefSquadra } from '@/lib/indirizzi';
 import { SITO } from '@/lib/sito';
+import { ALTRI_SPORT } from '@/lib/sport';
 
 export const revalidate = 3600;
 
@@ -26,6 +27,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const fisse = ['', '/notizie', '/calcio', '/calcio/classifica', '/calcio/calendario', '/futsal', '/futsal/classifica', '/futsal/calendario', '/altri-sport', '/rubriche', '/live', '/info'];
   return [
     ...fisse.map((p) => ({ url: `${SITO.url}${p}`, changeFrequency: 'daily' as const })),
+    ...ALTRI_SPORT.map((s) => ({ url: `${SITO.url}/altri-sport/${s}`, changeFrequency: 'daily' as const })),
     ...RUBRICHE.map((r) => ({ url: `${SITO.url}/rubriche/${r.slug}`, changeFrequency: 'weekly' as const })),
     ...articoli().map((a) => ({ url: `${SITO.url}/notizie/${a.slug}`, lastModified: a.correzioni.at(-1)?.data ?? a.data })),
     ...(await pagineSport('calcio')),
