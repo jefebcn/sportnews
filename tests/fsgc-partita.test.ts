@@ -73,6 +73,8 @@ describe('pagina partita della federazione', () => {
     expect(s.cronaca[1]).toEqual({ genere: 'eventi', minuto: "90'", casa: [{ tipo: 'Cambio', giocatore: 'S. Boateng', esce: 'E. Costa' }], ospite: [] });
     expect(s.cronaca[2]).toMatchObject({ casa: [{ tipo: 'Assist', giocatore: 'A. Bua' }, { tipo: 'Gol', giocatore: 'K. Zonzini' }] });
     expect(s.cronaca[3]).toMatchObject({ casa: [], ospite: [{ tipo: 'Ammonizione', giocatore: 'L. Braschi' }] });
+    // lo slug del link della federazione distingue i giocatori con lo stesso nome abbreviato
+    expect(s.cronaca[2]).toMatchObject({ casa: [{ slug: 'x' }, { slug: 'x' }] });
   });
 
   it('legge arbitri, formazioni e statistiche', () => {

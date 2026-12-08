@@ -1,5 +1,5 @@
 import type { Giocatore, RigaCronaca } from '@/lib/dati/fsgc-partita';
-import { lineeDa, segniDa, testoSu, type Segni } from '@/lib/dati/schieramento';
+import { lineeDa, segniDa, segnoDi, testoSu, type Segni } from '@/lib/dati/schieramento';
 import { nomeSquadra } from './Squadra';
 import { FANTATITANO_URL } from '@/lib/sport';
 
@@ -82,7 +82,7 @@ function Riga({ giocatori, colore, segni }: { giocatori: GiocatoreCampo[]; color
   return (
     <ul className="flex items-start justify-around gap-0.5 px-1">
       {giocatori.map((g, i) => (
-        <Pedina key={`${g.nome}-${i}`} g={g} colore={colore} segni={segni.get(g.nome)} />
+        <Pedina key={`${g.nome}-${i}`} g={g} colore={colore} segni={segnoDi(segni, g)} />
       ))}
     </ul>
   );
@@ -114,7 +114,7 @@ function MetaOrizzontale({ titolari, l, cronaca, lato }: { titolari: GiocatoreCa
       {ordine.map((c, i) => (
         <ul key={i} className="flex flex-col items-center justify-around py-4">
           {c.map((g, j) => (
-            <Pedina key={`${g.nome}-${j}`} g={g} colore={l.colore} segni={segni.get(g.nome)} larghezza="w-[92px]" />
+            <Pedina key={`${g.nome}-${j}`} g={g} colore={l.colore} segni={segnoDi(segni, g)} larghezza="w-[92px]" />
           ))}
         </ul>
       ))}

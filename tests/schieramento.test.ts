@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Giocatore, RigaCronaca } from '@/lib/dati/fsgc-partita';
-import { lineeDa, moduloVicino, segniDa, testoSu } from '@/lib/dati/schieramento';
+import { lineeDa, moduloVicino, segniDa, segnoDi, testoSu } from '@/lib/dati/schieramento';
 
 const g = (nome: string, ruolo: string | null): Giocatore => ({ numero: null, nome, ruolo, capitano: false, slug: null });
 const squadra = (d: number, c: number, a: number) => [
@@ -66,6 +66,18 @@ describe('segni dalla cronaca', () => {
     const ospite = segniDa(c, 'ospite');
     expect(ospite.get('D. Due')).toMatchObject({ giallo: true });
     expect(ospite.get('E. Ospite')).toMatchObject({ autogol: 1 }); // autogol scritto dalla parte di chi ne beneficia
+  });
+  it('distingue due giocatori con lo stesso nome abbreviato (i fratelli Garcia Rufer)', () => {
+    const fratelli: RigaCronaca[] = [
+      { genere: 'eventi', minuto: "31'", casa: [{ tipo: 'Gol', giocatore: 'A. Garcia Rufer', slug: 'garcia-rufer-azael' }], ospite: [] },
+      { genere: 'eventi', minuto: "24'", casa: [{ tipo: 'Gol', giocatore: 'A. Garcia Rufer', slug: 'garcia-rufer-augusto' }], ospite: [] },
+      { genere: 'eventi', minuto: "79'", casa: [{ tipo: 'Cambio', giocatore: 'B. Entra', slug: 'entra-b', esce: 'A. Garcia Rufer', esceSlug: 'garcia-rufer-augusto' }], ospite: [] },
+    ];
+    const s = segniDa(fratelli, 'casa');
+    expect(segnoDi(s, { nome: 'A. Garcia Rufer', slug: 'garcia-rufer-augusto' })).toMatchObject({ gol: 1, uscito: "79'" });
+    expect(segnoDi(s, { nome: 'A. Garcia Rufer', slug: 'garcia-rufer-azael' })).toMatchObject({ gol: 1, uscito: null });
+    // senza slug si torna al nome, come prima
+    expect(segnoDi(segniDa(c, 'casa'), { nome: 'A. Esce', slug: null })).toMatchObject({ gol: 1 });
   });
   it('sceglie il testo leggibile sul colore', () => {
     expect(testoSu('#FBE032')).toBe('#0a1430');

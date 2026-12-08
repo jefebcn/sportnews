@@ -119,6 +119,8 @@ const vuoto = (): Segni => ({ gol: 0, autogol: 0, giallo: false, rosso: false, u
 
 /**
  * Gol, cartellini e cambi di ogni giocatore di una squadra, dalla cronaca.
+ * La chiave è lo slug della federazione se c'è (due giocatori possono avere lo stesso nome abbreviato),
+ * altrimenti il nome: si legge con `segnoDi`.
  * La cronaca mette l'autogol dalla parte della squadra che ne beneficia: il giocatore è dell'altra.
  */
 export function segniDa(cronaca: RigaCronaca[], lato: Lato): Map<string, Segni> {
@@ -130,16 +132,20 @@ export function segniDa(cronaca: RigaCronaca[], lato: Lato): Map<string, Segni> 
     for (const v of r[lato]) {
       const t = v.tipo.toLowerCase();
       if (t === 'cambio') {
-        if (v.esce) di(v.esce).uscito = r.minuto;
-        di(v.giocatore).entrato = r.minuto;
-      } else if (t === 'ammonizione') di(v.giocatore).giallo = true;
-      else if (t.startsWith('espuls') || t.includes('doppia')) di(v.giocatore).rosso = true;
-      else if (t.startsWith('gol')) di(v.giocatore).gol++;
+        if (v.esce) di(v.esceSlug ?? v.esce).uscito = r.minuto;
+        di(v.slug ?? v.giocatore).entrato = r.minuto;
+      } else if (t === 'ammonizione') di(v.slug ?? v.giocatore).giallo = true;
+      else if (t.startsWith('espuls') || t.includes('doppia')) di(v.slug ?? v.giocatore).rosso = true;
+      else if (t.startsWith('gol')) di(v.slug ?? v.giocatore).gol++;
     }
-    for (const v of r[altro]) if (v.tipo.toLowerCase() === 'autogol') di(v.giocatore).autogol++;
+    for (const v of r[altro]) if (v.tipo.toLowerCase() === 'autogol') di(v.slug ?? v.giocatore).autogol++;
   }
   return out;
 }
+
+/** I segni di un giocatore in formazione: per slug se la federazione lo dà, altrimenti per nome. */
+export const segnoDi = (segni: Map<string, Segni>, g: { nome: string; slug: string | null }) =>
+  (g.slug ? segni.get(g.slug) : undefined) ?? segni.get(g.nome);
 
 /** testo bianco o blu notte, il più leggibile sul colore della squadra */
 export function testoSu(colore: string): string {

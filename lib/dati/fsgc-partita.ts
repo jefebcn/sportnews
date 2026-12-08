@@ -11,7 +11,11 @@ import { testo } from './fsgc-lettura';
 export type Lato = 'casa' | 'ospite';
 export type StatoScheda = 'live' | 'finita' | 'programmata' | null;
 
-export type VoceCronaca = { tipo: string; giocatore: string; /** per i cambi: chi esce */ esce?: string };
+/**
+ * `slug`/`esceSlug`: il nome completo dal link della federazione, per distinguere due giocatori
+ * con lo stesso nome abbreviato (i fratelli «A. Garcia Rufer» della Folgore).
+ */
+export type VoceCronaca = { tipo: string; giocatore: string; slug?: string; /** per i cambi: chi esce */ esce?: string; esceSlug?: string };
 export type RigaCronaca =
   | { genere: 'fase'; testo: string; minuto: string | null }
   | { genere: 'eventi'; minuto: string | null; casa: VoceCronaca[]; ospite: VoceCronaca[] };
@@ -54,18 +58,28 @@ const minutoDa = (s: string): string | null => {
   return /^\d{1,3}'(\+\d{1,2}'?)?$/.test(t) ? t.replace(/'$/, "'") : null;
 };
 
+/** «olivieri-alberto» dagli attributi di un link a /giocatore/<slug>/<id>, se c'è */
+const slugDa = (attributi: string) => attributi.match(/\/giocatore\/([a-z0-9-]+)\/\d+/i)?.[1]?.toLowerCase();
+/** toglie i campi slug vuoti, così le voci senza link restano come prima */
+const conSlug = (v: VoceCronaca): VoceCronaca => {
+  if (!v.slug) delete v.slug;
+  if (!v.esceSlug) delete v.esceSlug;
+  if (v.esce === undefined) delete v.esce;
+  return v;
+};
+
 /** le voci (Gol, Assist, Ammonizione, Entra/Esce…) di una cella della cronaca */
 function vociCella(cella: string): VoceCronaca[] {
   const out: VoceCronaca[] = [];
   // un cambio: «Entra <a>X</a> … Esce <a>Y</a>»
-  for (const m of cella.matchAll(/>\s*Entra\s*<\/span>[\s\S]*?<a\b[^>]*>([\s\S]*?)<\/a>[\s\S]*?Esce\s*<\/span>[\s\S]*?<a\b[^>]*>([\s\S]*?)<\/a>/gi)) {
-    out.push({ tipo: 'Cambio', giocatore: testo(m[1]), esce: testo(m[2]) });
+  for (const m of cella.matchAll(/>\s*Entra\s*<\/span>[\s\S]*?<a\b([^>]*)>([\s\S]*?)<\/a>[\s\S]*?Esce\s*<\/span>[\s\S]*?<a\b([^>]*)>([\s\S]*?)<\/a>/gi)) {
+    out.push(conSlug({ tipo: 'Cambio', giocatore: testo(m[2]), slug: slugDa(m[1]), esce: testo(m[4]), esceSlug: slugDa(m[3]) }));
   }
   const senzaCambi = cella.replace(/>\s*Entra\s*<\/span>[\s\S]*?Esce\s*<\/span>[\s\S]*?<\/a>/gi, '>');
-  for (const m of senzaCambi.matchAll(/<span class="fw-bold">([^<]{2,30})<\/span>[\s\S]*?<a\b[^>]*>([\s\S]*?)<\/a>/gi)) {
+  for (const m of senzaCambi.matchAll(/<span class="fw-bold">([^<]{2,30})<\/span>[\s\S]*?<a\b([^>]*)>([\s\S]*?)<\/a>/gi)) {
     const tipo = testo(m[1]);
-    const giocatore = testo(m[2]);
-    if (tipo && giocatore) out.push({ tipo, giocatore });
+    const giocatore = testo(m[3]);
+    if (tipo && giocatore) out.push(conSlug({ tipo, giocatore, slug: slugDa(m[2]) }));
   }
   return out;
 }
