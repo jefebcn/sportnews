@@ -142,3 +142,9 @@
   .punto-live, .punto-live::after, .punteggio-gol, .scritta-live { animation: none; }
   .punteggio-gol { color: var(--color-lime); }
 }
+
+/* Il battito nell'intestazione (components/Battito.tsx): con «riduci movimento» resta la linea ferma, senza puntino */
+@media (prefers-reduced-motion: reduce) {
+  .battito .battito-scia { stroke-dashoffset: 0 !important; opacity: 1 !important; }
+  .battito .battito-punto { display: none; }
+}
