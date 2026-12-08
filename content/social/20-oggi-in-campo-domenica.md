@@ -14,4 +14,5 @@ La capolista Folgore gioca a Domagnano contro il San Giovanni; il Tre Penne, imb
 Risultati in diretta sul sito, link in bio.
 
 Orari e campi dal calendario FSGC.
+Foto di sfondo: dejankrsmanovic / Wikimedia Commons, CC BY 2.0
 #TitanPulse #CampionatoDelTitano #SanMarino

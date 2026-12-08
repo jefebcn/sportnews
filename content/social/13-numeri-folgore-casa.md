@@ -13,4 +13,5 @@ I numeri del Titano: 1
 In trasferta la capolista ha vinto quattro partite su cinque, con 12 gol fatti e 6 subiti. Tutti i numeri sono nella pagina della squadra su titan-pulse-inky.vercel.app.
 
 Dai referti ufficiali.
+Foto di sfondo: W.carter / Wikimedia Commons, CC0
 #TitanPulse #CampionatoDelTitano #SanMarino #INumeriDelTitano #Folgore

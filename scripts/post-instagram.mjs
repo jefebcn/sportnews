@@ -44,6 +44,28 @@ const campo = () => `<svg class="campo" preserveAspectRatio="xMidYMax slice" sty
 <path d="M40 700A20 20 0 0 0 60 720"/><path d="M1020 720A20 20 0 0 0 1040 700"/><path d="M500 720V738H580V720"/>
 </svg>`;
 
+/**
+ * Le foto di sfondo di calcio e futsal (Andrea 08/12), da Wikimedia Commons con licenza libera:
+ * public/sfondi/<nome>.jpg, autore e licenza in public/sfondi/crediti.json. Si usano sotto un velo scuro
+ * nelle grafiche con dati senza foto né copertina; il credito va sulla grafica e nella didascalia.
+ * «sfondo: calcio-linee» ne sceglie una, «sfondo: false» torna al campo disegnato; senza, si sceglie
+ * dal nome del file, così i post vicini non hanno tutti la stessa.
+ */
+export const SFONDI = JSON.parse(fs.readFileSync(path.join(RADICE, 'public/sfondi/crediti.json'), 'utf8'));
+export function sfondoDi(g) {
+  if (g.sfondo === false || g.copertina || g.foto) return null;
+  if (g.sfondo) {
+    if (!SFONDI[g.sfondo]) throw new Error(`sfondo sconosciuto: ${g.sfondo}`);
+    return g.sfondo;
+  }
+  const adatti = Object.keys(SFONDI).filter((n) => SFONDI[n].sport === g.sport);
+  if (!adatti.length) return null;
+  const somma = [...String(g._nome ?? '')].reduce((t, c) => (t * 31 + c.charCodeAt(0)) >>> 0, 7);
+  return adatti[somma % adatti.length];
+}
+/** «Foto di sfondo: Autore / Wikimedia Commons, licenza» */
+export const creditoSfondo = (n) => `Foto di sfondo: ${SFONDI[n].autore} / Wikimedia Commons, ${SFONDI[n].licenza}`;
+
 /** larghezza e altezza di un JPEG o PNG, senza dipendenze */
 export function misure(file) {
   const b = fs.readFileSync(file);
@@ -65,6 +87,7 @@ export function misure(file) {
 export function scheda(g) {
   const H = g.storia ? 1920 : 1350;
   const alto = g.storia ? 330 : 190;
+  const sf = sfondoDi(g);
   const sport = g.sport && SPORT[g.sport] ? `<div class="sport"><i style="background:${SPORT[g.sport]}"></i>${esc(g.sport)}</div>` : '';
   // l'asterisco colora d'azzurro quello che segue, anche a metà riga («12ª *giornata»)
   const titolo = (g.titolo ?? []).map((r) => {
@@ -115,9 +138,12 @@ body::after{content:'';position:absolute;left:0;right:0;bottom:0;height:10px;bac
 .sottonumero{text-align:center;font:500 40px/1.35 M;color:rgba(255,255,255,.9)}
 .nota{margin-top:${g.numero ? 120 : 44}px;font:500 28px/1.35 M;color:rgba(255,255,255,.8);text-align:center}
 .freccia{position:absolute;right:52px;bottom:40px;color:${AZZURRO};font:700 96px/1 M}
+.sf{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.velo{position:absolute;left:0;top:0;width:100%;height:100%;z-index:0;background:linear-gradient(rgba(10,20,48,.9),rgba(10,20,48,.8) 40%,rgba(10,20,48,.68))}
+.credsf{position:absolute;right:16px;bottom:${g.storia ? 260 : 90}px;writing-mode:vertical-rl;transform:rotate(180deg);font:500 17px M;color:rgba(255,255,255,.6);z-index:5}
 .cop{position:absolute;left:0;bottom:-70px;width:1080px;-webkit-mask-image:linear-gradient(transparent 18%,#000 55%);mask-image:linear-gradient(transparent 18%,#000 55%)}
 </style></head><body>
-${g.copertina ? `<img class="cop" src="${dato(pubblico(`copertine/${g.copertina}.jpg`))}">` : g.sport === 'calcio' || g.sport === 'futsal' ? campo() : ''}
+${g.copertina ? `<img class="cop" src="${dato(pubblico(`copertine/${g.copertina}.jpg`))}">` : sf ? `<img class="sf" src="${dato(pubblico(`sfondi/${sf}.jpg`))}"><div class="velo"></div><div class="credsf">${esc(creditoSfondo(sf))}</div>` : g.sport === 'calcio' || g.sport === 'futsal' ? campo() : ''}
 <img class="logo" src="${dato(pubblico('brand/logo-scuro.webp'))}">${sport}
 <div class="testa">${g.occhiello ? `<div class="occhiello">${esc(g.occhiello)}</div>` : ''}<div class="tit">${titolo}</div>${corpo}${g.nota ? `<div class="nota">${esc(g.nota)}</div>` : ''}</div>${g.carosello ? '<div class="freccia">⟶</div>' : ''}
 ${rimando(g.storia)}
@@ -188,6 +214,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const p = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
   for (const file of process.argv.slice(2)) {
     const { data } = matter(fs.readFileSync(file, 'utf8'));
+    data._nome = path.basename(file, '.md');
     await p.setContent(pagina(data), { waitUntil: 'load' });
     await p.evaluate(() => document.fonts.ready);
     // il titolo resta su una riga per voce: se una riga è troppo larga, il corpo scende
@@ -217,7 +244,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     });
     const uscita = path.join(RADICE, 'public/social', `${path.basename(file, '.md')}.png`);
     await p.screenshot({ path: uscita, clip: { x: 0, y: 0, width: 1080, height: data.storia ? 1920 : 1350 } });
-    console.log(`${path.relative(RADICE, uscita)}`);
+    const sf = (data.elenco || data.tabella || data.info || data.numero) && sfondoDi(data);
+    console.log(`${path.relative(RADICE, uscita)}${sf ? `  (didascalia: «${creditoSfondo(sf)}»)` : ''}`);
   }
   await browser.close();
 }

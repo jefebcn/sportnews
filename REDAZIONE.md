@@ -153,3 +153,5 @@ Due post al giorno, alle 12:00 e alle 18:00, e una storia al giorno: alle 20:00 
 ### Senza foto
 
 Quando non c'è una foto dell'argomento, si usa la copertina illustrata dello sport (`public/copertine/<sport>.jpg`), sul sito e su Instagram («copertina: atletica» nel post). Il castello è `altro`, per gli argomenti senza uno sport preciso (Andrea, 07/12).
+
+Nelle grafiche di calcio e futsal con dati (risultati, classifiche, numeri) senza foto né copertina, lo sfondo è una foto di un campo, sotto un velo scuro: `public/sfondi/`, 4 di calcio e 2 di futsal, da Wikimedia Commons con licenza libera (autore e licenza in `public/sfondi/crediti.json`). Lo script sceglie da solo e stampa il credito «Foto di sfondo: Autore / Wikimedia Commons, licenza», che va anche nella didascalia; «sfondo: calcio-linee» ne sceglie una, «sfondo: false» torna al campo disegnato. Mai foto prese da Pinterest o da altri siti (Andrea, 08/12).

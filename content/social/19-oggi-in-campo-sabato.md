@@ -15,4 +15,5 @@ La Virtus, seconda, va a Domagnano contro il Pennarossa di Mema; La Fiorita, imb
 Risultati in diretta sul sito, link in bio.
 
 Orari e campi dal calendario FSGC.
+Foto di sfondo: W.carter / Wikimedia Commons, CC0
 #TitanPulse #CampionatoDelTitano #SanMarino

@@ -18,4 +18,5 @@ La capolista ha 31 punti, quattro più della Virtus. A cinque punti ci sono La F
 Nella 13ª giornata la Virtus gioca sabato a Domagnano con il Pennarossa, la Folgore domenica con il San Giovanni.
 
 Ordine e punti della classifica ufficiale della federazione.
+Foto di sfondo: dejankrsmanovic / Wikimedia Commons, CC BY 2.0
 #TitanPulse #CampionatoDelTitano #SanMarino #Classifica

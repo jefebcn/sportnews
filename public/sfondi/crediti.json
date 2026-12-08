@@ -1,0 +1,8 @@
+{
+  "calcio-linee": { "sport": "calcio", "autore": "dejankrsmanovic", "licenza": "CC BY 2.0", "link": "https://commons.wikimedia.org/wiki/File:Football_field_lines.jpg" },
+  "calcio-campo": { "sport": "calcio", "autore": "W.carter", "licenza": "CC0", "link": "https://commons.wikimedia.org/wiki/File:Soccer_field_at_Brastad_arena_6.jpg" },
+  "calcio-bandierina": { "sport": "calcio", "autore": "W.carter", "licenza": "CC0", "link": "https://commons.wikimedia.org/wiki/File:Corner_flag_at_Brastad_arena.jpg" },
+  "calcio-pallone": { "sport": "calcio", "autore": "Peter Glaser", "licenza": "CC0", "link": "https://commons.wikimedia.org/wiki/File:Adidas_soccer_ball_on_a_grass_pitch_(Unsplash).jpg" },
+  "futsal-porta": { "sport": "futsal", "autore": "Laborinquen", "licenza": "CC0", "link": "https://commons.wikimedia.org/wiki/File:Pista_de_f%C3%BAtbol_sala_del_barrio_Santa_Isabel_en_San_Vicentel_del_Raspeig.jpg" },
+  "futsal-palazzetto": { "sport": "futsal", "autore": "Hariboneagle927", "licenza": "CC0", "link": "https://commons.wikimedia.org/wiki/File:Philsports_arena_futsal_configuration.jpg" }
+}

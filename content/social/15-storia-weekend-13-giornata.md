@@ -17,3 +17,4 @@ elenco:
 nota: "Orari e campi dal calendario FSGC"
 ---
 Il weekend del Titano, 13ª giornata. Orari e campi dal calendario FSGC.
+Foto di sfondo: Peter Glaser / Wikimedia Commons, CC0

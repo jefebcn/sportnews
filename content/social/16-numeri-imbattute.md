@@ -14,4 +14,5 @@ La capolista Folgore ha perso una sola partita, proprio contro La Fiorita: 3-1 a
 Nel weekend La Fiorita gioca sabato a Montecchio con il Cailungo, il Tre Penne domenica con la Libertas.
 
 Dai referti ufficiali.
+Foto di sfondo: W.carter / Wikimedia Commons, CC0
 #TitanPulse #CampionatoDelTitano #SanMarino #INumeriDelTitano #LaFiorita #TrePenne
