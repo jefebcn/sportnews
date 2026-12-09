@@ -1,6 +1,6 @@
 # Articoli in uscita su titanpulse.site
 
-Aggiornato il mercoledì 9 dicembre alle 08:29 (ora di Roma) da `node scripts/in-uscita.mjs`. Non si modifica a mano.
+Aggiornato il mercoledì 9 dicembre alle 10:19 (ora di Roma) da `node scripts/in-uscita.mjs`. Non si modifica a mano.
 
 Per i post su Buffer: un articolo è online solo dall'ora indicata. Foto e crediti seguono le regole di REDAZIONE.md; senza foto si usa la copertina dello sport.
 
@@ -80,6 +80,16 @@ Venerdì alle 21:30 al Multieventi arriva lo Sporting Club Cattolica, ancora sen
 - Foto: nessuna, copertina https://titanpulse.site/copertine/basket.jpg
 - Fonte: Federazione Italiana Pallacanestro, risultati Emilia-Romagna, Divisione Regionale 2 girone F (https://fip.it/risultati/?group=campionati-regionali&regione_codice=EM&comitato_codice=REM&sesso=M&codice_campionato=PM&codice_fase=1&codice_girone=85838&codice_ar=1&giornata=10)
 
+### 11:00 · Bowling, Thomas De Marini vince la Coppa Italia Eccellenza con la King Torino
+
+È il primo giocatore di San Marino a conquistare il titolo italiano a squadre. In finale la King Torino batte il Bowling Oltremare 789 a 752.
+
+- Link: https://titanpulse.site/notizie/bowling-de-marini-coppa-italia
+- Sport: altro
+- Foto: nessuna, copertina https://titanpulse.site/copertine/altro.jpg
+- Fonte: San Marino RTV (https://www.sanmarinortv.sm/sport/sport-sammarinese-c16/bowling-thomas-de-marini-e-campione-italiano-a-squadre-a299551)
+- Fonte: Tuttosport (la finale della Coppa Italia) (https://www.tuttosport.com/news/piemonte-news/2026/12/06-153108368/l_asd_king_torino_trionfa_in_coppa_italia)
+
 ### 13:00 · Baseball, il San Marino prepara il 2027 con un catcher spagnolo e un lanciatore mancino
 
 In tre settimane il club ha annunciato Marc Rodriguez, Javier Fandiño e tre giovani nati nel 2009. Il nuovo roster prende forma in vista della preparazione.
@@ -90,6 +100,24 @@ In tre settimane il club ha annunciato Marc Rodriguez, Javier Fandiño e tre gio
 - Fonte: San Marino RTV (comunicato del San Marino Baseball su Rodriguez) (https://www.sanmarinortv.sm/sport/sport-sammarinese-c16/san-marino-baseball-arriva-lo-spagnolo-marc-rodriguez-a298662)
 - Fonte: San Marino RTV (comunicato del San Marino Baseball su Fandiño) (https://www.sanmarinortv.sm/sport/sport-sammarinese-c16/javier-fandino-al-san-marino-baseball-a299138)
 - Fonte: San Marino RTV (tre giovani nel roster) (https://www.sanmarinortv.sm/sport/sport-sammarinese-c16/tre-giovani-per-il-roster-del-san-marino-baseball-a299011)
+
+### 15:00 · Biliardo, Maurizio Gobbi campione 2026 di cinque birilli
+
+In finale batte Gianrico Biordi, al termine di un campionato con 24 iscritti giocato dal 16 novembre al 3 dicembre. È l'ultima tappa dell'anno per il ranking federale.
+
+- Link: https://titanpulse.site/notizie/biliardo-gobbi-cinque-birilli
+- Sport: altro
+- Foto: nessuna, copertina https://titanpulse.site/copertine/altro.jpg
+- Fonte: San Marino RTV (https://www.sanmarinortv.sm/sport/sport-sammarinese-c16/cinque-birilli-maurizio-gobbi-e-campione-sammarinese-2026-a299526)
+
+### 17:00 · Pesistica, Davide Muccioli vicecampione italiano Under 13 a Lignano
+
+Alle finali nazionali FIPE, categoria +65 kg, tre argenti tra strappo, slancio e totale e un bronzo nella classifica Under 15. Nello strappo migliora il personale di 3 kg.
+
+- Link: https://titanpulse.site/notizie/pesistica-muccioli-under-13
+- Sport: altro
+- Foto: nessuna, copertina https://titanpulse.site/copertine/altro.jpg
+- Fonte: San Marino RTV (comunicato della Polisportiva San Marino Pesi) (https://www.sanmarinortv.sm/sport/comunicati-sport-c22/davide-muccioli-protagonista-alle-finali-nazionali-fipe-under-13-15-quattro-medaglie-per-la-polisportiva-san-marino-pesi-a299238)
 
 ## Venerdì 11 dicembre
 
