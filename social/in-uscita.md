@@ -1,6 +1,6 @@
 # Articoli in uscita su titanpulse.site
 
-Aggiornato il mercoledì 9 dicembre alle 07:20 (ora di Roma) da `node scripts/in-uscita.mjs`. Non si modifica a mano.
+Aggiornato il mercoledì 9 dicembre alle 08:23 (ora di Roma) da `node scripts/in-uscita.mjs`. Non si modifica a mano.
 
 Per i post su Buffer: un articolo è online solo dall'ora indicata. Foto e crediti seguono le regole di REDAZIONE.md; senza foto si usa la copertina dello sport.
 
@@ -14,6 +14,16 @@ Dopo La Fiorita-Tre Fiori 2-1 i due allenatori leggono la stessa partita in due 
 - Sport: calcio · rubrica faccia-a-faccia
 - Foto: https://titanpulse.site/foto/2026/lafiorita-gioia.jpg · © FSGC / Montanari
 - Fonte: San Marino RTV (https://www.sanmarinortv.sm/sport/calcio-sammarinese-c15/la-fiorita-tre-fiori-selva-prova-di-maturita-girolomoni-loro-bravi-a-sfruttare-le-occasioni-a299517)
+
+### 11:00 · Futsal, La Fiorita ferma il Tre Penne e resta imbattuta, il Faetano rimonta il Cailungo
+
+Nella 13ª giornata la capolista chiude la serie di sette vittorie del Tre Penne. Pennarossa e Murata vincono 5-0 e 5-1 e restano a quattro punti, il Tre Fiori passa 4-3 a casa della Virtus.
+
+- Link: https://titanpulse.site/notizie/futsal-tredicesima-risultati
+- Sport: futsal
+- Foto: https://titanpulse.site/foto/2026/futsal-faetano-cailungo.jpg · © FSGC / Ronconi
+- Fonte: FSGC, calendario e referti del futsal (https://www.fsgc.sm/it/campionato/campionato-sammarinese-di-futsal/4)
+- Fonte: FSGC (https://www.fsgc.sm/it/notizia/futsal-il-faetano-irrompe-nella-met-alta-della-classifica/2526)
 
 ### 13:00 · Ciclismo, Alessandro Romele chiude l'anno a San Marino e guarda alla Milano-Sanremo
 
