@@ -38,5 +38,9 @@ describe('controlli di redazione', () => {
     expect(avvisi({ slug: 'a', sport: 'calcio', corpo: testo(100), fonti: [] })[0]).toMatch(/corto/);
     expect(avvisi({ slug: 'a', sport: 'calcio', corpo: testo(400), fonti: [] })[0]).toMatch(/lungo/);
     expect(avvisi({ slug: 'a', sport: 'basket', corpo: testo(200), fonti: [], foto: { fotografo: 'X', ritrae: 'ambiente' } })).toHaveLength(1);
+    expect(avvisi({ slug: 'a', sport: 'basket', corpo: testo(200), fonti: [], foto: { fotografo: 'X', ritrae: 'ambiente', fonte: 'FSGC' } })).toHaveLength(1);
+    expect(avvisi({ slug: 'a', sport: 'ciclismo', corpo: testo(200), fonti: [], foto: { fotografo: 'X', ritrae: 'ambiente', fonte: 'Wikimedia Commons' } })).toEqual([]);
+    expect(avvisi({ slug: 'a', sport: 'ciclismo', corpo: testo(200) + ' <Foto file="/a.jpg" fotografo="X" fonte="Wikimedia Commons" />', fonti: [] })).toEqual([]);
+    expect(avvisi({ slug: 'a', sport: 'ciclismo', corpo: testo(200) + ' <Foto file="/a.jpg" fotografo="X" />', fonti: [] })).toHaveLength(1);
   });
 });
