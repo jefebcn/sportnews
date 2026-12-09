@@ -3,7 +3,7 @@
 Portale di notizie sportive su San Marino, testata indipendente. Non si scrive «progetto della famiglia FantaTitano» (Alex, 06/12); il box «Gioca su FantaTitano» resta. Proprietario: Alex Conti. Scrivi e rispondi in italiano. Dettagli in `README.md`; come si lavora in redazione (rami, foto, fonti, bozze automatiche) in `REDAZIONE.md`.
 
 ## Regole (le stesse di FantaTitano)
-- Si scrive «campionato del Titano» e «referti ufficiali». Mai «Campionato Sammarinese», «sammarinese», «Coppa Titano», «referto FSGC». Il controllo è in `scripts/controlla-testi.mjs` e gira prima di ogni build.
+- Si scrive «campionato del Titano» e «referti ufficiali». Mai «Campionato Sammarinese», «sammarinese», «Coppa Titano», «referto FSGC». La coppa si chiama solo «Coppa» (Alex, 09/12). Il controllo è in `scripts/controlla-testi.mjs` e gira prima di ogni build.
 - Ogni foto porta il credito «© FSGC / Nome fotografo» (foto libere di Commons: «Foto: Nome / Wikimedia Commons, licenza», con il link). Se un'immagine nomina un giocatore, la foto è davvero di lui; altrimenti foto di squadra o nessuna foto.
 - Stemmi e loghi di terzi solo con permesso: finché non arriva, nome e colore della squadra.
 - Non inventare dati. Niente inviti a commentare o taggare.

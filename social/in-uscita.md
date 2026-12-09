@@ -1,6 +1,6 @@
 # Articoli in uscita su titanpulse.site
 
-Aggiornato il mercoledì 9 dicembre alle 08:23 (ora di Roma) da `node scripts/in-uscita.mjs`. Non si modifica a mano.
+Aggiornato il mercoledì 9 dicembre alle 08:29 (ora di Roma) da `node scripts/in-uscita.mjs`. Non si modifica a mano.
 
 Per i post su Buffer: un articolo è online solo dall'ora indicata. Foto e crediti seguono le regole di REDAZIONE.md; senza foto si usa la copertina dello sport.
 
@@ -34,6 +34,16 @@ Il corridore della XDS Astana, residente sul Titano dal 2025, è stato terzo nel
 - Foto: https://titanpulse.site/foto/2026/romele-mondiali-2023.jpg · Foto: Cs-wolves / Wikimedia Commons, CC BY-SA 4.0 (https://commons.wikimedia.org/wiki/File:Alessandro_Romele_-_2023_UCI_Road_World_Championships_(Men%27s_under-23_road_race).jpg)
 - Fonte: La Vuelta, classifiche ufficiali 2026 (https://www.lavuelta.es/en/rankings/stage-21)
 - Fonte: San Marino RTV (https://www.sanmarinortv.sm/sport/sport-sammarinese-c16/romele-felice-del-mio-percorso-fin-qui-il-sogno-per-il-2027-e-la-milano-sanremo-a299465)
+
+### 14:00 · Coppa, stasera i quarti di ritorno, Virtus-Folgore a Dogana e il Domagnano riparte dall'1-0
+
+Mercoledì sera si decidono tre semifinaliste. La Virtus difende l'1-0 dell'andata contro la Folgore, il Tre Penne il 2-1 sul Pennarossa, Cosmos-La Fiorita riparte da 0-0. A Domagnano si finisce l'andata interrotta per la nebbia.
+
+- Link: https://titanpulse.site/notizie/coppa-quarti-ritorno
+- Sport: calcio
+- Foto: https://titanpulse.site/foto/2026/coppa-quarti-mischia.jpg · © FSGC / Caminiti
+- Fonte: FSGC, programma dei quarti (https://www.fsgc.sm/it/notizia/coppa-titano-domagnano-tre-fiori-in-tre-atti-domani-le-prime-tre-semifinaliste/2527)
+- Fonte: FSGC, quarti di andata (https://www.fsgc.sm/it/notizia/coppa-titano-piscitella-affonda-la-folgore-tre-penne-di-misura/2498)
 
 ### 15:30 · Tennis, due settimane ad Antalya per Silvia Alletti, un tabellone principale e un'occasione sfumata
 
