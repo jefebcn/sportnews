@@ -2,6 +2,7 @@
 formato: partite
 storia: true
 sport: calcio
+sfondo: calcio-pallone
 occhiello: Campionato del Titano · 13ª giornata
 titolo: ["Il weekend *del Titano"]
 corpo: 150

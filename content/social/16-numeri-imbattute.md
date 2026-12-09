@@ -1,6 +1,7 @@
 ---
 formato: numeri
 sport: calcio
+sfondo: calcio-campo
 occhiello: I numeri del Titano
 titolo: ["Sconfitte in *12 partite"]
 corpo: 110

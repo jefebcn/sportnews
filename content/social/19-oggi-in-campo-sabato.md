@@ -1,6 +1,7 @@
 ---
 formato: partite
 sport: calcio
+sfondo: calcio-bandierina
 occhiello: Sabato 12 dicembre · 13ª giornata
 titolo: ["Oggi *in campo"]
 elenco:
