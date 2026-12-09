@@ -1,6 +1,6 @@
 # Articoli in uscita su titanpulse.site
 
-Aggiornato il mercoledì 9 dicembre alle 10:14 (ora di Roma) da `node scripts/in-uscita.mjs`. Non si modifica a mano.
+Aggiornato il mercoledì 9 dicembre alle 10:19 (ora di Roma) da `node scripts/in-uscita.mjs`. Non si modifica a mano.
 
 Per i post su Buffer: un articolo è online solo dall'ora indicata. Foto e crediti seguono le regole di REDAZIONE.md; senza foto si usa la copertina dello sport.
 
@@ -100,6 +100,15 @@ In tre settimane il club ha annunciato Marc Rodriguez, Javier Fandiño e tre gio
 - Fonte: San Marino RTV (comunicato del San Marino Baseball su Rodriguez) (https://www.sanmarinortv.sm/sport/sport-sammarinese-c16/san-marino-baseball-arriva-lo-spagnolo-marc-rodriguez-a298662)
 - Fonte: San Marino RTV (comunicato del San Marino Baseball su Fandiño) (https://www.sanmarinortv.sm/sport/sport-sammarinese-c16/javier-fandino-al-san-marino-baseball-a299138)
 - Fonte: San Marino RTV (tre giovani nel roster) (https://www.sanmarinortv.sm/sport/sport-sammarinese-c16/tre-giovani-per-il-roster-del-san-marino-baseball-a299011)
+
+### 15:00 · Biliardo, Maurizio Gobbi campione 2026 di cinque birilli
+
+In finale batte Gianrico Biordi, al termine di un campionato con 24 iscritti giocato dal 16 novembre al 3 dicembre. È l'ultima tappa dell'anno per il ranking federale.
+
+- Link: https://titanpulse.site/notizie/biliardo-gobbi-cinque-birilli
+- Sport: altro
+- Foto: nessuna, copertina https://titanpulse.site/copertine/altro.jpg
+- Fonte: San Marino RTV (https://www.sanmarinortv.sm/sport/sport-sammarinese-c16/cinque-birilli-maurizio-gobbi-e-campione-sammarinese-2026-a299526)
 
 ### 17:00 · Pesistica, Davide Muccioli vicecampione italiano Under 13 a Lignano
 
