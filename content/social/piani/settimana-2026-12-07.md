@@ -26,7 +26,7 @@ I dati (risultati, marcatori, orari) vengono dai referti ufficiali e dal calenda
 | Mer 9 | 11:00 | storia | Stasera la Nazionale di futsal: San Marino-Ungheria alle 20.15, Multieventi Sport Domus (21) · programmato (anticipata: la partita è alle 20.15) |
 | Mer 9 | 19:30 | storia | Stasera la Coppa: quarti di ritorno alle 20.45 (22) · programmato |
 | Gio 10 | 12:00 | post | La classifica marcatori del campionato del Titano (14) · programmato |
-| Gio 10 | 18:00 | post, carosello | Pulse Futsal: risultati e classifica della 13ª giornata del futsal (dopo Folgore-Fiorentino di martedì) |
+| Gio 10 | 18:00 | post | Pulse Futsal: risultati della 13ª giornata del futsal (23); classifica FSGC non ancora aggiornata · programmato |
 | Gio 10 | 20:00 | storia | Il weekend del Titano: orari e campi della 13ª giornata (15) · programmato |
 | Ven 11 | 12:00 | post | I numeri del Titano: 0 sconfitte per La Fiorita e Tre Penne (16) · programmato |
 | Ven 11 | 18:00 | post | Chi insegue la Folgore: le prime sei della classifica ufficiale (17) · programmato |
