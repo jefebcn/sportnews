@@ -1,77 +1,8 @@
 # Articoli in uscita su titanpulse.site
 
-Aggiornato il martedì 8 dicembre alle 17:44 (ora di Roma) da `node scripts/in-uscita.mjs`. Non si modifica a mano.
+Aggiornato il mercoledì 9 dicembre alle 07:20 (ora di Roma) da `node scripts/in-uscita.mjs`. Non si modifica a mano.
 
 Per i post su Buffer: un articolo è online solo dall'ora indicata. Foto e crediti seguono le regole di REDAZIONE.md; senza foto si usa la copertina dello sport.
-
-## Martedì 8 dicembre
-
-### 00:45 · La Folgore ne fa quattro al Cosmos e va a +4, La Fiorita aggancia il Tre Fiori
-
-Nella domenica della 12ª giornata la Folgore batte 4-0 il Cosmos e allunga in testa. La Virtus si ferma sul 2-2 con il Murata, La Fiorita vince 2-1 contro il Tre Fiori.
-
-- Link: https://titanpulse.site/notizie/dodicesima-giornata-domenica
-- Sport: calcio
-- Foto: https://titanpulse.site/foto/2026/folgore-sahud-garcia-rufer.jpg · © FSGC / Montanari
-- Fonte: FSGC (https://www.fsgc.sm/it/notizia/campionato-poker-della-folgore-che-allunga-sulle-inseguitrici-colpo-la-fiorita/2525)
-
-### 00:50 · Euro 2028, San Marino nel girone I con Turchia, Slovacchia, Azerbaigian e Belgio o Germania
-
-Il sorteggio di Belfast mette la Nazionale nel girone I. Si comincia il 26 marzo 2027 in Azerbaigian, la prima in casa è con la Turchia tre giorni dopo.
-
-- Link: https://titanpulse.site/notizie/euro-2028-girone-san-marino
-- Sport: calcio
-- Foto: nessuna, copertina https://titanpulse.site/copertine/calcio.jpg
-- Fonte: FSGC (https://www.fsgc.sm/it/notizia/euro-2028-una-tra-belgio-e-germania-per-la-nazionale-di-san-marino/2524)
-- Fonte: San Marino RTV (https://www.sanmarinortv.sm/sport/calcio-sammarinese-c15/euro-2028-il-calendario-di-san-marino-nelle-qualificazioni-si-parte-con-azerbaijan-e-turchia-a299541)
-
-### 00:55 · Taekwondo, Giovagnoli vince il quarto all'EU GP Final e poi si fa male in semifinale
-
-Alessandro Giovagnoli batte 2-0 il portoghese Barroso, poi si infortuna al braccio sinistro nel primo round della semifinale e si ritira. Sei medaglie per i più giovani a Meldola.
-
-- Link: https://titanpulse.site/notizie/taekwondo-giovagnoli-sarajevo
-- Sport: altro
-- Foto: nessuna, copertina https://titanpulse.site/copertine/altro.jpg
-- Fonte: San Marino RTV (comunicato della FESAT, federazione taekwondo di San Marino) (https://www.sanmarinortv.sm/sport/comunicati-sport-c22/eu-gp-final-2026-bosnia-herzegovina-e-10-05-07-12-2026-giovagnoli-vince-un-incontro-e-poi-si-infortuna-a299558)
-- Fonte: San Marino RTV (comunicato della FESAT, federazione taekwondo di San Marino) (https://www.sanmarinortv.sm/sport/comunicati-sport-c22/6-giovanissimi-bianco-azzurri-all-interregionale-emilia-romagna-meldola-05-06-12-2026-a299561)
-
-### 01:00 · Hyrox, Andrea Gorini vince la categoria 25-29 a Milano ed è sesto assoluto
-
-Nella tappa di Milano del circuito HYROX Andrea Gorini chiude in 59:19, primo tra gli uomini dai 25 ai 29 anni e sesto nella classifica generale. Con lui altri atleti di San Marino.
-
-- Link: https://titanpulse.site/notizie/hyrox-milano-gorini
-- Sport: hyrox
-- Foto: nessuna, copertina https://titanpulse.site/copertine/hyrox.jpg
-- Fonte: HYROX, risultati ufficiali (Milano 2026) (https://results.hyrox.com/season-9/?pid=list&event_main_group=2026%20Milan&event=H_MXP26_OVERALL)
-- Fonte: San Marino RTV (https://www.sanmarinortv.sm/sport/sport-sammarinese-c16/hyrox-a-milano-sventola-la-bandiera-di-san-marino-con-andrea-gorini-a299502)
-
-### 01:00 · Ginnastica ritmica, seconda a Bergamo ma retrocessa in Serie C
-
-La squadra di San Marino chiude l'ultima tappa di Serie B al secondo posto con 94,600 punti. Nei playout si ferma a 91,000 e scende in Serie C.
-
-- Link: https://titanpulse.site/notizie/ritmica-serie-c
-- Sport: altro
-- Foto: nessuna, copertina https://titanpulse.site/copertine/altro.jpg
-- Fonte: San Marino RTV (https://www.sanmarinortv.sm/sport/sport-sammarinese-c16/ginnastica-ritmica-a-bergamo-non-basta-il-secondo-posto-nell-ultima-di-campionato-san-marino-retrocessa-a299525)
-- Fonte: San Marino RTV (https://www.sanmarinortv.sm/sport/sport-sammarinese-c16/ritmica-l-argento-di-bergamo-non-basta-san-marino-scende-in-serie-c-a299547)
-
-### 09:00 · I Numeri del Titano, 34 gol nella 12ª giornata e otto dopo l'85'
-
-Mai così tanti gol in una giornata in questa stagione. Mema passa da solo in testa ai marcatori, La Fiorita e Tre Penne sono ancora imbattute, la Folgore non subisce gol da tre partite.
-
-- Link: https://titanpulse.site/notizie/numeri-dodicesima-giornata
-- Sport: calcio · rubrica numeri
-- Foto: https://titanpulse.site/foto/2026/pennarossa-mema.jpg · © FSGC / Onofri
-
-### 13:00 · Nuoto, Giacomo Casadei ai Mondiali di Pechino migliora il record nazionale dei 200 rana
-
-Ai Mondiali in vasca corta Casadei nuota i 200 rana in 2:11.42, mezzo secondo meno del suo primato del 2024. Nei 100 rana era stato 48° su 76.
-
-- Link: https://titanpulse.site/notizie/nuoto-casadei-record-200-rana
-- Sport: nuoto
-- Foto: nessuna, copertina https://titanpulse.site/copertine/nuoto.jpg
-- Fonte: World Aquatics, risultati ufficiali (Mondiali in vasca corta, Pechino 2026) (https://www.worldaquatics.com/competitions/5052)
-- Fonte: San Marino RTV (https://www.sanmarinortv.sm/sport/sport-sammarinese-c16/nuovo-record-sammarinese-per-giacomo-casadei-nei-200-metri-rana-a299427)
 
 ## Mercoledì 9 dicembre
 
@@ -93,6 +24,19 @@ Il corridore della XDS Astana, residente sul Titano dal 2025, è stato terzo nel
 - Foto: https://titanpulse.site/foto/2026/romele-mondiali-2023.jpg · Foto: Cs-wolves / Wikimedia Commons, CC BY-SA 4.0 (https://commons.wikimedia.org/wiki/File:Alessandro_Romele_-_2023_UCI_Road_World_Championships_(Men%27s_under-23_road_race).jpg)
 - Fonte: La Vuelta, classifiche ufficiali 2026 (https://www.lavuelta.es/en/rankings/stage-21)
 - Fonte: San Marino RTV (https://www.sanmarinortv.sm/sport/sport-sammarinese-c16/romele-felice-del-mio-percorso-fin-qui-il-sogno-per-il-2027-e-la-milano-sanremo-a299465)
+
+### 15:30 · Tennis, due settimane ad Antalya per Silvia Alletti, un tabellone principale e un'occasione sfumata
+
+Nel primo W15 supera le qualificazioni, battendo anche la prima testa di serie. Nel secondo vince due partite senza perdere un set, poi si ferma all'ultimo turno 7-6 6-4.
+
+- Link: https://titanpulse.site/notizie/tennis-alletti-antalya
+- Sport: tennis
+- Foto: nessuna, copertina https://titanpulse.site/copertine/tennis.jpg
+- Fonte: San Marino RTV (comunicato della Federazione tennis di San Marino, qualificazioni del primo torneo) (https://www.sanmarinortv.sm/sport/comunicati-sport-c22/silvia-alletti-supera-la-testa-di-serie-numero-1-e-si-gioca-l-accesso-al-main-draw-ad-antalya-a299239)
+- Fonte: San Marino RTV (l'accesso al tabellone principale) (https://www.sanmarinortv.sm/sport/sport-sammarinese-c16/silvia-alletti-nel-main-draw-ad-antalya-weekend-di-successi-per-il-settore-giovanile-a299317)
+- Fonte: San Marino RTV (comunicato della Federazione tennis di San Marino, primo turno) (https://www.sanmarinortv.sm/sport/comunicati-sport-c22/f-s-t-alletti-sconfitta-al-primo-turno-ad-antalya-a299374)
+- Fonte: San Marino RTV (comunicato della Federazione tennis di San Marino, secondo torneo) (https://www.sanmarinortv.sm/sport/comunicati-sport-c22/silvia-alletti-punta-al-bis-ad-antalya-domani-si-giochera-l-accesso-al-main-draw-a299550)
+- Fonte: San Marino RTV (comunicato della Federazione tennis di San Marino, ultimo turno) (https://www.sanmarinortv.sm/sport/comunicati-sport-c22/w15-di-antalya-silvia-alletti-si-ferma-ad-un-passo-dal-main-draw-a299587)
 
 ### 18:00 · Apnea, Daniele Mazza vince due ori ai Mondiali parasport di Lignano Sabbiadoro
 
@@ -149,16 +93,15 @@ Undicesima con 9 punti nel girone E della Serie B maschile, la squadra di San Ma
 
 ## Sabato 12 dicembre
 
-### 09:00 · Canicross, Paola Carinato e Chiara Capezzone campionesse italiane con il Team San Marino
+### 09:00 · Canicross, due titoli italiani e una domenica di vittorie per il Team San Marino
 
-A Beroide, nel Campionato Italiano Dryland valido anche per la Coppa del Mondo, Carinato vince lo scooter con Ragnar e Capezzone il canicross con Calliope. Poi la vittoria nel kart a sei cani.
+A Beroide Paola Carinato vince lo scooter e Chiara Capezzone il canicross. Il 6 dicembre a Milano Marittima arrivano altri ori, anche nel parasport, e a Maserada Capezzone vince il kart a otto cani.
 
 - Link: https://titanpulse.site/notizie/canicross-titoli-italiani-beroide
 - Sport: altro
 - Foto: nessuna, copertina https://titanpulse.site/copertine/altro.jpg
 - Fonte: San Marino RTV (comunicato del Team Canicross San Marino sui titoli italiani) (https://www.sanmarinortv.sm/sport/comunicati-sport-c22/canicross-il-team-canicross-san-marino-vince-due-titoli-italiani-al-campionato-italiano-fidasc-a299282)
-- Fonte: San Marino RTV (comunicato del Team Canicross San Marino sulla tappa in Franciacorta) (https://www.sanmarinortv.sm/sport/comunicati-sport-c22/canicross-esordio-con-i-fiocchi-per-il-team-canicross-san-marino-a297793)
-- Fonte: GiornaleSM (le gare di Milano Marittima e Maserada) (https://giornalesm.com/san-marino-canicross-successi-sammarinesi-a-milano-marittima-e-maserada/)
+- Fonte: San Marino RTV (comunicato del Team Canicross San Marino su Milano Marittima e Maserada) (https://www.sanmarinortv.sm/sport/comunicati-sport-c22/canicross-san-marino-canicross-con-furore-alla-50-dog-romagna-race-e-a-maserada-a299575)
 
 ### 13:00 · Atletica, Alessandra Gasparelli è l'atleta dell'anno. E sulla strada arrivano un record e un esordio in maratona
 
