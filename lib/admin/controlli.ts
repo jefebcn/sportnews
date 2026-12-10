@@ -13,6 +13,8 @@ export type DatiControllo = {
 
 const CON_FOTO = new Set(['calcio', 'futsal']);
 const COMMONS = 'Wikimedia Commons';
+/** fuori da calcio e futsal: Commons, o le foto della federazione roller (permesso scritto, 9/12) */
+const LIBERE_ALTRI_SPORT = new Set([COMMONS, 'FSRS']);
 export const PAROLE_MIN = 150;
 export const PAROLE_MAX = 350;
 
@@ -31,11 +33,11 @@ export function avvisi(a: DatiControllo): string[] {
   const parole = contaParole(a.corpo);
   if (parole < PAROLE_MIN) esito.push(`corto: ${parole} parole (minimo ${PAROLE_MIN})`);
   if (parole > PAROLE_MAX) esito.push(`lungo: ${parole} parole (massimo ${PAROLE_MAX})`);
-  // Calcio e futsal: foto FSGC. Gli altri sport: solo foto di Wikimedia Commons con licenza libera
-  // (Alex, 06/12); licenza e link li controlla già lo schema degli articoli.
+  // Calcio e futsal: foto FSGC. Gli altri sport: foto di Wikimedia Commons con licenza libera
+  // (Alex, 06/12) o della federazione roller (FSRS, 9/12); licenza e link li controlla già lo schema.
   const altroSport = a.sport && !CON_FOTO.has(a.sport);
-  if (altroSport && a.foto && a.foto.fonte !== COMMONS) esito.push('foto non di Wikimedia Commons in un articolo che non è di calcio o futsal');
-  const fotoNelTesto = (a.corpo.match(/<Foto\b[^>]*>/g) ?? []).filter((t) => !t.includes(`fonte="${COMMONS}"`)).length;
-  if (altroSport && fotoNelTesto > 0) esito.push('foto nel testo non di Wikimedia Commons in un articolo che non è di calcio o futsal');
+  if (altroSport && a.foto && !LIBERE_ALTRI_SPORT.has(a.foto.fonte ?? '')) esito.push('foto non di Wikimedia Commons o FSRS in un articolo che non è di calcio o futsal');
+  const fotoNelTesto = (a.corpo.match(/<Foto\b[^>]*>/g) ?? []).filter((t) => ![...LIBERE_ALTRI_SPORT].some((f) => t.includes(`fonte="${f}"`))).length;
+  if (altroSport && fotoNelTesto > 0) esito.push('foto nel testo non di Wikimedia Commons o FSRS in un articolo che non è di calcio o futsal');
   return esito;
 }
