@@ -1,6 +1,6 @@
 # Articoli in uscita su titanpulse.site
 
-Aggiornato il giovedì 10 dicembre alle 10:02 (ora di Roma) da `node scripts/in-uscita.mjs`. Non si modifica a mano.
+Aggiornato il giovedì 10 dicembre alle 10:03 (ora di Roma) da `node scripts/in-uscita.mjs`. Non si modifica a mano.
 
 Per i post su Buffer: un articolo è online solo dall'ora indicata. Foto e crediti seguono le regole di REDAZIONE.md; senza foto si usa la copertina dello sport.
 
@@ -120,6 +120,7 @@ Nel paddock di Abu Dhabi i segretari di Stato Rossano Fabbri e Alessandro Bevito
 - Link: https://titanpulse.site/notizie/toto-wolff-ordine-sant-agata
 - Sport: motori
 - Foto: nessuna, copertina https://titanpulse.site/copertine/motori.jpg
+- Fonte: San Marino RTV (il post su Facebook del segretario di Stato Rossano Fabbri) (https://www.sanmarinortv.sm/news/attualita-c4/toto-wolff-pronto-ad-avviare-collaborazioni-con-san-marino-a299535)
 - Fonte: GiornaleSM (https://giornalesm.com/san-marino-toto-wolff-insignito-dellonorificenza-di-santagata-apre-a-progetti-sul-titano/)
 
 ## Sabato 12 dicembre
