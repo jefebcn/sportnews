@@ -1,6 +1,6 @@
 # Articoli in uscita su titanpulse.site
 
-Aggiornato il giovedì 10 dicembre alle 09:25 (ora di Roma) da `node scripts/in-uscita.mjs`. Non si modifica a mano.
+Aggiornato il giovedì 10 dicembre alle 09:32 (ora di Roma) da `node scripts/in-uscita.mjs`. Non si modifica a mano.
 
 Per i post su Buffer: un articolo è online solo dall'ora indicata. Foto e crediti seguono le regole di REDAZIONE.md; senza foto si usa la copertina dello sport.
 
@@ -79,7 +79,7 @@ Nell'amichevole di Serravalle i magiari, tra le prime sedici d'Europa, chiudono 
 
 - Link: https://titanpulse.site/notizie/futsal-nazionale-ungheria
 - Sport: futsal
-- Foto: nessuna, copertina https://titanpulse.site/copertine/futsal.jpg
+- Foto: https://titanpulse.site/foto/2026/futsal-nazionale-ungheria.jpg · © FSGC / Montanari
 - Fonte: FSGC (https://www.fsgc.sm/it/notizia/futsal-lungheria-bussa-otto-volte-san-marino-vicino-al-gol-con-verri-e-zafferani/2530)
 - Fonte: San Marino RTV (https://www.sanmarinortv.sm/sport/calcio-sammarinese-c15/netta-vittoria-dell-ungheria-su-san-marino-i-magiari-vincono-8-0-a299633)
 
