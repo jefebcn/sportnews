@@ -26,7 +26,7 @@ export function credito(foto) {
   if (!foto?.file) return null;
   return foto.fonte === 'Wikimedia Commons'
     ? `Foto: ${foto.fotografo} / Wikimedia Commons, ${foto.licenza} (${foto.link})`
-    : `© FSGC / ${foto.fotografo}`;
+    : `© ${foto.fonte === 'FSRS' ? 'FSRS' : 'FSGC'} / ${foto.fotografo}`;
 }
 
 /**

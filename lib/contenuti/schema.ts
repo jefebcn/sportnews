@@ -12,10 +12,10 @@ export const schemaFoto = z
   .object({
     /** percorso in public/ (es. /foto/2026/folgore-murata.jpg) o URL https */
     file: z.string().regex(/^(\/|https:\/\/)/, 'la foto va in public/ (inizia con /) o è un URL https'),
-    /** obbligatorio: diventa «© FSGC / Nome fotografo» (o «Foto: Nome / Wikimedia Commons, licenza») */
+    /** obbligatorio: diventa «© FSGC / Nome fotografo» («© FSRS / Nome fotografo» per il roller, «Foto: Nome / Wikimedia Commons, licenza» per Commons) */
     fotografo: z.string().min(3, 'manca il nome del fotografo'),
-    /** da dove viene: FSGC (predefinito) o una foto con licenza libera da Wikimedia Commons (scripts/foto-commons.mjs) */
-    fonte: z.enum(['FSGC', 'Wikimedia Commons']).default('FSGC'),
+    /** da dove viene: FSGC (predefinito), FSRS (roller, permesso scritto del 9/12) o una foto con licenza libera da Wikimedia Commons (scripts/foto-commons.mjs) */
+    fonte: z.enum(['FSGC', 'FSRS', 'Wikimedia Commons']).default('FSGC'),
     /** solo per Commons: la licenza esatta (CC0, CC BY 4.0, CC BY-SA 3.0, …) e la pagina della foto */
     licenza: z.string().regex(/^(CC0|Pubblico dominio|CC BY(-SA)? \d\.\d)$/, 'licenza: CC0, Pubblico dominio, CC BY x.x o CC BY-SA x.x').optional(),
     link: z.string().url().startsWith('https://commons.wikimedia.org/').optional(),
