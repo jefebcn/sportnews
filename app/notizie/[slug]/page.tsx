@@ -45,8 +45,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 /** Nel testo MDX le immagini vanno con il componente Foto, che obbliga al credito. */
 const componenti = {
-  Foto: (p: { file: string; fotografo: string; alt: string; didascalia?: string; ritrae?: string; centro?: number; fonte?: string; licenza?: string; link?: string }) => {
-    const fonte = p.fonte === 'Wikimedia Commons' || p.fonte === 'FSRS' ? p.fonte : 'FSGC';
+  Foto: (p: { file: string; fotografo?: string; alt: string; didascalia?: string; ritrae?: string; centro?: number; fonte?: string; licenza?: string; link?: string }) => {
+    const fonte = p.fonte === 'Wikimedia Commons' || p.fonte === 'FSRS' || p.fonte === 'FAMS' ? p.fonte : 'FSGC';
+    if ((fonte === 'FSGC' || fonte === 'Wikimedia Commons') && !p.fotografo) throw new Error('<Foto> vuole fotografo="…" (facoltativo solo per fonte="FSRS" o "FAMS")');
     if (fonte === 'Wikimedia Commons' && (!p.licenza || !p.link)) {
       throw new Error('<Foto fonte="Wikimedia Commons"> vuole anche licenza="…" e link="https://commons.wikimedia.org/…"');
     }
@@ -140,9 +141,13 @@ export default async function PaginaArticolo({ params }: Props) {
               <p className="mt-8 text-sm text-grigio">
                 {a.fonti.length > 1 ? 'Fonti: ' : 'Fonte: '}
                 {a.fonti.map((f, i) => (
-                  <span key={f.url}>
+                  <span key={f.url ?? f.nome}>
                     {i ? ', ' : ''}
-                    <a href={f.url} target="_blank" rel="noopener" className="font-semibold text-profondo underline-offset-2 hover:underline">{f.nome}</a>
+                    {f.url ? (
+                      <a href={f.url} target="_blank" rel="noopener" className="font-semibold text-profondo underline-offset-2 hover:underline">{f.nome}</a>
+                    ) : (
+                      <span className="font-semibold text-notte">{f.nome}</span>
+                    )}
                   </span>
                 ))}
               </p>

@@ -1,9 +1,15 @@
 import Image from 'next/image';
 import type { Foto } from '@/lib/contenuti/schema';
 
-/** Ogni foto porta il credito: «© FSGC / Nome fotografo» («© FSRS / …» per il roller), o per le foto libere «Foto: Nome / Wikimedia Commons, CC BY-SA 3.0». */
-export const credito = (f: Pick<Foto, 'fotografo' | 'fonte' | 'licenza'>) =>
-  f.fonte === 'Wikimedia Commons' ? `Foto: ${f.fotografo} / Wikimedia Commons, ${f.licenza}` : `© ${f.fonte === 'FSRS' ? 'FSRS' : 'FSGC'} / ${f.fotografo}`;
+/**
+ * Ogni foto porta il credito: «© FSGC / Nome fotografo»; per le foto dei comunicati delle federazioni «© FSRS» o
+ * «© FAMS» (con « / Nome» se c'è il fotografo); per le foto libere «Foto: Nome / Wikimedia Commons, CC BY-SA 3.0».
+ */
+export const credito = (f: Pick<Foto, 'fotografo' | 'fonte' | 'licenza'>) => {
+  if (f.fonte === 'Wikimedia Commons') return `Foto: ${f.fotografo} / Wikimedia Commons, ${f.licenza}`;
+  const chi = f.fonte === 'FSRS' || f.fonte === 'FAMS' ? f.fonte : 'FSGC';
+  return f.fotografo ? `© ${chi} / ${f.fotografo}` : `© ${chi}`;
+};
 
 export function FotoConCredito({
   foto,

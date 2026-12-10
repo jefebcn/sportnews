@@ -24,9 +24,9 @@ const giornoLungo = (d) => new Intl.DateTimeFormat('it-IT', { timeZone: FUSO, we
 
 export function credito(foto) {
   if (!foto?.file) return null;
-  return foto.fonte === 'Wikimedia Commons'
-    ? `Foto: ${foto.fotografo} / Wikimedia Commons, ${foto.licenza} (${foto.link})`
-    : `© ${foto.fonte === 'FSRS' ? 'FSRS' : 'FSGC'} / ${foto.fotografo}`;
+  if (foto.fonte === 'Wikimedia Commons') return `Foto: ${foto.fotografo} / Wikimedia Commons, ${foto.licenza} (${foto.link})`;
+  const chi = foto.fonte === 'FSRS' || foto.fonte === 'FAMS' ? foto.fonte : 'FSGC';
+  return foto.fotografo ? `© ${chi} / ${foto.fotografo}` : `© ${chi}`;
 }
 
 /**
@@ -66,7 +66,7 @@ export function testoInUscita(elenco, ora = new Date()) {
     righe.push(`- Sport: ${dati.sport ?? 'altro'}${dati.rubrica ? ` · rubrica ${dati.rubrica}` : ''}`);
     const c = credito(dati.foto);
     righe.push(c ? `- Foto: ${SITO}${dati.foto.file} · ${c}` : `- Foto: nessuna, copertina ${SITO}/copertine/${dati.sport ?? 'altro'}.jpg`);
-    for (const f of dati.fonti ?? []) righe.push(`- Fonte: ${f.nome} (${f.url})`);
+    for (const f of dati.fonti ?? []) righe.push(`- Fonte: ${f.nome}${f.url ? ` (${f.url})` : ''}`);
     righe.push('');
   }
   return righe.join('\n');

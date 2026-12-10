@@ -8,14 +8,23 @@ import { RUBRICHE } from '@/content/rubriche';
 
 const slugRubriche = RUBRICHE.map((r) => r.slug) as [string, ...string[]];
 
+/** Per queste foto il nome del fotografo è obbligatorio; per quelle dei comunicati FSRS e FAMS no. */
+const FONTI_CON_FOTOGRAFO: string[] = ['FSGC', 'Wikimedia Commons'];
+
 export const schemaFoto = z
   .object({
     /** percorso in public/ (es. /foto/2026/folgore-murata.jpg) o URL https */
     file: z.string().regex(/^(\/|https:\/\/)/, 'la foto va in public/ (inizia con /) o è un URL https'),
-    /** obbligatorio: diventa «© FSGC / Nome fotografo» («© FSRS / Nome fotografo» per il roller, «Foto: Nome / Wikimedia Commons, licenza» per Commons) */
-    fotografo: z.string().min(3, 'manca il nome del fotografo'),
-    /** da dove viene: FSGC (predefinito), FSRS (roller, permesso scritto del 9/12) o una foto con licenza libera da Wikimedia Commons (scripts/foto-commons.mjs) */
-    fonte: z.enum(['FSGC', 'FSRS', 'Wikimedia Commons']).default('FSGC'),
+    /**
+     * diventa «© FSGC / Nome fotografo» o «Foto: Nome / Wikimedia Commons, licenza»: per queste due è obbligatorio.
+     * Per le foto dei comunicati FSRS e FAMS è facoltativo: senza, il credito è «© FSRS» o «© FAMS».
+     */
+    fotografo: z.string().min(3, 'manca il nome del fotografo').optional(),
+    /**
+     * da dove viene: FSGC (predefinito), le federazioni che ci mandano le foto nei comunicati (FSRS roller, via libera
+     * scritto del 9/12; FAMS automobilismo, decisione di Alex del 10/12) o una foto libera di Wikimedia Commons
+     */
+    fonte: z.enum(['FSGC', 'FSRS', 'FAMS', 'Wikimedia Commons']).default('FSGC'),
     /** solo per Commons: la licenza esatta (CC0, CC BY 4.0, CC BY-SA 3.0, …) e la pagina della foto */
     licenza: z.string().regex(/^(CC0|Pubblico dominio|CC BY(-SA)? \d\.\d)$/, 'licenza: CC0, Pubblico dominio, CC BY x.x o CC BY-SA x.x').optional(),
     link: z.string().url().startsWith('https://commons.wikimedia.org/').optional(),
@@ -27,8 +36,12 @@ export const schemaFoto = z
     centro: z.number().min(0).max(1).optional(),
   })
   .strict()
-  .refine((f) => f.fonte === 'FSGC' || (f.licenza && f.link), {
+  .refine((f) => f.fonte !== 'Wikimedia Commons' || (f.licenza && f.link), {
     message: 'le foto di Wikimedia Commons vogliono licenza e link alla pagina della foto',
+  })
+  .refine((f) => !FONTI_CON_FOTOGRAFO.includes(f.fonte) || f.fotografo, {
+    message: 'manca il nome del fotografo (obbligatorio per le foto FSGC e di Wikimedia Commons)',
+    path: ['fotografo'],
   });
 
 export const schemaArticolo = z
@@ -58,7 +71,8 @@ export const schemaArticolo = z
      * all'articolo. I fatti si verificano sulle fonti ufficiali; il testo è sempre nostro.
      */
     fonti: z
-      .array(z.object({ nome: z.string().min(2), url: z.string().url().startsWith('https://') }).strict())
+      // url facoltativo per i comunicati arrivati per mail (es. «FAMS, comunicato n. 10»), che non hanno una pagina
+      .array(z.object({ nome: z.string().min(2), url: z.string().url().startsWith('https://').optional() }).strict())
       .default([]),
     /** true = non si pubblica */
     bozza: z.boolean().default(false),

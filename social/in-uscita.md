@@ -1,6 +1,6 @@
 # Articoli in uscita su titanpulse.site
 
-Aggiornato il giovedì 10 dicembre alle 10:03 (ora di Roma) da `node scripts/in-uscita.mjs`. Non si modifica a mano.
+Aggiornato il giovedì 10 dicembre alle 11:24 (ora di Roma) da `node scripts/in-uscita.mjs`. Non si modifica a mano.
 
 Per i post su Buffer: un articolo è online solo dall'ora indicata. Foto e crediti seguono le regole di REDAZIONE.md; senza foto si usa la copertina dello sport.
 
@@ -42,6 +42,15 @@ Il Pennarossa vince 4-1 e rimonta il 2-1 dell'andata. La Virtus batte 2-1 la Fol
 - Foto: nessuna, copertina https://titanpulse.site/copertine/altro.jpg
 - Fonte: San Marino RTV (https://www.sanmarinortv.sm/sport/sport-sammarinese-c16/bowling-thomas-de-marini-e-campione-italiano-a-squadre-a299551)
 - Fonte: Tuttosport (la finale della Coppa Italia) (https://www.tuttosport.com/news/piemonte-news/2026/12/06-153108368/l_asd_king_torino_trionfa_in_coppa_italia)
+
+### 12:00 · Rally, Nemo Mazza chiude quarto l'Europeo storici su terra e sale sul podio delle due ruote motrici
+
+Alla prima stagione internazionale il pilota di San Marino, con Mauro Marchiori alle note e la Ford Escort MK2, è terzo tra le due ruote motrici e nella sua categoria. Tre podi assoluti tra Portogallo, Grecia e Italia.
+
+- Link: https://titanpulse.site/notizie/motori-nemo-mazza-europeo-rally-storici
+- Sport: motori
+- Foto: https://titanpulse.site/foto/2026/motori-mazza-fafe.jpg · © FAMS
+- Fonte: FAMS, comunicato stampa n. 10 del 10 dicembre 2026
 
 ### 13:00 · Baseball, il San Marino prepara il 2027 con un catcher spagnolo e un lanciatore mancino
 

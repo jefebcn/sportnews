@@ -18,6 +18,7 @@ describe('elenco dei post in uscita', () => {
   it('scrive il credito giusto e la copertina quando manca la foto', () => {
     expect(credito({ file: '/foto/a.jpg', fotografo: 'Montanari' })).toBe('© FSGC / Montanari');
     expect(credito({ file: '/foto/r.jpg', fotografo: 'Rossi', fonte: 'FSRS' })).toBe('© FSRS / Rossi');
+    expect(credito({ file: '/foto/m.jpg', fonte: 'FAMS' })).toBe('© FAMS');
     expect(credito({ file: '/foto/b.jpg', fotografo: 'Cs-wolves', fonte: 'Wikimedia Commons', licenza: 'CC BY-SA 4.0', link: 'https://commons.wikimedia.org/wiki/File:X.jpg' })).toBe(
       'Foto: Cs-wolves / Wikimedia Commons, CC BY-SA 4.0 (https://commons.wikimedia.org/wiki/File:X.jpg)',
     );
