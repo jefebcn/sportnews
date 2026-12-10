@@ -99,8 +99,8 @@ const dati = {
   classifica: tabella.righe.map((r, i) => ({ pos: i + 1, club: r.club, giocate: r.giocate, punti: r.punti, diff: r.diff, forma: r.forma.join('') })),
   ordineUfficiale: tabella.ufficiale,
   // chi ha segnato o fatto assist in questa giornata: serve per la scritta sotto la foto dei risultati
-  protagonisti: voti
-    .filter((v) => v.gol || v.assist)
+  // nel futsal la federazione non dà le formazioni, quindi niente voti: bastano i gol della cronaca
+  protagonisti: (FUTSAL ? marcatori(diQuesta) : voti.filter((v) => v.gol || v.assist))
     .map((v) => ({ nome: nomeIntero(v.club, v.slug, v.nome), club: v.club, gol: v.gol, assist: v.assist })),
   marcatori: marcatori(tutte)
     .slice(0, 7)
