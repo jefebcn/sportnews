@@ -23,6 +23,8 @@ Guida per chi scrive sul sito, anche da un altro account Claude. Le regole sono 
 
 Nessuno, oltre ad Alex, tocca Vercel, le variabili d'ambiente o le chiavi.
 
+**Apertura della home.** La notizia grande in cima cambia da sola man mano che escono gli articoli: un articolo con `evidenza: true` resta in apertura solo nelle prime 24 ore dall'uscita; poi va in apertura il più recente con la foto, se è uscito nelle ultime 48 ore; altrimenti il più recente in assoluto (regole in `lib/contenuti/evidenza.ts`).
+
 ## Le foto
 
 - Per il calcio e il futsal si usano le foto del catalogo FantaTitano: foto FSGC scelte a mano, con fotografo e soggetto verificati.

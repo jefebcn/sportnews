@@ -46,6 +46,7 @@ export const schemaArticolo = z
     partite: z.array(z.string().regex(/^(calcio|futsal):\d{1,2}:[a-z0-9_]+:[a-z0-9_]+$/)).default([]),
     /** squadre di cui parla l'articolo (id come negli indirizzi, es. folgore): compare nella loro pagina */
     squadre: z.array(z.string().regex(/^[a-z0-9_]+$/, 'scrivi la squadra come negli indirizzi, es. folgore')).default([]),
+    /** in apertura della home per le prime 24 ore dall'uscita (poi decide lib/contenuti/evidenza.ts) */
     evidenza: z.boolean().default(false),
     foto: schemaFoto.optional(),
     /** correzioni dichiarate: compaiono in fondo all'articolo, con la data */
