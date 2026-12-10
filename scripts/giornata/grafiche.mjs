@@ -2,11 +2,12 @@
 /**
  * Le grafiche di fine giornata del campionato del Titano (1080×1350), dai dati di social/giornate/<n>.json
  * scritti da scripts/giornata/dati.ts. Stili scelti da Andrea e Alex (10/12):
- *   giornata-<n>-risultati.png    risultati: foto di un marcatore e griglia dei punteggi, un solo post
- *                                 a giornata finita, rimando in fondo senza barra (Andrea, 10/12)
- *   giornata-<n>-classifica.png   classifica a colori, senza maglie (Andrea, 10/12)
- *   giornata-<n>-marcatori.png    classifica marcatori: a pari gol prima chi ha più assist
- *   giornata-<n>-top11.png        Top 11 del Voto Titano
+ * Un carosello a giornata finita, in quest'ordine (Andrea, 10/12):
+ *   giornata-<n>-1-risultati.png  foto (ogni volta diversa, meglio il migliore della giornata) e punteggi
+ *   giornata-<n>-2-top11.png      squadra della giornata del Voto Titano, con gol e assist (solo calcio)
+ *   giornata-<n>-3-classifica.png classifica a colori, senza maglie
+ *   giornata-<n>-4-marcatori.png  classifica marcatori: a pari gol prima chi ha più assist
+ * e il post «Si gioca» della giornata dopo:
  *   giornata-<n+1>-partite.png    le partite della giornata dopo (stile A, tabellone)
  *
  *   node scripts/giornata/grafiche.mjs 13
@@ -25,7 +26,7 @@ import { createRequire } from 'node:module';
 
 const RADICE = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
 const richiedi = createRequire(import.meta.url);
-const NAVY = '#0A1430', AZ = '#2EA8FF';
+let NAVY = '#0A1430', AZ = '#2EA8FF';
 
 const dato = (p) => {
   const est = path.extname(p).slice(1).toLowerCase().replace('jpg', 'jpeg');
@@ -36,6 +37,7 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const LOGO = dato(path.join(RADICE, 'public/brand/logo-scuro.webp'));
 const SFONDI = JSON.parse(fs.readFileSync(path.join(RADICE, 'public/sfondi/crediti.json'), 'utf8'));
 const RIMANDO = 'Leggi di più su titanpulse.site';
+const FOTO_USATE = path.join(RADICE, 'social/foto-risultati.json');
 
 /* ------------------------------------------------------------------ argomenti */
 const arg = (nome) => {
@@ -52,6 +54,12 @@ const foto = arg('foto');
 const FUTSAL = D.sport === 'futsal';
 /** sopra il titolo: il futsal si dice sempre (Andrea, 10/12) */
 const CAMP = FUTSAL ? 'Futsal · campionato del Titano' : 'Campionato del Titano';
+/** i colori: il calcio blu notte, il futsal petrolio e turchese, così non si confondono (Andrea, 10/12) */
+const PAL = FUTSAL
+  ? { navy: '#072628', az: '#2CE0C8', rgb: '44,224,200', fondo: '#030f10', pan: '#0b2426,#061819', chiaro: '#0f4448', ricca: '#164a4c,#0b2a2c', luce: '#9ff5e8' }
+  : { navy: '#0A1430', az: '#2EA8FF', rgb: '46,168,255', fondo: '#05080f', pan: '#0c1424,#080d18', chiaro: '#1a2a52', ricca: '#26355c,#121a34', luce: '#7fd0ff' };
+NAVY = PAL.navy;
+AZ = PAL.az;
 // --squadra <id> al posto di --giocatore quando la foto è di squadra (per esempio nel futsal, dove le foto dei singoli sono poche)
 if (foto && (!arg('fotografo') || !(arg('giocatore') || arg('squadra')))) throw new Error('con --foto servono --fotografo (credito «© FSGC / Nome») e --giocatore (chi è nella foto) o --squadra (foto di squadra)');
 
@@ -110,24 +118,28 @@ function partite() {
   // «Oggi in campo» (--giorno) non è uguale a «Si gioca»: sotto c'è la foto di un campo (Andrea, 10/12).
   // Le foto sono in public/sfondi, da Commons: il credito va solo nella didascalia.
   // --sfondo <nome> anche senza --giorno: «Oggi il futsal» ha tutta la giornata, anche la partita del martedì
-  const campo = solo || arg('sfondo') ? (arg('sfondo') ?? (FUTSAL ? 'futsal-palazzetto' : 'calcio-campo')) : null;
+  // lo sfondo cambia da un giorno all'altro, ma è sempre un campo dello sport giusto (Andrea, 10/12):
+  // calcio solo campi in erba verde, futsal solo campi da futsal
+  const giro = FUTSAL ? ['futsal-palazzetto', 'futsal-porta'] : ['calcio-campo', 'calcio-bandierina', 'calcio-linee'];
+  const scelto = giro[(P.giornata * 7 + (solo ? new Date(solo).getUTCDay() : 0)) % giro.length];
+  const campo = solo || arg('sfondo') ? (arg('sfondo') ?? scelto) : null;
   if (campo) console.log(`didascalia: Foto di sfondo: ${SFONDI[campo].autore} / Wikimedia Commons, ${SFONDI[campo].licenza} (${SFONDI[campo].link})`);
   const fondo = campo
     ? `background:linear-gradient(rgba(5,8,15,.45),rgba(5,8,15,.6) 45%,rgba(5,8,15,.8)),url(${dato(path.join(RADICE, 'public/sfondi', `${campo}.jpg`))}) center/cover`
-    : 'background:#05080f';
+    : `background:${PAL.fondo}`;
   const css = `body{${fondo}}
-body::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 40% at 50% -5%,rgba(46,168,255,${campo ? '.35' : '.55'}),transparent 70%),radial-gradient(circle at 50% 120%,rgba(46,168,255,.18),transparent 50%)}
+body::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 40% at 50% -5%,rgba(${PAL.rgb},${campo ? '.35' : '.55'}),transparent 70%),radial-gradient(circle at 50% 120%,rgba(${PAL.rgb},.18),transparent 50%)}
 .punti{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.08) 1.5px,transparent 1.6px);background-size:14px 14px;-webkit-mask-image:linear-gradient(#000,transparent 40%);mask-image:linear-gradient(#000,transparent 40%)}
 .logo{position:absolute;left:52px;top:50px;height:80px;z-index:3}
 .testa{position:absolute;left:60px;right:60px;top:170px;z-index:3;text-align:center}
 .occ{font:700 24px M;letter-spacing:8px;text-transform:uppercase;color:${AZ}}
-.tit{font:900 130px/.9 B;text-transform:uppercase;letter-spacing:2px;text-shadow:0 0 30px rgba(46,168,255,.55)}
-.pannello{position:absolute;left:44px;right:44px;top:360px;bottom:110px;z-index:3;border-radius:22px;background:linear-gradient(#0c1424,#080d18);border:2px solid rgba(46,168,255,.35);box-shadow:0 0 0 6px rgba(46,168,255,.06),0 30px 60px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.08);padding:22px 30px;display:flex;flex-direction:column;justify-content:space-evenly}
+.tit{font:900 130px/.9 B;text-transform:uppercase;letter-spacing:2px;text-shadow:0 0 30px rgba(${PAL.rgb},.55)}
+.pannello{position:absolute;left:44px;right:44px;top:360px;bottom:110px;z-index:3;border-radius:22px;background:linear-gradient(${PAL.pan});border:2px solid rgba(${PAL.rgb},.35);box-shadow:0 0 0 6px rgba(${PAL.rgb},.06),0 30px 60px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.08);padding:22px 30px;display:flex;flex-direction:column;justify-content:space-evenly}
 .g{font:700 20px M;letter-spacing:4px;text-transform:uppercase;color:rgba(255,255,255,.55);display:flex;align-items:center;gap:14px;margin:4px 0}.g::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.15)}
 .r{display:grid;grid-template-columns:1fr 170px 1fr;align-items:center;height:76px}
 .sq{display:flex;align-items:center;gap:14px;font:800 40px/1 B;text-transform:uppercase;white-space:nowrap;overflow:hidden}.sq.b{flex-direction:row-reverse;text-align:right}
 .bar{flex:none;width:8px;height:46px;border-radius:4px}
-.led{justify-self:center;min-width:150px;text-align:center;font:900 52px/1 B;letter-spacing:3px;color:${AZ};text-shadow:0 0 14px rgba(46,168,255,.9)}
+.led{justify-self:center;min-width:150px;text-align:center;font:900 52px/1 B;letter-spacing:3px;color:${AZ};text-shadow:0 0 14px rgba(${PAL.rgb},.9)}
 .led small{display:block;font:700 15px M;letter-spacing:1px;color:rgba(255,255,255,.45);text-shadow:none;margin-top:2px}
 .rim{position:absolute;left:0;right:0;bottom:40px;text-align:center;font:500 24px M;color:rgba(255,255,255,.7);z-index:3}
 .fonte{position:absolute;left:0;right:0;bottom:78px;text-align:center;font:500 18px M;color:rgba(255,255,255,.4);z-index:3}${campo ? '.pannello{background:rgba(8,13,24,.42);backdrop-filter:blur(4px)}' : ''}`;
@@ -139,7 +151,7 @@ body::before{content:'';position:absolute;inset:0;background:radial-gradient(ell
 /* ------------------------------------------------------------------ C. classifica a colori */
 function classifica() {
   const css = `body{background:${NAVY}}
-body::before{content:'';position:absolute;inset:0;background:linear-gradient(160deg,#1a2a52,${NAVY} 55%)}
+body::before{content:'';position:absolute;inset:0;background:linear-gradient(160deg,${PAL.chiaro},${NAVY} 55%)}
 .logo{position:absolute;left:52px;top:52px;height:84px;z-index:3}
 .testa{position:absolute;left:60px;right:60px;top:160px;z-index:3}
 .occ{display:inline-block;font:700 24px M;letter-spacing:3px;text-transform:uppercase;color:${NAVY};background:${AZ};padding:6px 14px 5px}
@@ -165,7 +177,7 @@ function risultati() {
 .velo{position:absolute;inset:0;background:linear-gradient(rgba(6,12,30,.7),rgba(6,12,30,.1) 18%,rgba(6,12,30,.4) 29%,rgba(6,12,30,.78) 38%,rgba(6,12,30,.6) 75%,rgba(6,12,30,.92))}
 .logo{position:absolute;left:52px;top:50px;height:84px;z-index:3}
 .cred{position:absolute;left:56px;top:142px;font:500 20px M;color:rgba(255,255,255,.85);z-index:3}
-.bad{position:absolute;right:52px;top:52px;z-index:3;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.95);color:${NAVY};display:grid;place-items:center;text-align:center;box-shadow:0 0 0 6px rgba(46,168,255,.6)}
+.bad{position:absolute;right:52px;top:52px;z-index:3;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.95);color:${NAVY};display:grid;place-items:center;text-align:center;box-shadow:0 0 0 6px rgba(${PAL.rgb},.6)}
 .bad b{font:900 50px/.8 B;color:${AZ}}.bad small{display:block;font:700 13px M;letter-spacing:1px;text-transform:uppercase}
 .tit{position:absolute;left:0;right:0;top:468px;text-align:center;z-index:3;font:900 80px/.9 B;text-transform:uppercase;letter-spacing:2px;text-shadow:0 4px 20px rgba(0,0,0,.5)}
 .tit span{display:block;font:700 22px M;letter-spacing:6px;color:${AZ};text-shadow:0 0 6px rgba(0,0,0,1),0 0 18px rgba(0,0,0,.9)}
@@ -185,6 +197,19 @@ function risultati() {
       : `<div class="g x" style="grid-column:2/4">${esc(p.stato ?? 'da giocare')}</div>`;
     return `<div class="c"><div class="sq">${maglia(p.casa, 42)}${esc(sigla(p.casa))}</div>${mezzo}<div class="sq">${maglia(p.ospite, 42)}${esc(sigla(p.ospite))}</div></div>`;
   };
+  // ogni giornata una foto diversa, possibilmente del migliore della settimana (Andrea, 10/12)
+  const usate = fs.existsSync(FOTO_USATE) ? JSON.parse(fs.readFileSync(FOTO_USATE, 'utf8')) : {};
+  const questa = `${FUTSAL ? 'futsal' : 'calcio'} ${n}`;
+  if (foto) {
+    const chiave = path.basename(foto);
+    if (usate[chiave] && usate[chiave] !== questa) console.log(`attenzione: ${chiave} è già nei risultati di ${usate[chiave]}: scegline un'altra`);
+    else if (!arg('nome')) fs.writeFileSync(FOTO_USATE, `${JSON.stringify({ ...usate, [chiave]: questa }, null, 2)}\n`);
+  } else {
+    const migliori = D.top11
+      ? [D.top11.portiere, ...D.top11.difensori, ...D.top11.centrocampisti, ...D.top11.attaccanti].sort((a, b) => b.voto - a.voto)
+      : [...(D.protagonisti ?? [])].sort((a, b) => b.gol - a.gol);
+    console.log(`foto dei risultati: meglio il migliore della giornata, se c'è una sua foto FSGC: ${migliori.slice(0, 3).map((x) => `${x.nomeCompleto ?? x.nome} (${nome(x.club)}${x.voto ? `, voto ${x.voto}` : `, ${x.gol} gol`})`).join('; ')}`);
+  }
   const credito = foto ? `<div class="cred">© FSGC / ${esc(arg('fotografo'))}${process.argv.includes('--archivio') ? " · foto d'archivio" : ''}</div>` : '';
   // sotto la foto: chi è, dove gioca, gol e assist della giornata (Andrea, 10/12), dai referti
   const chiE = foto && arg('giocatore') && (D.protagonisti ?? []).find((x) => x.nome.toLowerCase() === arg('giocatore').toLowerCase());
@@ -209,11 +234,13 @@ function risultati() {
 }
 
 /* ------------------------------------------------------------------ base di marcatori e Top 11 */
+// l'assist si segna con una scarpa da calcio, come si usa nelle app di calcio; il disegno è nostro
+const SCARPA = `<svg viewBox="0 0 28 20"><path d="M1.5 14.5V5.2c0-.9.7-1.6 1.6-1.6h4.6l2.6 3.8 8.6 2c4.6 1 8.1 2.2 8.1 4.6v.5z" fill="${NAVY}"/><path d="M10.8 8.3l1.4-1.6M13.3 8.9l1.4-1.6M15.8 9.5l1.4-1.6" stroke="#fff" stroke-width="1.1" stroke-linecap="round"/><g fill="${NAVY}"><rect x="2.6" y="15" width="2.6" height="3.4" rx=".7"/><rect x="7.4" y="15" width="2.6" height="3.4" rx=".7"/><rect x="16.4" y="15" width="2.6" height="3.4" rx=".7"/><rect x="22" y="15" width="2.6" height="3.4" rx=".7"/></g></svg>`;
 const grana = `data:image/svg+xml;base64,${Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0"/></filter><rect width="300" height="300" filter="url(#n)"/></svg>').toString('base64')}`;
-const ricca = (corpo, { css = '', filigrana = '', giornata = false } = {}) => doc(`body{background:radial-gradient(ellipse 80% 60% at 85% 0%,rgba(46,168,255,.35),transparent 60%),radial-gradient(ellipse at 50% 18%,#26355c,#121a34 60%,${NAVY})}
-body::after{content:'';position:absolute;left:0;right:0;bottom:0;height:10px;background:linear-gradient(90deg,${AZ},#7fd0ff)}
+const ricca = (corpo, { css = '', filigrana = '', giornata = false } = {}) => doc(`body{background:radial-gradient(ellipse 80% 60% at 85% 0%,rgba(${PAL.rgb},.35),transparent 60%),radial-gradient(ellipse at 50% 18%,${PAL.ricca} 60%,${NAVY})}
+body::after{content:'';position:absolute;left:0;right:0;bottom:0;height:10px;background:linear-gradient(90deg,${AZ},${PAL.luce})}
 .grana{position:absolute;inset:0;background:url(${grana});opacity:.07;mix-blend-mode:screen;z-index:1;pointer-events:none}
-.raggi{position:absolute;right:-200px;top:-260px;width:900px;height:900px;background:repeating-linear-gradient(115deg,rgba(46,168,255,.10) 0 26px,transparent 26px 70px);-webkit-mask-image:radial-gradient(circle at 70% 30%,#000,transparent 65%);mask-image:radial-gradient(circle at 70% 30%,#000,transparent 65%)}
+.raggi{position:absolute;right:-200px;top:-260px;width:900px;height:900px;background:repeating-linear-gradient(115deg,rgba(${PAL.rgb},.10) 0 26px,transparent 26px 70px);-webkit-mask-image:radial-gradient(circle at 70% 30%,#000,transparent 65%);mask-image:radial-gradient(circle at 70% 30%,#000,transparent 65%)}
 .filig{position:absolute;right:-30px;top:120px;font:900 520px/.8 B;color:transparent;-webkit-text-stroke:3px rgba(255,255,255,.07);letter-spacing:-10px;white-space:nowrap}
 .logo{position:absolute;left:52px;top:52px;height:86px;z-index:5}
 .giornata{position:absolute;right:52px;top:58px;z-index:5;text-align:center;transform:rotate(4deg);background:${AZ};color:${NAVY};padding:10px 22px 8px;box-shadow:6px 6px 0 rgba(0,0,0,.35)}
@@ -242,7 +269,7 @@ function marcatori() {
 <div class="primo" style="--c:${col(primo.club)}"><div class="mg">${maglia(primo.club, 160, String(pos(0)))}</div><div class="pn"><small>Capocannoniere</small><b>${esc(primo.nome)}</b><span><i></i>${esc(nome(primo.club))}</span></div><div class="pg"><b>${primo.gol}</b><span>gol</span></div></div>
 <div class="m">${altri.map((m, k) => riga(m, k + 1)).join('')}</div>
 <div class="fonte">${FUTSAL ? 'Gol dai referti ufficiali' : 'Gol e assist dai referti ufficiali · a pari gol, prima chi ha più assist'}</div></div>`, {
-    css: `.primo{position:relative;margin-top:30px;display:grid;grid-template-columns:190px 1fr 160px;align-items:center;gap:14px;padding:20px 28px;border-radius:20px;background:linear-gradient(105deg,color-mix(in srgb,var(--c) 70%,${NAVY}) 0%,color-mix(in srgb,var(--c) 25%,${NAVY}) 60%,rgba(46,168,255,.18));border:3px solid rgba(255,255,255,.22);box-shadow:0 20px 44px rgba(0,0,0,.4)}
+    css: `.primo{position:relative;margin-top:30px;display:grid;grid-template-columns:190px 1fr 160px;align-items:center;gap:14px;padding:20px 28px;border-radius:20px;background:linear-gradient(105deg,color-mix(in srgb,var(--c) 70%,${NAVY}) 0%,color-mix(in srgb,var(--c) 25%,${NAVY}) 60%,rgba(${PAL.rgb},.18));border:3px solid rgba(255,255,255,.22);box-shadow:0 20px 44px rgba(0,0,0,.4)}
 .mg{justify-self:center;filter:drop-shadow(0 10px 14px rgba(0,0,0,.45))}
 .pn small{display:block;font:700 22px M;letter-spacing:3px;text-transform:uppercase;opacity:.85}.pn b{display:block;margin-top:4px;font:900 70px/.95 B;text-transform:uppercase;white-space:nowrap}
 .pn span{display:flex;align-items:center;gap:10px;margin-top:8px;font:700 26px M}.pn i{width:16px;height:16px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px #fff}
@@ -272,11 +299,11 @@ function top11() {
   const tutti = [T.portiere, ...T.difensori, ...T.centrocampisti, ...T.attaccanti];
   const top = Math.max(...tutti.map((x) => x.voto));
   const voto = (v) => String(v).replace('.', ',');
-  const pedina = (x) => `<div class="p${x.voto === top ? ' mvp' : ''}"><div class="sh">${maglia(x.club, 78)}<span class="v">${voto(x.voto)}</span>${x.gol ? `<span class="gol">⚽${x.gol > 1 ? `<b>${x.gol}</b>` : ''}</span>` : ''}</div><b>${esc(x.nome)}</b><small>${esc(nome(x.club))}</small></div>`;
+  const pedina = (x) => `<div class="p${x.voto === top ? ' mvp' : ''}"><div class="sh">${maglia(x.club, 78)}<span class="v">${voto(x.voto)}</span>${x.gol ? `<span class="gol">⚽${x.gol > 1 ? `<b>${x.gol}</b>` : ''}</span>` : ''}${x.assist ? `<span class="as${x.gol ? ' sotto' : ''}">${SCARPA}${x.assist > 1 ? `<b>${x.assist}</b>` : ''}</span>` : ''}</div><b>${esc(x.nome)}</b><small>${esc(nome(x.club))}</small></div>`;
   const righe = file.slice().reverse().map((r) => `<div class="fila">${r.map(pedina).join('')}</div>`).join('') + `<div class="fila">${pedina(T.portiere)}</div>`;
   return ricca(`<div class="testa"><div class="occ"><span>La Top 11 · ${T.modulo}</span></div><div class="tit">Squadra della <em>giornata</em></div></div>
 <div class="campo"><svg class="linee" viewBox="0 0 992 820" preserveAspectRatio="none" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="4"><rect x="2" y="2" width="988" height="816" rx="16"/><path d="M2 410H990"/><circle cx="496" cy="410" r="90"/><path d="M296 818V700H696V818"/><path d="M406 818V770H586V818"/><path d="M296 2V120H696V2"/></svg>${righe}</div>
-<div class="nota">Voto Titano calcolato sui referti ufficiali</div>`, {
+${tutti.some((x) => x.assist) ? `<div class="leg"><span>⚽ gol</span><span>${SCARPA} assist</span></div>` : ''}<div class="nota">Voto Titano calcolato sui referti ufficiali</div>`, {
     filigrana: '11',
     giornata: true,
     css: `.tit{font-size:96px}
@@ -289,6 +316,8 @@ function top11() {
 .p b{display:block;font:800 29px/1 B;text-transform:uppercase;white-space:nowrap;text-shadow:0 2px 4px rgba(0,0,0,.6)}
 .p small{display:block;margin-top:3px;white-space:nowrap;font:700 18px M;text-shadow:0 1px 3px rgba(0,0,0,.6)}
 .gol{position:absolute;left:-40px;top:-6px;display:flex;align-items:center;gap:2px;padding:2px 7px 2px 4px;border-radius:999px;background:#fff;font:22px/1.2 'Noto Color Emoji';box-shadow:0 3px 6px rgba(0,0,0,.35)}.gol b{font:900 26px/1 B;color:${NAVY}}
+.as{position:absolute;left:-40px;top:-6px;display:flex;align-items:center;gap:2px;padding:3px 7px 3px 5px;border-radius:999px;background:#fff;box-shadow:0 3px 6px rgba(0,0,0,.35)}.as.sotto{top:30px}.as svg{width:30px;height:22px}.as b{font:900 26px/1 B;color:${NAVY}}
+.leg{position:absolute;left:0;right:0;bottom:112px;display:flex;justify-content:center;gap:26px;font:600 20px M;color:rgba(255,255,255,.8)}.leg span{display:flex;align-items:center;gap:7px}.leg svg{width:28px;height:20px}
 .nota{position:absolute;left:0;right:0;bottom:74px;text-align:center;font:500 22px M;color:rgba(255,255,255,.65)}`,
   });
 }
@@ -344,10 +373,11 @@ Object.assign(MAGLIE, await pag.evaluate(async ({ base, colori, navy }) => {
 }, { base, colori, navy: NAVY }));
 
 const tutte = [
-  [`${FUTSAL ? 'futsal-' : ''}giornata-${n}-risultati`, risultati],
-  [`${FUTSAL ? 'futsal-' : ''}giornata-${n}-classifica`, classifica],
-  [`${FUTSAL ? 'futsal-' : ''}giornata-${n}-marcatori`, marcatori],
-  ...(D.top11 ? [[`${FUTSAL ? 'futsal-' : ''}giornata-${n}-top11`, top11]] : []),
+  // un solo carosello a giornata finita, in quest'ordine: risultati, squadra della giornata, classifica, marcatori (Andrea, 10/12)
+  [`${FUTSAL ? 'futsal-' : ''}giornata-${n}-1-risultati`, risultati],
+  ...(D.top11 ? [[`${FUTSAL ? 'futsal-' : ''}giornata-${n}-2-top11`, top11]] : []),
+  [`${FUTSAL ? 'futsal-' : ''}giornata-${n}-3-classifica`, classifica],
+  [`${FUTSAL ? 'futsal-' : ''}giornata-${n}-4-marcatori`, marcatori],
   ...(D.prossima.partite.length ? [[`${FUTSAL ? 'futsal-' : ''}giornata-${D.prossima.giornata}-partite`, partite]] : []),
 ];
 // --solo partite --nome <file>: una grafica sola, con il nome scelto
