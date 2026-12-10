@@ -8,7 +8,7 @@ import { cache } from 'react';
 import { AGGIORNA_OGNI } from './fonte';
 import { calendarioFsgc, classificaUfficiale, partiteLiveFsgc, type LiveFsgc, type RigaUfficiale } from './fsgc-lettura';
 import { schedaPartitaDa, type SchedaPartita } from './fsgc-partita';
-import { alboDoro, costruisciCoppa, stagioneMostrata, supercoppa, tabelloneCoppa, type Coppa, type Supercoppa } from './coppa-lettura';
+import { alboDoro, costruisciCoppa, marcatoriCoppa, stagioneMostrata, supercoppa, tabelloneCoppa, type Coppa, type Supercoppa } from './coppa-lettura';
 import { SORTEGGI_COPPA } from './coppa-sorteggi';
 import type { Esito, SportDati } from './modello';
 
@@ -66,7 +66,7 @@ export const coppaFsgc = cache(async (sport: SportDati): Promise<Coppa | null> =
   const html = await pagina(COPPA[sport], AGGIORNA_OGNI);
   if (!html) return null;
   const gare = tabelloneCoppa(html);
-  return gare.length ? costruisciCoppa(gare, alboDoro(html), SORTEGGI_COPPA[sport], stagioneMostrata(html)) : null;
+  return gare.length ? { ...costruisciCoppa(gare, alboDoro(html), SORTEGGI_COPPA[sport], stagioneMostrata(html)), marcatori: marcatoriCoppa(html) } : null;
 });
 
 /** La Supercoppa dalla pagina della federazione (null se non risponde o non ha né gara né albo d'oro). */

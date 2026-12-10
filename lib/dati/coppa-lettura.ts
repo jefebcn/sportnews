@@ -161,7 +161,14 @@ export type Turno = {
 
 export const eAmmessa = (v: Accoppiamento | Ammessa): v is Ammessa => 'turno' in v;
 
-export type Coppa = { turni: Turno[]; vincitrice: SquadraCoppa | null; detentrice: string | null; albo: Albo[]; stagione: string | null };
+export type Coppa = {
+  turni: Turno[];
+  vincitrice: SquadraCoppa | null;
+  detentrice: string | null;
+  albo: Albo[];
+  stagione: string | null;
+  marcatori: MarcatoreCoppa[];
+};
 
 /**
  * Accoppiamenti del turno successivo già sorteggiati ma non ancora sulla pagina del tabellone
@@ -316,7 +323,47 @@ export function costruisciCoppa(gare: Gara[], albo: Albo[] = [], sorteggi: Sorte
 
   const finale = turni.find((t) => t.nome === 'Finale')?.accoppiamenti[0];
   const vinta = finale?.passa ? squadreDi(finale).find((s) => s.id === finale.passa) ?? null : null;
-  return { turni, vincitrice: vinta, detentrice, albo, stagione };
+  return { turni, vincitrice: vinta, detentrice, albo, stagione, marcatori: [] };
+}
+
+export type MarcatoreCoppa = {
+  /** posizione con i pari merito: chi ha gli stessi gol ha la stessa posizione */
+  posizione: number;
+  nome: string;
+  squadra: string;
+  /** id della società, se riconosciuta */
+  club: string | null;
+  gol: number;
+  /** solo se la federazione li pubblica (nel futsal no) */
+  assist: number | null;
+  presenze: number | null;
+};
+
+/** La classifica marcatori della scheda «Marcatori», nell'ordine della federazione. */
+export function marcatoriCoppa(html: string): MarcatoreCoppa[] {
+  const inizio = html.indexOf('id="pills-scorers"');
+  if (inizio < 0) return [];
+  const resto = html.slice(inizio);
+  const fine = resto.indexOf('</table>');
+  if (fine < 0) return [];
+  const tabella = resto.slice(0, fine);
+  const intestazioni = [...tabella.matchAll(/<th[^>]*>([\s\S]*?)<\/th>/g)].map((m) => testo(m[1]).toLowerCase());
+  const col = (n: string) => intestazioni.findIndex((h) => h.startsWith(n));
+  const [cGol, cAssist, cPres] = [col('gol'), col('assist'), col('presenze')];
+  if (cGol < 0) return [];
+  const righe: Omit<MarcatoreCoppa, 'posizione'>[] = [];
+  for (const r of tabella.matchAll(/<tr class="text-center[^"]*">([\s\S]*?)<\/tr>/g)) {
+    const celle = [...r[1].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((m) => m[1]);
+    if (celle.length !== intestazioni.length) continue;
+    const nome = testo(celle[1].match(/<a[^>]*>([\s\S]*?)<\/a>/)?.[1] ?? '');
+    const squadra = testo(celle[1].match(/<small[^>]*>([\s\S]*?)<\/small>/)?.[1] ?? '');
+    const n = (i: number) => (i >= 0 ? numero(testo(celle[i])) : null);
+    const gol = n(cGol);
+    if (!nome || gol === null) continue;
+    righe.push({ nome, squadra, club: idSocieta(squadra), gol, assist: n(cAssist), presenze: n(cPres) });
+  }
+  righe.sort((a, b) => b.gol - a.gol);
+  return righe.map((r) => ({ ...r, posizione: 1 + righe.filter((x) => x.gol > r.gol).length }));
 }
 
 export type Supercoppa = {

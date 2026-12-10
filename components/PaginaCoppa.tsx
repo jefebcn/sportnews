@@ -1,7 +1,7 @@
 import { Testata } from './PagineSport';
 import { Squadra } from './Squadra';
 import { datiDi, type DatiSport } from '@/lib/dati';
-import { eAmmessa, type Albo, type Supercoppa, nomeLato, quando, squadreDi, type Accoppiamento, type Ammessa, type Gara, type Lato, type SquadraCoppa, type Turno } from '@/lib/dati/coppa-lettura';
+import { eAmmessa, type Albo, type MarcatoreCoppa, type Supercoppa, nomeLato, quando, squadreDi, type Accoppiamento, type Ammessa, type Gara, type Lato, type SquadraCoppa, type Turno } from '@/lib/dati/coppa-lettura';
 import { coppaFsgc, supercoppaFsgc } from '@/lib/dati/fsgc';
 import type { SportDati } from '@/lib/dati/modello';
 
@@ -118,6 +118,64 @@ function AlboDoro({ d, id, titolo, albo }: { d: DatiSport; id: string; titolo: s
   );
 }
 
+/** La classifica marcatori della Coppa, come la pubblica la federazione (pari merito con la stessa posizione). */
+function Marcatori({ d, marcatori, stagione }: { d: DatiSport; marcatori: MarcatoreCoppa[]; stagione: string | null }) {
+  const assist = marcatori.some((m) => m.assist !== null);
+  const presenze = marcatori.some((m) => m.presenze !== null);
+  const riga = (m: MarcatoreCoppa, i: number, tutte: MarcatoreCoppa[]) => {
+    const c = m.club ? d.club.get(m.club) : undefined;
+    const pari = i > 0 && tutte[i - 1].posizione === m.posizione;
+    return (
+      <tr key={`${m.nome}-${m.squadra}`} className="border-t border-notte/5">
+        <td className="numero w-8 py-2 pr-2 text-right text-notte/60">{pari ? '' : m.posizione}</td>
+        <td className="py-2">
+          <span className="block font-semibold text-notte">{m.nome}</span>
+          <Squadra nome={c?.nome ?? senzaFutsal(m.squadra)} colore={c?.colore} className="text-xs text-grigio" />
+        </td>
+        <td className="numero w-12 py-2 text-center text-xl text-notte">{m.gol}</td>
+        {assist ? <td className="numero w-12 py-2 text-center text-notte/70">{m.assist ?? ''}</td> : null}
+        {presenze ? <td className="numero hidden w-12 py-2 text-center text-notte/70 sm:table-cell">{m.presenze ?? ''}</td> : null}
+      </tr>
+    );
+  };
+  const testata = (
+    <thead>
+      <tr className="text-[10px] font-semibold uppercase tracking-wider text-grigio">
+        <th scope="col" className="w-8 pb-1 pr-2 text-right">Pos.</th>
+        <th scope="col" className="pb-1 text-left">Giocatore</th>
+        <th scope="col" className="w-12 pb-1 text-center">Gol</th>
+        {assist ? <th scope="col" className="w-12 pb-1 text-center">Assist</th> : null}
+        {presenze ? <th scope="col" className="hidden w-12 pb-1 text-center sm:table-cell">Pres.</th> : null}
+      </tr>
+    </thead>
+  );
+  const primi = marcatori.filter((m) => m.posizione <= 10);
+  const altri = marcatori.slice(primi.length);
+  return (
+    <section aria-labelledby="marcatori" className="mt-10 max-w-2xl">
+      <h2 id="marcatori" className="sezione-titolo mb-3">Marcatori{stagione ? ` ${stagione}` : ''}</h2>
+      <div className="scheda px-4 py-2">
+        <table className="w-full text-sm">
+          {testata}
+          <tbody>{primi.map((m, i) => riga(m, i, primi))}</tbody>
+        </table>
+      </div>
+      {altri.length ? (
+        <details className="mt-2 text-sm">
+          <summary className="cursor-pointer font-semibold text-profondo">Tutti i marcatori ({marcatori.length})</summary>
+          <div className="scheda mt-2 px-4 py-2">
+            <table className="w-full text-sm">
+              {testata}
+              <tbody>{altri.map((m, i) => riga(m, i, altri))}</tbody>
+            </table>
+          </div>
+        </details>
+      ) : null}
+      <p className="mt-2 text-[11px] text-grigio">Dalla classifica marcatori della federazione.</p>
+    </section>
+  );
+}
+
 /** La Supercoppa: gara unica tra chi ha vinto il campionato e chi ha vinto la Coppa. */
 function SezioneSupercoppa({ d, s }: { d: DatiSport; s: Supercoppa }) {
   const g = s.partita?.gare[0];
@@ -195,6 +253,8 @@ export async function PaginaCoppa({ sport }: { sport: SportDati }) {
               In grassetto, con ✓, chi passa il turno; in grigio chi è eliminato. Nei turni di andata e ritorno passa chi segna più gol nelle due gare; in parità
               supplementari e rigori, senza la regola dei gol in trasferta. Risultati dal tabellone della federazione.
             </p>
+
+            {coppa.marcatori.length ? <Marcatori d={d} marcatori={coppa.marcatori} stagione={coppa.stagione} /> : null}
 
             {superc ? <SezioneSupercoppa d={d} s={superc} /> : null}
 

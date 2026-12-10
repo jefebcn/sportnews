@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { alboDoro, costruisciCoppa, eAmmessa, nomeLato, quando, squadreDi, stagioneMostrata, supercoppa, tabelloneCoppa, type Accoppiamento } from '../lib/dati/coppa-lettura';
+import { alboDoro, costruisciCoppa, eAmmessa, marcatoriCoppa, nomeLato, quando, squadreDi, stagioneMostrata, supercoppa, tabelloneCoppa, type Accoppiamento } from '../lib/dati/coppa-lettura';
 
 /* HTML di prova con la stessa forma del «Tabellone» della pagina della federazione */
 const riga = (nome: string, gol?: number, rigori?: number, vince = false) => `
@@ -193,5 +193,46 @@ describe('Supercoppa', () => {
     const s = supercoppa(pagina('', [['2025-26', 'Murata Futsal']]));
     expect(s.partita).toBeNull();
     expect(s.albo[0].id).toBe('murata');
+  });
+});
+
+describe('marcatori della Coppa', () => {
+  const tabella = (colonne: string[], righe: [string, string, ...number[]][]) => `
+    <div class="tab-pane fade" id="pills-scorers"><table class="table"><thead><tr class="text-uppercase">
+    <th class="p-3">Pos</th><th class="p-3">Nome</th>${colonne.map((c) => `<th class="p-3 js-sort"><div>${c}<div class="sort-icons"></div></div></th>`).join('')}
+    </tr></thead><tbody>
+    ${righe
+      .map(
+        ([nome, squadra, ...n], i) => `<tr class="text-center align-middle"><td class="p-3 fw-bold">${i + 1}</td>
+        <td class="p-3"><a class="d-block" href="https://www.fsgc.sm/it/giocatore/x/1">${nome}</a><small class="text-muted d-block">${squadra}</small></td>
+        ${n.map((v) => `<td class="p-3" data-sort="${v}">${v}</td>`).join('')}</tr>`,
+      )
+      .join('')}
+    </tbody></table></div>`;
+
+  it('legge gol, assist e presenze, con i pari merito', () => {
+    const m = marcatoriCoppa(
+      tabella(['Gol', 'Assist', 'Presenze'], [
+        ['Roberto Guidotti', 'Cosmos', 4, 0, 4],
+        ['Marseljan Mema', 'Pennarossa', 3, 0, 4],
+        ['Andrea Gjoni', 'Virtus', 3, 1, 3],
+        ['Kevin Lisi', 'Juvenes Dogana', 1, 0, 2],
+      ]),
+    );
+    expect(m.map((x) => [x.posizione, x.nome, x.club, x.gol, x.assist, x.presenze])).toEqual([
+      [1, 'Roberto Guidotti', 'cosmos', 4, 0, 4],
+      [2, 'Marseljan Mema', 'pennarossa', 3, 0, 4],
+      [2, 'Andrea Gjoni', 'virtus', 3, 1, 3],
+      [4, 'Kevin Lisi', 'juvenes', 1, 0, 2],
+    ]);
+  });
+
+  it('nel futsal la federazione pubblica solo i gol', () => {
+    const m = marcatoriCoppa(tabella(['Gol'], [['Danilo Busignani', 'Murata Futsal', 7]]));
+    expect(m).toEqual([{ posizione: 1, nome: 'Danilo Busignani', squadra: 'Murata Futsal', club: 'murata', gol: 7, assist: null, presenze: null }]);
+  });
+
+  it('senza la scheda marcatori: elenco vuoto', () => {
+    expect(marcatoriCoppa('<p>niente</p>')).toEqual([]);
   });
 });
