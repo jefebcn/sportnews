@@ -197,7 +197,8 @@ La scaletta di calcio e futsal (Andrea, 10/12), pensata per non riempire il prof
 - **Futsal.** Lunedì alle 9:30 la storia «Oggi il futsal» con tutta la giornata, anche la partita del martedì. Risultati e classifica dopo l'ultima partita: se la giornata finisce il martedì, il mercoledì (storia alle 9:30 e carosello alle 12).
 - **Coppa.** Storia alle 9:30 il giorno della partita e storia con il risultato la mattina dopo; il post solo per finali o qualificazioni.
 - Così il calcio e il futsal hanno circa 4 post su 14 a settimana; gli altri sono di altri sport. I risultati non si programmano prima: li prepara la redazione a partite finite.
-- Futsal e Coppa usano lo stesso stile a tabellone del calcio (`--dati` per dati diversi dal campionato).
+- Futsal e Coppa usano lo stesso stile del calcio. Per il futsal i dati ufficiali FSGC: `dati.ts 13 --futsal` scrive `social/giornate/futsal-13.json`, poi `grafiche.mjs 13 --dati social/giornate/futsal-13.json` (risultati, classifica, marcatori senza assist; niente Top 11).
+- Gli orari si scrivono aperti, senza rettangolo attorno (Andrea, 10/12).
 
 Il piano gratuito di Buffer tiene 10 post programmati, meno di tre giorni: ogni mattina un'attività programmata riempie i posti liberi e manda il resoconto ad Andrea. Non cancella mai post.
 

@@ -4,6 +4,7 @@
  * della giornata dopo. Scrive social/giornate/<n>.json, da cui scripts/giornata/grafiche.mjs disegna i post.
  *
  *   npx vite-node --config scripts/giornata/vite.config.mjs scripts/giornata/dati.ts 13
+ *   npx vite-node --config scripts/giornata/vite.config.mjs scripts/giornata/dati.ts 14 --futsal   (scrive futsal-14.json)
  *
  * Senza numero prende l'ultima giornata con almeno una partita finita. Se qualche partita della
  * giornata non è finita lo dice: le grafiche si fanno quando la giornata è chiusa.
@@ -11,13 +12,17 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { datiCalcio } from '@/lib/dati';
+import { datiDi } from '@/lib/dati';
 import { calendarioFsgc, classificaUfficiale, type PartitaFsgc } from '@/lib/dati/fsgc-lettura';
 import { schedaPartitaDa } from '@/lib/dati/fsgc-partita';
 import { classifica, conOrdineUfficiale, type Partita } from '@/lib/dati/modello';
 import { marcatori, top11, votiGiornata, type PartitaGiornata, type Voto } from '@/lib/social/voto-titano';
 
-const CAMPIONATO = 'https://www.fsgc.sm/it/campionato/campionato-sammarinese/1';
+// --futsal: lo stesso lavoro sul campionato di futsal (Andrea, 10/12); senza Top 11, che usa la formula del calcio
+const FUTSAL = process.argv.includes('--futsal');
+const CAMPIONATO = FUTSAL
+  ? 'https://www.fsgc.sm/it/campionato/campionato-sammarinese-di-futsal/4'
+  : 'https://www.fsgc.sm/it/campionato/campionato-sammarinese/1';
 const UA = { 'user-agent': 'TitanPulse/1.0 (+notizie sportive)' };
 const RADICE = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
 
@@ -52,11 +57,11 @@ const html = await testoDi(CAMPIONATO);
 const calendario = calendarioFsgc(html);
 const ufficiale = classificaUfficiale(html);
 const finite = calendario.filter((p) => p.gc !== null && p.go !== null);
-const n = Number(process.argv[2]) || Math.max(...finite.map((p) => p.giornata));
+const n = Number(process.argv.find((a, i) => i > 1 && /^\d+$/.test(a))) || Math.max(...finite.map((p) => p.giornata));
 const dellaGiornata = calendario.filter((p) => p.giornata === n);
 if (!dellaGiornata.length) throw new Error(`la ${n}ª giornata non è nel calendario della federazione`);
 
-const fanta = await datiCalcio();
+const fanta = await datiDi(FUTSAL ? 'futsal' : 'calcio');
 const club = Object.fromEntries([...fanta.club.values()].map((c) => [c.id, { nome: c.nome, sigla: c.sigla, colore: c.colore }]));
 
 // il nome completo dal listone di FantaTitano: lo slug della federazione è «cognome-nome»
@@ -77,11 +82,12 @@ const conScheda = [...tutte, ...giornata];
 const diQuesta = dellaGiornata.map((p) => conScheda.find((s) => s.casa === p.casa && s.ospite === p.ospite) ?? { casa: p.casa, ospite: p.ospite, scheda: null });
 
 const voti = votiGiornata(diQuesta);
-const migliori = top11(voti);
+const migliori = FUTSAL ? null : top11(voti);
 const conNome = (v: Voto) => ({ ...v, nomeCompleto: nomeIntero(v.club, v.slug, v.nome) });
 
 const prossima = n + 1;
 const dati = {
+  sport: FUTSAL ? 'futsal' : 'calcio',
   giornata: n,
   aggiornato: new Date().toISOString(),
   fonte: 'calendario, classifica e pagine delle partite della federazione (fsgc.sm)',
@@ -112,7 +118,7 @@ const dati = {
   },
 };
 
-const uscita = path.join(RADICE, 'social/giornate', `${n}.json`);
+const uscita = path.join(RADICE, 'social/giornate', `${FUTSAL ? 'futsal-' : ''}${n}.json`);
 fs.mkdirSync(path.dirname(uscita), { recursive: true });
 fs.writeFileSync(uscita, `${JSON.stringify(dati, null, 1)}\n`);
 console.log(path.relative(RADICE, uscita));

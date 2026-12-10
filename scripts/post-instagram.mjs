@@ -120,10 +120,10 @@ body::after{content:'';position:absolute;left:0;right:0;bottom:0;height:10px;bac
 .occhiello{font:700 28px M;letter-spacing:3px;text-transform:uppercase;color:${AZZURRO};margin-bottom:8px}
 .tit{font:900 ${g.corpo ?? 120}px/.95 B;text-transform:uppercase;white-space:nowrap}
 .elenco{margin-top:34px;display:flex;flex-direction:column;gap:${g.storia ? 22 : 14}px}
-.riga{display:grid;grid-template-columns:calc((100% - 150px) / 2) 150px calc((100% - 150px) / 2);align-items:center;background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.08);border-radius:14px;padding:${g.storia ? 24 : 16}px 24px}
+.riga{display:grid;grid-template-columns:calc((100% - 150px) / 2) 150px calc((100% - 150px) / 2);align-items:center;border-bottom:1px solid rgba(255,255,255,.12);padding:${g.storia ? 24 : 16}px 24px}
 .uno .riga{grid-template-columns:calc((100% - 210px) / 2) 210px calc((100% - 210px) / 2);padding:40px 28px}
 .uno .riga b{font-size:64px}.uno .riga .r.ora{font-size:88px}.uno .riga small{font-size:32px;margin-top:14px}
-.riga.evid{border-color:${AZZURRO};background:rgba(46,168,255,.16)}
+.riga.evid{border-bottom-color:${AZZURRO}}
 .riga b{font:800 44px/1 B;text-transform:uppercase;white-space:nowrap}
 .riga .a{text-align:right}.riga .b{text-align:left}
 .riga .r{text-align:center;font:900 64px/1 B;color:#fff}

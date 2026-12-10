@@ -47,6 +47,9 @@ const fileDati = arg('dati') ? path.resolve(arg('dati')) : path.join(RADICE, 'so
 if (!fs.existsSync(fileDati)) throw new Error(`manca ${path.relative(RADICE, fileDati)}: prima scripts/giornata/dati.ts ${n}`);
 const D = JSON.parse(fs.readFileSync(fileDati, 'utf8'));
 const foto = arg('foto');
+const FUTSAL = D.sport === 'futsal';
+/** sopra il titolo: il futsal si dice sempre (Andrea, 10/12) */
+const CAMP = FUTSAL ? 'Futsal · campionato del Titano' : 'Campionato del Titano';
 if (foto && (!arg('fotografo') || !arg('giocatore'))) throw new Error('con --foto servono --fotografo (credito «© FSGC / Nome») e --giocatore (chi è nella foto)');
 
 /* ------------------------------------------------------------------ squadre */
@@ -78,10 +81,11 @@ const FONT = `@font-face{font-family:B;font-weight:900;src:url(${font('barlow-co
 *{margin:0;padding:0;box-sizing:border-box}body{width:1080px;height:1350px;position:relative;overflow:hidden;font-family:M;color:#fff}`;
 /** con --storia la stessa grafica sta al centro di una storia 1080×1920, lontano dai bordi coperti da Instagram */
 const STORIA = process.argv.includes('--storia');
-const doc = (css, corpo) =>
-  `<!doctype html><html><head><meta charset="utf-8"><style>${FONT}${css}${STORIA ? 'body{height:1920px}.tela{position:absolute;left:0;top:285px;width:1080px;height:1350px}' : ''}</style></head><body>${STORIA ? `<div class="tela">${corpo}</div>` : corpo}</body></html>`;
+const doc = (css, corpo, fuori = '') =>
+  `<!doctype html><html><head><meta charset="utf-8"><style>${FONT}${css}${STORIA ? 'body{height:1920px}.tela{position:absolute;left:0;top:285px;width:1080px;height:1350px}' : ''}</style></head><body>${STORIA ? `${fuori}<div class="tela">${corpo}</div>` : fuori + corpo}</body></html>`;
 
-/* ------------------------------------------------------------------ A. partite della giornata dopo */
+/* ------------------------------------------------------------------ A. partite della giornata dopo
+ * Gli orari sono aperti, senza rettangolo attorno (Andrea, 10/12). */
 function partite() {
   // --giorno 2026-12-12: solo le partite di quel giorno (per «Oggi in campo»)
   const solo = arg('giorno');
@@ -111,7 +115,7 @@ body::before{content:'';position:absolute;inset:0;background:radial-gradient(ell
 .r{display:grid;grid-template-columns:1fr 170px 1fr;align-items:center;height:76px}
 .sq{display:flex;align-items:center;gap:14px;font:800 40px/1 B;text-transform:uppercase;white-space:nowrap;overflow:hidden}.sq.b{flex-direction:row-reverse;text-align:right}
 .bar{flex:none;width:8px;height:46px;border-radius:4px}
-.led{justify-self:center;min-width:150px;text-align:center;font:900 52px/1 B;letter-spacing:3px;color:${AZ};background:#02050b;border:2px solid #16233b;border-radius:10px;padding:8px 10px 6px;text-shadow:0 0 14px rgba(46,168,255,.9)}
+.led{justify-self:center;min-width:150px;text-align:center;font:900 52px/1 B;letter-spacing:3px;color:${AZ};text-shadow:0 0 14px rgba(46,168,255,.9)}
 .led small{display:block;font:700 15px M;letter-spacing:1px;color:rgba(255,255,255,.45);text-shadow:none;margin-top:2px}
 .rim{position:absolute;left:0;right:0;bottom:40px;text-align:center;font:500 24px M;color:rgba(255,255,255,.7);z-index:3}
 .fonte{position:absolute;left:0;right:0;bottom:78px;text-align:center;font:500 18px M;color:rgba(255,255,255,.4);z-index:3}`;
@@ -137,14 +141,14 @@ body::before{content:'';position:absolute;inset:0;background:linear-gradient(160
 .fonte{position:absolute;left:0;right:0;bottom:72px;text-align:center;font:500 18px M;color:rgba(255,255,255,.5);z-index:3}`;
   const dr = (d) => (d > 0 ? `+${d}` : String(d));
   const righe = D.classifica.map((r) => `<div class="cl" style="background:linear-gradient(90deg,${col(r.club)},color-mix(in srgb,${col(r.club)} 45%,${NAVY}) 70%)"><span class="pos">${r.pos}</span><span class="mg">${maglia(r.club, 34, '', 'rgba(255,255,255,.85)')}</span><span>${esc(nome(r.club))}</span><span class="dr">${dr(r.diff)}</span><span class="pt">${r.punti}</span></div>`).join('');
-  return doc(css, `<img class="logo" src="${LOGO}"><div class="testa"><div class="occ">${n}ª giornata</div><div class="tit">Classifica</div></div><div class="corpo">${righe}</div><div class="fonte">Dai risultati e dalla classifica ufficiale della federazione</div><div class="rim">${RIMANDO}</div>`);
+  return doc(css, `<img class="logo" src="${LOGO}"><div class="testa"><div class="occ">${FUTSAL ? 'Futsal · ' : ''}${n}ª giornata</div><div class="tit">Classifica</div></div><div class="corpo">${righe}</div><div class="fonte">Dai risultati e dalla classifica ufficiale della federazione</div><div class="rim">${RIMANDO}</div>`);
 }
 
 /* ------------------------------------------------------------------ F. risultati con la foto */
 function risultati() {
   const sfondo = foto
     ? `<img class="ft" src="${dato(path.resolve(RADICE, foto))}">`
-    : `<div class="ft" style="background:radial-gradient(ellipse at 50% 30%,rgba(255,255,255,.14),transparent 60%),repeating-linear-gradient(0deg,#2f7d4b 0 90px,#2a7344 90px 180px)"></div>`;
+    : `<div class="ft" style="background:radial-gradient(ellipse at 50% 30%,rgba(255,255,255,.14),transparent 60%),repeating-linear-gradient(0deg,${FUTSAL ? '#1f5f99 0 90px,#1b5689 90px 180px' : '#2f7d4b 0 90px,#2a7344 90px 180px'})"></div>`;
   const css = `body{background:#000}
 .ft{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:${arg('centro') ?? '50% 30%'}}
 .velo{position:absolute;inset:0;background:linear-gradient(rgba(6,12,30,.7),rgba(6,12,30,.1) 18%,rgba(6,12,30,.2) 30%,rgba(6,12,30,.7) 42%,rgba(6,12,30,.6) 75%,rgba(6,12,30,.92))}
@@ -174,8 +178,10 @@ function risultati() {
   const credito = foto ? `<div class="cred">© FSGC / ${esc(arg('fotografo'))}${process.argv.includes('--archivio') ? " · foto d'archivio" : ''}</div>` : '';
   const sotto = [arg('frase'), 'F = finale', 'dai referti ufficiali'].filter(Boolean).join(' · ');
   const chi = foto ? `<div class="chi"><i></i><div>${esc(arg('giocatore'))}<small>${esc(sotto)}</small></div></div>` : `<div class="chi"><i></i><div><small>${esc(sotto)}</small></div></div>`;
-  return doc(css, `${sfondo}<div class="velo"></div><img class="logo" src="${LOGO}">${credito}<div class="bad"><div><b>${n}ª</b><small>giornata</small></div></div>
-<div class="tit"><span>Campionato del Titano</span>Risultati</div><div class="griglia">${D.risultati.map(cella).join('')}</div>${chi}<div class="fondo">${RIMANDO}</div>`);
+  // nella storia la foto e il velo coprono tutto lo schermo, non solo il riquadro centrale
+  const storiaCss = STORIA ? 'body>.ft,body>.velo{height:1920px}.fondo{background:none}' : '';
+  return doc(css + storiaCss, `<img class="logo" src="${LOGO}">${credito}<div class="bad"><div><b>${n}ª</b><small>giornata</small></div></div>
+<div class="tit"><span>${CAMP}</span>Risultati</div><div class="griglia">${D.risultati.map(cella).join('')}</div>${chi}<div class="fondo">${RIMANDO}</div>`, `${sfondo}<div class="velo"></div>`);
 }
 
 /* ------------------------------------------------------------------ base di marcatori e Top 11 */
@@ -207,11 +213,11 @@ function marcatori() {
     while (k > 0 && M[k - 1].gol === M[i].gol && M[k - 1].assist === M[i].assist) k--;
     return k + 1;
   };
-  const riga = (m, i) => `<div class="r"><span class="pos">${pos(i)}</span><span class="mg2">${maglia(m.club, 52)}</span><div class="nm"><b>${esc(m.nome)}</b><small><i style="background:${col(m.club)}"></i>${esc(nome(m.club))}</small></div><span class="as">${m.assist} assist</span><span class="pl">⚽<b>${m.gol}</b></span></div>`;
-  return ricca(`<div class="testa"><div class="occ"><span>Campionato del Titano · ${n}ª giornata</span></div><div class="tit">Classifica <em>marcatori</em></div>
+  const riga = (m, i) => `<div class="r"><span class="pos">${pos(i)}</span><span class="mg2">${maglia(m.club, 52)}</span><div class="nm"><b>${esc(m.nome)}</b><small><i style="background:${col(m.club)}"></i>${esc(nome(m.club))}</small></div><span class="as">${FUTSAL ? '' : `${m.assist} assist`}</span><span class="pl">⚽<b>${m.gol}</b></span></div>`;
+  return ricca(`<div class="testa"><div class="occ"><span>${CAMP} · ${n}ª giornata</span></div><div class="tit">Classifica <em>marcatori</em></div>
 <div class="primo" style="--c:${col(primo.club)}"><div class="mg">${maglia(primo.club, 160, String(pos(0)))}</div><div class="pn"><small>Capocannoniere</small><b>${esc(primo.nome)}</b><span><i></i>${esc(nome(primo.club))}</span></div><div class="pg"><b>${primo.gol}</b><span>gol</span></div></div>
 <div class="m">${altri.map((m, k) => riga(m, k + 1)).join('')}</div>
-<div class="fonte">Gol e assist dai referti ufficiali · a pari gol, prima chi ha più assist</div></div>`, {
+<div class="fonte">${FUTSAL ? 'Gol dai referti ufficiali' : 'Gol e assist dai referti ufficiali · a pari gol, prima chi ha più assist'}</div></div>`, {
     css: `.primo{position:relative;margin-top:30px;display:grid;grid-template-columns:190px 1fr 160px;align-items:center;gap:14px;padding:20px 28px;border-radius:20px;background:linear-gradient(105deg,color-mix(in srgb,var(--c) 70%,${NAVY}) 0%,color-mix(in srgb,var(--c) 25%,${NAVY}) 60%,rgba(46,168,255,.18));border:3px solid rgba(255,255,255,.22);box-shadow:0 20px 44px rgba(0,0,0,.4)}
 .mg{justify-self:center;filter:drop-shadow(0 10px 14px rgba(0,0,0,.45))}
 .pn small{display:block;font:700 22px M;letter-spacing:3px;text-transform:uppercase;opacity:.85}.pn b{display:block;margin-top:4px;font:900 70px/.95 B;text-transform:uppercase;white-space:nowrap}
