@@ -33,6 +33,7 @@ const dato = (p) => {
 const font = (pacchetto, file) => dato(path.join(RADICE, 'node_modules/@fontsource', pacchetto, 'files', file));
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const LOGO = dato(path.join(RADICE, 'public/brand/logo-scuro.webp'));
+const SFONDI = JSON.parse(fs.readFileSync(path.join(RADICE, 'public/sfondi/crediti.json'), 'utf8'));
 const RIMANDO = 'Leggi di più su titanpulse.site';
 
 /* ------------------------------------------------------------------ argomenti */
@@ -103,8 +104,15 @@ function partite() {
     if (u && u.giorno === g) u.p.push(p);
     else gruppi.push({ giorno: g, p: [p] });
   }
-  const css = `body{background:#05080f}
-body::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 40% at 50% -5%,rgba(46,168,255,.55),transparent 70%),radial-gradient(circle at 50% 120%,rgba(46,168,255,.18),transparent 50%)}
+  // «Oggi in campo» (--giorno) non è uguale a «Si gioca»: sotto c'è la foto di un campo (Andrea, 10/12).
+  // Le foto sono in public/sfondi, da Commons: il credito va solo nella didascalia.
+  const campo = solo ? (arg('sfondo') ?? (FUTSAL ? 'futsal-campo' : 'calcio-campo')) : null;
+  if (campo) console.log(`didascalia: Foto di sfondo: ${SFONDI[campo].autore} / Wikimedia Commons, ${SFONDI[campo].licenza} (${SFONDI[campo].link})`);
+  const fondo = campo
+    ? `background:linear-gradient(rgba(5,8,15,.45),rgba(5,8,15,.6) 45%,rgba(5,8,15,.8)),url(${dato(path.join(RADICE, 'public/sfondi', `${campo}.jpg`))}) center/cover`
+    : 'background:#05080f';
+  const css = `body{${fondo}}
+body::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 40% at 50% -5%,rgba(46,168,255,${campo ? '.35' : '.55'}),transparent 70%),radial-gradient(circle at 50% 120%,rgba(46,168,255,.18),transparent 50%)}
 .punti{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.08) 1.5px,transparent 1.6px);background-size:14px 14px;-webkit-mask-image:linear-gradient(#000,transparent 40%);mask-image:linear-gradient(#000,transparent 40%)}
 .logo{position:absolute;left:52px;top:50px;height:80px;z-index:3}
 .testa{position:absolute;left:60px;right:60px;top:170px;z-index:3;text-align:center}
@@ -118,7 +126,7 @@ body::before{content:'';position:absolute;inset:0;background:radial-gradient(ell
 .led{justify-self:center;min-width:150px;text-align:center;font:900 52px/1 B;letter-spacing:3px;color:${AZ};text-shadow:0 0 14px rgba(46,168,255,.9)}
 .led small{display:block;font:700 15px M;letter-spacing:1px;color:rgba(255,255,255,.45);text-shadow:none;margin-top:2px}
 .rim{position:absolute;left:0;right:0;bottom:40px;text-align:center;font:500 24px M;color:rgba(255,255,255,.7);z-index:3}
-.fonte{position:absolute;left:0;right:0;bottom:78px;text-align:center;font:500 18px M;color:rgba(255,255,255,.4);z-index:3}`;
+.fonte{position:absolute;left:0;right:0;bottom:78px;text-align:center;font:500 18px M;color:rgba(255,255,255,.4);z-index:3}${campo ? '.pannello{background:rgba(8,13,24,.42);backdrop-filter:blur(4px)}' : ''}`;
   const riga = (p) => `<div class="r"><div class="sq"><i class="bar" style="background:${col(p.casa)}"></i>${esc(nome(p.casa))}</div><div class="led">${p.inizio ? ora(p.inizio) : '—'}<small>${esc((p.luogo ?? '').replace(/^Stadio di /, ''))}</small></div><div class="sq b"><i class="bar" style="background:${col(p.ospite)}"></i>${esc(nome(p.ospite))}</div></div>`;
   const corpo = gruppi.map((g) => `<div class="g">${esc(g.giorno)}</div>${g.p.map(riga).join('')}`).join('');
   return doc(css, `<div class="punti"></div><img class="logo" src="${LOGO}"><div class="testa"><div class="occ">${esc(arg('occhiello') ?? `${P.giornata}ª giornata`)}</div><div class="tit">${esc(arg('titolo') ?? 'Si gioca')}</div></div><div class="pannello">${corpo}</div><div class="fonte">Orari e campi dal calendario FSGC</div><div class="rim">${RIMANDO}</div>`);
@@ -133,14 +141,13 @@ body::before{content:'';position:absolute;inset:0;background:linear-gradient(160
 .occ{display:inline-block;font:700 24px M;letter-spacing:3px;text-transform:uppercase;color:${NAVY};background:${AZ};padding:6px 14px 5px}
 .tit{font:900 100px/.92 B;text-transform:uppercase;margin-top:10px}
 .corpo{position:absolute;left:44px;right:44px;top:350px;z-index:3;display:flex;flex-direction:column;gap:5px}
-.cl{display:grid;grid-template-columns:56px 50px 1fr 70px 80px;align-items:center;height:49px;border-radius:10px;padding:0 16px 0 0;overflow:hidden;font:800 32px/1 B;text-transform:uppercase;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.55)}
+.cl{display:grid;grid-template-columns:56px 1fr 70px 80px;gap:0 18px;align-items:center;height:49px;border-radius:10px;padding:0 16px 0 0;overflow:hidden;font:800 32px/1 B;text-transform:uppercase;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.55)}
 .cl .pos{height:100%;display:grid;place-items:center;background:rgba(0,0,0,.25);font:900 30px B}
-.cl .mg{justify-self:center}
 .cl .dr{text-align:right;font:700 22px M;opacity:.85}.cl .pt{text-align:right;font:900 40px B}
 .rim{position:absolute;left:0;right:0;bottom:34px;text-align:center;font:500 24px M;color:rgba(255,255,255,.78);z-index:3}
 .fonte{position:absolute;left:0;right:0;bottom:72px;text-align:center;font:500 18px M;color:rgba(255,255,255,.5);z-index:3}`;
   const dr = (d) => (d > 0 ? `+${d}` : String(d));
-  const righe = D.classifica.map((r) => `<div class="cl" style="background:linear-gradient(90deg,${col(r.club)},color-mix(in srgb,${col(r.club)} 45%,${NAVY}) 70%)"><span class="pos">${r.pos}</span><span class="mg">${maglia(r.club, 34, '', 'rgba(255,255,255,.85)')}</span><span>${esc(nome(r.club))}</span><span class="dr">${dr(r.diff)}</span><span class="pt">${r.punti}</span></div>`).join('');
+  const righe = D.classifica.map((r) => `<div class="cl" style="background:linear-gradient(90deg,${col(r.club)},color-mix(in srgb,${col(r.club)} 45%,${NAVY}) 70%)"><span class="pos">${r.pos}</span><span>${esc(nome(r.club))}</span><span class="dr">${dr(r.diff)}</span><span class="pt">${r.punti}</span></div>`).join('');
   return doc(css, `<img class="logo" src="${LOGO}"><div class="testa"><div class="occ">${FUTSAL ? 'Futsal · ' : ''}${n}ª giornata</div><div class="tit">Classifica</div></div><div class="corpo">${righe}</div><div class="fonte">Dai risultati e dalla classifica ufficiale della federazione</div><div class="rim">${RIMANDO}</div>`);
 }
 
@@ -159,7 +166,7 @@ function risultati() {
 .tit{position:absolute;left:0;right:0;top:468px;text-align:center;z-index:3;font:900 80px/.9 B;text-transform:uppercase;letter-spacing:2px;text-shadow:0 4px 20px rgba(0,0,0,.5)}
 .tit span{display:block;font:700 22px M;letter-spacing:6px;color:${AZ}}
 .griglia{position:absolute;left:44px;right:44px;top:582px;z-index:3;display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.c{display:grid;grid-template-columns:76px 1fr 40px 1fr 76px;align-items:center;height:110px;padding:0 10px;border-radius:16px;background:rgba(10,20,48,.45);backdrop-filter:blur(10px) saturate(1.2);border:1.5px solid rgba(255,255,255,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.c{display:grid;grid-template-columns:76px 1fr 1fr 76px;align-items:center;height:110px;padding:0 10px;border-radius:16px;background:rgba(10,20,48,.45);backdrop-filter:blur(10px) saturate(1.2);border:1.5px solid rgba(255,255,255,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
 .sq{display:flex;flex-direction:column;align-items:center;gap:2px;font:800 20px/1 B;letter-spacing:1px}
 .g{text-align:center;font:900 84px/1 B}.g.p{opacity:.55}.g.x{font-size:30px;line-height:1.1}
 .f{justify-self:center;width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,255,255,.7);display:grid;place-items:center;font:700 13px M}
@@ -171,12 +178,19 @@ function risultati() {
     const finita = p.gc !== null && p.go !== null;
     // rinviata o sospesa: al posto del punteggio la parola della federazione
     const mezzo = finita
-      ? `<div class="g${p.gc < p.go ? ' p' : ''}">${p.gc}</div><div class="f">F</div><div class="g${p.go < p.gc ? ' p' : ''}">${p.go}</div>`
-      : `<div class="g x" style="grid-column:2/5">${esc(p.stato ?? 'da giocare')}</div>`;
+      ? `<div class="g${p.gc < p.go ? ' p' : ''}">${p.gc}</div><div class="g${p.go < p.gc ? ' p' : ''}">${p.go}</div>`
+      : `<div class="g x" style="grid-column:2/4">${esc(p.stato ?? 'da giocare')}</div>`;
     return `<div class="c"><div class="sq">${maglia(p.casa, 42)}${esc(sigla(p.casa))}</div>${mezzo}<div class="sq">${maglia(p.ospite, 42)}${esc(sigla(p.ospite))}</div></div>`;
   };
   const credito = foto ? `<div class="cred">© FSGC / ${esc(arg('fotografo'))}${process.argv.includes('--archivio') ? " · foto d'archivio" : ''}</div>` : '';
-  const sotto = [arg('frase'), 'F = finale', 'dai referti ufficiali'].filter(Boolean).join(' · ');
+  // sotto la foto: chi è, dove gioca, gol e assist della giornata (Andrea, 10/12), dai referti
+  const chiE = foto && (D.protagonisti ?? []).find((x) => x.nome.toLowerCase() === arg('giocatore').toLowerCase());
+  if (foto && !chiE) console.log(`attenzione: ${arg('giocatore')} non ha gol né assist nella ${n}ª giornata: scegli uno che ha segnato`);
+  const partitaDi = chiE && D.risultati.find((p) => p.casa === chiE.club || p.ospite === chiE.club);
+  const numeri = chiE ? [chiE.gol && `${chiE.gol} ${chiE.gol === 1 ? 'gol' : 'gol'}`, chiE.assist && `${chiE.assist} assist`].filter(Boolean).join(' e ') : '';
+  const sotto = arg('frase') ?? (chiE
+    ? `${nome(chiE.club)} · ${numeri} in ${nome(partitaDi.casa)}-${nome(partitaDi.ospite)} ${partitaDi.gc}-${partitaDi.go}`
+    : 'Dai referti ufficiali');
   const chi = foto ? `<div class="chi"><i></i><div>${esc(arg('giocatore'))}<small>${esc(sotto)}</small></div></div>` : `<div class="chi"><i></i><div><small>${esc(sotto)}</small></div></div>`;
   // nella storia la foto e il velo coprono tutto lo schermo, non solo il riquadro centrale
   const storiaCss = STORIA ? 'body>.ft,body>.velo{height:1920px}.fondo{background:none}' : '';
