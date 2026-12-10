@@ -189,7 +189,11 @@ Sul sito escono almeno 2 articoli al giorno, programmati con la data futura (Ale
 
 ### Ritmo
 
-Due post al giorno, alle 12:00 e alle 18:00, e una storia al giorno: alle 20:00 nei giorni normali, alle 9:30 se annuncia un evento del giorno stesso, a fine partita nei giorni di gara (Andrea, 07/12). Con il piano gratuito di Buffer (10 programmati) si coprono circa tre giorni alla volta.
+Ogni giorno due post, alle 12:00 e alle 18:00, e due storie, alle 9:30 e alle 20:00; nei giorni di gara la storia della sera va a fine partite (Andrea, 10/12). Fuori dal weekend al massimo un post al giorno di calcio o futsal: l'altro è su un altro sport (volley, basket, tennis, ciclismo, atletica, motori, roller, eventi). Se non c'è una notizia vera, un numero o una curiosità verificata, mai riempitivi.
+
+Il calcio nella settimana con la giornata nel weekend: domenica, appena finiscono le partite, risultati con la foto e classifica in un carosello; lunedì alle 12 la Top 11; martedì alle 12 la classifica marcatori; giovedì o venerdì alle 12 «Si gioca» con le partite della giornata dopo; sabato e domenica una storia a fine partite.
+
+Il piano gratuito di Buffer tiene 10 post programmati, meno di tre giorni: ogni mattina un'attività programmata riempie i posti liberi e manda il resoconto ad Andrea. Non cancella mai post.
 
 ### Senza foto
 
