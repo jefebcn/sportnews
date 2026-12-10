@@ -14,11 +14,11 @@ import { hrefPartita } from '@/lib/indirizzi';
 
 const NOME: Record<SportDati, string> = { calcio: 'Campionato del Titano', futsal: 'Futsal' };
 
-function Testata({ sport, titolo, sotto }: { sport: SportDati; titolo: string; sotto?: string }) {
+export function Testata({ sport, titolo, sotto, occhiello }: { sport: SportDati; titolo: string; sotto?: string; occhiello?: string }) {
   return (
     <div className="bg-notte text-white">
       <div className="contenitore py-8 sm:py-10">
-        <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand">{NOME[sport]}</p>
+        <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand">{occhiello ?? NOME[sport]}</p>
         <h1 className="titolo mt-1 text-5xl sm:text-6xl">{titolo}</h1>
         {sotto ? <p className="mt-2 text-sm text-white/70">{sotto}</p> : null}
         <nav aria-label="Sottosezioni" className="mt-5 flex flex-wrap gap-2">
@@ -27,6 +27,7 @@ function Testata({ sport, titolo, sotto }: { sport: SportDati; titolo: string; s
             [`/${sport}/risultati`, 'Risultati'],
             [`/${sport}/classifica`, 'Classifica'],
             [`/${sport}/calendario`, 'Calendario'],
+            ...(sport === 'calcio' ? [['/calcio/coppa', 'Coppa']] : []),
           ].map(([href, nome]) => (
             <Link key={href} href={href} className="rounded-full border border-white/20 px-3.5 py-1.5 text-sm font-semibold text-white no-underline hover:border-brand hover:text-brand">
               {nome}

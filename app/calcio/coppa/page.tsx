@@ -1,0 +1,179 @@
+import type { Metadata } from 'next';
+import { Testata } from '@/components/PagineSport';
+import { Squadra } from '@/components/Squadra';
+import { datiDi, type DatiSport } from '@/lib/dati';
+import { eAmmessa, nomeLato, quando, squadreDi, type Accoppiamento, type Ammessa, type Gara, type Lato, type SquadraCoppa, type Turno } from '@/lib/dati/coppa-lettura';
+import { coppaFsgc } from '@/lib/dati/fsgc';
+
+export const revalidate = 600;
+export const metadata: Metadata = {
+  title: 'Coppa, il tabellone',
+  description: 'Il tabellone della Coppa di calcio: risultati di andata e ritorno, chi passa il turno, chi è eliminato e le prossime gare.',
+  alternates: { canonical: '/calcio/coppa' },
+};
+
+const FASE: Record<Gara['fase'], string> = { andata: 'Andata', ritorno: 'Ritorno', unica: 'Gara' };
+
+/** Nome e colore come nel resto del sito; se la società non è nei dati, quelli della federazione. */
+function come(d: DatiSport, s: SquadraCoppa) {
+  const c = d.club.get(s.id);
+  return { nome: c?.nome ?? s.nome, colore: c?.colore ?? s.colore };
+}
+
+const DI_TURNO: Record<Turno['nome'], (f: Gara['fase']) => string> = {
+  'Turno preliminare': (f) => (f === 'unica' ? 'turno preliminare' : `${f} del turno preliminare`),
+  Ottavi: (f) => (f === 'unica' ? 'ottavi' : `${f} degli ottavi`),
+  Quarti: (f) => (f === 'unica' ? 'quarti' : `${f} dei quarti`),
+  Semifinali: (f) => (f === 'unica' ? 'semifinale' : `${f} della semifinale`),
+  Finale: () => 'finale',
+};
+
+const nomeGara = (d: DatiSport, g: Gara) =>
+  `${come(d, { id: g.casa, nome: g.nomeCasa, colore: null }).nome}-${come(d, { id: g.ospite, nome: g.nomeOspite, colore: null }).nome}`;
+
+function RigaLato({ d, a, lato }: { d: DatiSport; a: Accoppiamento; lato: Lato }) {
+  if (!('squadra' in lato)) {
+    return <p className="py-1 text-sm italic text-grigio">{nomeLato(lato)}</p>;
+  }
+  const s = lato.squadra;
+  const { nome, colore } = come(d, s);
+  const passa = a.passa === s.id;
+  const fuori = a.passa !== null && !passa;
+  const gol = a.gare.map((g) => (g.gc === null ? null : g.casa === s.id ? g.gc : g.go));
+  const tot = a.totale ? a.totale[a.lati.indexOf(lato)] : null;
+  return (
+    <div className={`flex items-center gap-2 py-1 ${fuori ? 'text-notte/40' : 'text-notte'}`}>
+      <Squadra nome={nome} colore={colore} grassetto={passa} className={`flex-1 text-sm ${fuori ? 'opacity-60' : ''}`} />
+      {gol.map((n, i) => (
+        <span key={i} className="numero w-6 text-center text-base">{n ?? '–'}</span>
+      ))}
+      {a.gare.length > 1 ? (
+        <span className={`numero w-7 border-l border-notte/10 text-center text-base ${passa ? 'font-bold' : ''}`}>{tot ?? ''}</span>
+      ) : null}
+      <span className="w-4 text-center text-sm font-bold text-profondo" aria-hidden>{passa ? '✓' : ''}</span>
+      {passa ? <span className="sr-only">passa il turno</span> : fuori ? <span className="sr-only">eliminata</span> : null}
+    </div>
+  );
+}
+
+function Carta({ d, a, turno }: { d: DatiSport; a: Accoppiamento; turno: Turno['nome'] }) {
+  const doppia = a.gare.length > 1;
+  const nota: string[] = [];
+  if (a.rigori) {
+    const [x, y] = a.rigori;
+    const s = squadreDi(a);
+    const vince = x > y ? s[0] : s[1];
+    nota.push(`Passa ${come(d, vince).nome} ai rigori, ${Math.max(x, y)}-${Math.min(x, y)}`);
+  }
+  if (a.prossima) nota.push(`${FASE[a.prossima.fase]}: ${quando(a.prossima.data)}`);
+  else if (!a.gare.length) nota.push('Date da definire');
+  if (a.passa && turno === 'Finale') nota.unshift(`Vince la Coppa: ${come(d, squadreDi(a).find((s) => s.id === a.passa)!).nome}`);
+  return (
+    <div className="scheda px-3 py-2">
+      {doppia ? (
+        <div className="flex justify-end gap-2 text-[10px] font-semibold uppercase tracking-wider text-grigio" aria-hidden>
+          <span className="w-6 text-center">and.</span>
+          <span className="w-6 text-center">rit.</span>
+          <span className="w-7 text-center">tot.</span>
+          <span className="w-4" />
+        </div>
+      ) : null}
+      <RigaLato d={d} a={a} lato={a.lati[0]} />
+      <RigaLato d={d} a={a} lato={a.lati[1]} />
+      {nota.length ? <p className="mt-1 border-t border-notte/10 pt-1.5 text-xs text-grigio">{nota.join(' · ')}</p> : null}
+    </div>
+  );
+}
+
+function CartaAmmessa({ d, v }: { d: DatiSport; v: Ammessa }) {
+  const { nome, colore } = come(d, v.squadra);
+  return (
+    <div className="rounded-lg border border-dashed border-notte/20 px-3 py-2.5">
+      <Squadra nome={nome} colore={colore} className="text-sm text-notte" />
+      <p className="mt-1 text-xs text-grigio">
+        {v.detentrice ? 'Detentrice, ' : ''}ammessa direttamente {v.turno === 'Quarti' ? 'ai quarti' : v.turno === 'Ottavi' ? 'agli ottavi' : v.turno === 'Semifinali' ? 'alle semifinali' : `al turno: ${v.turno.toLowerCase()}`}
+      </p>
+    </div>
+  );
+}
+
+export default async function Pagina() {
+  const [coppa, d] = await Promise.all([coppaFsgc(), datiDi('calcio')]);
+  const prossime = coppa?.turni.flatMap((t) => t.accoppiamenti.filter((a) => a.prossima).map((a) => ({ t, a, g: a.prossima! }))) ?? [];
+  const ordina = (s: string | null) => (s ? s.replace(/^(\d{2})\/(\d{2})\/(\d{4}) (.*)$/, '$3$2$1 $4') : '~');
+  prossime.sort((x, y) => ordina(x.g.data).localeCompare(ordina(y.g.data)));
+  const prossima = prossime[0];
+  const vincitrice = coppa?.vincitrice ? come(d, coppa.vincitrice).nome : null;
+
+  return (
+    <>
+      <Testata sport="calcio" occhiello="Calcio" titolo="Coppa" sotto="Il tabellone: chi passa il turno, chi è eliminato, le prossime gare" />
+      <div className="contenitore mt-8">
+        {!coppa ? (
+          <p className="scheda px-4 py-6 text-center text-grigio">Il tabellone della federazione al momento non risponde. Riprova tra qualche minuto.</p>
+        ) : (
+          <>
+            {vincitrice ? (
+              <p className="scheda mb-6 px-4 py-3 text-notte">
+                <span className="font-bold">{vincitrice}</span> ha vinto la Coppa.
+              </p>
+            ) : prossima ? (
+              <p className="scheda mb-6 px-4 py-3 text-sm text-notte">
+                <span className="font-bold">Prossima gara</span>: {nomeGara(d, prossima.g)}, {DI_TURNO[prossima.t.nome](prossima.g.fase)}, {quando(prossima.g.data)}
+              </p>
+            ) : null}
+
+            <div>
+              <div className={`grid gap-6 lg:gap-4 ${coppa.turni.length >= 5 ? 'lg:grid-cols-5' : 'lg:grid-cols-4'}`}>
+                {coppa.turni.map((t) => (
+                  <section key={t.nome} aria-labelledby={`turno-${t.nome}`} className="flex flex-col">
+                    <h2 id={`turno-${t.nome}`} className="sezione-titolo mb-3">{t.nome}</h2>
+                    <div className="flex flex-1 flex-col justify-around gap-3">
+                      {t.colonna.length ? (
+                        t.colonna.map((v, i) => (eAmmessa(v) ? <CartaAmmessa key={`a${i}`} d={d} v={v} /> : <Carta key={i} d={d} a={v} turno={t.nome} />))
+                      ) : (
+                        <p className="rounded-lg border border-dashed border-notte/20 px-3 py-4 text-center text-sm text-grigio">Accoppiamenti non ancora decisi</p>
+                      )}
+                    </div>
+                  </section>
+                ))}
+              </div>
+            </div>
+
+            <p className="mt-6 text-xs text-grigio">
+              In grassetto, con ✓, chi passa il turno; in grigio chi è eliminato. Nei turni di andata e ritorno passa chi segna più gol nelle due gare; in parità
+              supplementari e rigori, senza la regola dei gol in trasferta. Risultati dal tabellone della federazione.
+            </p>
+
+            {coppa.albo.length ? (
+              <section aria-labelledby="albo" className="mt-10 max-w-md">
+                <h2 id="albo" className="sezione-titolo mb-3">Albo d&apos;oro</h2>
+                <ol className="scheda divide-y divide-notte/5 px-4 py-1 text-sm">
+                  {coppa.albo.slice(0, 10).map((r) => (
+                    <li key={r.stagione} className="flex justify-between gap-4 py-1.5">
+                      <span className="numero text-grigio">{r.stagione}</span>
+                      <span className="font-semibold text-notte">{r.id ? (d.club.get(r.id)?.nome ?? r.vincitore) : r.vincitore}</span>
+                    </li>
+                  ))}
+                </ol>
+                {coppa.albo.length > 10 ? (
+                  <details className="mt-2 text-sm">
+                    <summary className="cursor-pointer font-semibold text-profondo">Tutte le edizioni ({coppa.albo.length})</summary>
+                    <ol className="scheda mt-2 divide-y divide-notte/5 px-4 py-1">
+                      {coppa.albo.slice(10).map((r) => (
+                        <li key={r.stagione} className="flex justify-between gap-4 py-1.5">
+                          <span className="numero text-grigio">{r.stagione}</span>
+                          <span className="font-semibold text-notte">{r.vincitore}</span>
+                        </li>
+                      ))}
+                    </ol>
+                  </details>
+                ) : null}
+              </section>
+            ) : null}
+          </>
+        )}
+      </div>
+    </>
+  );
+}

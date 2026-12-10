@@ -25,6 +25,8 @@ Nessuno, oltre ad Alex, tocca Vercel, le variabili d'ambiente o le chiavi.
 
 **Apertura della home.** La notizia grande in cima cambia da sola man mano che escono gli articoli: un articolo con `evidenza: true` resta in apertura solo nelle prime 24 ore dall'uscita; poi va in apertura il più recente con la foto, se è uscito nelle ultime 48 ore; altrimenti il più recente in assoluto (regole in `lib/contenuti/evidenza.ts`).
 
+**Tabellone della Coppa** (`/calcio/coppa`). Si aggiorna da solo dalla pagina della Coppa sul sito della federazione: risultati di andata e ritorno, chi passa, la detentrice ammessa ai quarti, la prossima gara, l'albo d'oro. Quando la federazione annuncia un sorteggio (es. le semifinali) prima di metterlo nel tabellone, si scrive in `lib/dati/coppa-sorteggi.ts` con la fonte; appena il tabellone lo mostra, vale la pagina della federazione.
+
 ## Le foto
 
 - Per il calcio e il futsal si usano le foto del catalogo FantaTitano: foto FSGC scelte a mano, con fotografo e soggetto verificati.

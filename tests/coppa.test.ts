@@ -1,0 +1,161 @@
+import { describe, expect, it } from 'vitest';
+import { alboDoro, costruisciCoppa, eAmmessa, nomeLato, quando, squadreDi, tabelloneCoppa, type Accoppiamento } from '../lib/dati/coppa-lettura';
+
+/* HTML di prova con la stessa forma del «Tabellone» della pagina della federazione */
+const riga = (nome: string, gol?: number, rigori?: number, vince = false) => `
+  <div class="row mb-2">
+    <div class="col-8"><img src="x.png" class="little-logo" alt="logo ${nome}"><span>${nome}</span></div>
+    <div class="col-1 d-flex"><span class="team-square-color" style="color: #E41111"><i class="fa-solid fa-shield"></i></span></div>
+    <div class="col-2 d-flex align-items-center p-0">
+      <span>${gol ?? ''}</span>${rigori !== undefined ? `\n<span class="ms-2">(${rigori})</span>` : ''}
+    </div>
+    <div class="col-1 d-flex p-0"><span>${vince ? '<i class="fa-solid fa-caret-left"></i>' : ''}</span></div>
+  </div>`;
+type G = [string, number | undefined, string, number | undefined, string, number?, number?];
+const gara = ([c, gc, o, go, data, rc, ro]: G) => `
+  <div class="col-12 col-md-6 d-flex">
+    <a href="https://www.fsgc.sm/it/partita/${c}-${o}/1" class="d-flex w-100 text-reset">
+      <div class="col-9">${riga(c, gc, rc)}${riga(o, go, ro)}</div>
+      <div class="col-3"><span>${data}\n20:45</span></div>
+    </a>
+  </div>`;
+const turno = (nome: string, gare: G[]) => `
+  <div class="col-12"><div class="bg-primary p-3 text-white"><span>${nome}</span></div>
+  <div class="row g-0">${gare.map(gara).join('')}</div></div>`;
+const pagina = (turni: string, albo: [string, string][] = []) => `
+  <div class="tab-pane fade" id="pills-calendar">qui il calendario: <span>Ottavi | andata</span></div>
+  <div class="tab-pane fade" id="pills-ranking" role="tabpanel">${turni}</div>
+  <div class="tab-pane fade" id="pills-honours-list"><table><thead><tr><th>Anno</th><th>Vincitore</th></tr></thead><tbody>
+  ${albo.map(([a, v]) => `<tr><td class="p-3">${a}</td><td class="p-3">${v}</td></tr>`).join('')}
+  </tbody></table></div>`;
+
+const STAGIONE = pagina(
+  turno('Ottavi | andata', [
+    ['Domagnano', 3, 'Faetano', 1, '08/09/2026'],
+    ['San Giovanni', 0, 'Cosmos', 1, '09/09/2026'],
+    ['Pennarossa', 3, 'Cailungo', 0, '09/09/2026'],
+  ]) +
+    turno('Ottavi | ritorno', [
+      ['Faetano', 2, 'Domagnano', 4, '27/10/2026'],
+      ['Cosmos', 1, 'San Giovanni', 1, '28/10/2026'],
+      ['Cailungo', 1, 'Pennarossa', 4, '28/10/2026'],
+    ]) +
+    turno('Quarti | andata', [
+      ['La Fiorita', 0, 'Cosmos', 1, '25/11/2026'],
+      ['Domagnano', 2, 'Pennarossa', 1, '09/12/2026'],
+    ]) +
+    turno('Quarti | ritorno', [
+      ['Cosmos', 3, 'La Fiorita', 0, '09/12/2026'],
+      ['Pennarossa', undefined, 'Domagnano', undefined, '15/12/2026'],
+    ]),
+  [
+    ['2025-26', 'La Fiorita'],
+    ['2024-25', 'Virtus'],
+  ],
+);
+
+describe('lettura del tabellone della Coppa', () => {
+  it('legge turni, fasi, squadre, gol e date solo dal pannello del tabellone', () => {
+    const g = tabelloneCoppa(STAGIONE);
+    expect(g).toHaveLength(10);
+    expect(g[0]).toMatchObject({ turno: 'Ottavi', fase: 'andata', casa: 'domagnano', ospite: 'faetano', gc: 3, go: 1, rc: null, data: '08/09/2026 20:45' });
+    expect(g[0].coloreCasa).toBe('#E41111');
+    expect(g[0].url).toBe('https://www.fsgc.sm/it/partita/Domagnano-Faetano/1');
+    expect(g.at(-1)).toMatchObject({ turno: 'Quarti', fase: 'ritorno', casa: 'pennarossa', gc: null, go: null, data: '15/12/2026 20:45' });
+  });
+
+  it('legge i rigori tra parentesi', () => {
+    const g = tabelloneCoppa(pagina(turno('Finale', [['Tre Fiori', 1, 'La Fiorita', 1, '23/05/2026', 3, 4]])));
+    expect(g[0]).toMatchObject({ turno: 'Finale', fase: 'unica', gc: 1, go: 1, rc: 3, ro: 4 });
+  });
+
+  it('pagina senza tabellone: nessuna gara', () => {
+    expect(tabelloneCoppa('<html><body>niente</body></html>')).toEqual([]);
+  });
+
+  it("legge l'albo d'oro dalla stagione più recente", () => {
+    expect(alboDoro(STAGIONE)).toEqual([
+      { stagione: '2025-26', vincitore: 'La Fiorita', id: 'lafiorita' },
+      { stagione: '2024-25', vincitore: 'Virtus', id: 'virtus' },
+    ]);
+  });
+});
+
+describe('costruzione del tabellone', () => {
+  const ids = (a: Accoppiamento) => squadreDi(a).map((s) => s.id);
+
+  it('somma andata e ritorno, segna chi passa e lascia aperto il turno non finito', () => {
+    const c = costruisciCoppa(tabelloneCoppa(STAGIONE), alboDoro(STAGIONE));
+    const ottavi = c.turni.find((t) => t.nome === 'Ottavi')!;
+    const domFae = ottavi.accoppiamenti.find((a) => ids(a).includes('faetano'))!;
+    expect(domFae.totale).toEqual([7, 3]);
+    expect(domFae.passa).toBe('domagnano');
+    const sgCos = ottavi.accoppiamenti.find((a) => ids(a).includes('cosmos'))!;
+    expect(sgCos.totale).toEqual([1, 2]);
+    expect(sgCos.passa).toBe('cosmos');
+
+    const quarti = c.turni.find((t) => t.nome === 'Quarti')!;
+    const aperto = quarti.accoppiamenti.find((a) => ids(a).includes('domagnano'))!;
+    expect(aperto.totale).toBeNull();
+    expect(aperto.passa).toBeNull();
+    expect(aperto.prossima?.data).toBe('15/12/2026 20:45');
+    expect(quando(aperto.prossima!.data)).toBe('15/12, ore 20:45');
+  });
+
+  it('la detentrice ammessa ai quarti sta nella colonna degli ottavi, accanto a chi incontrerà', () => {
+    const c = costruisciCoppa(tabelloneCoppa(STAGIONE), alboDoro(STAGIONE));
+    const ottavi = c.turni.find((t) => t.nome === 'Ottavi')!;
+    expect(ottavi.ammesse).toEqual([{ squadra: expect.objectContaining({ id: 'lafiorita' }), turno: 'Quarti', detentrice: true }]);
+    // quarti nell'ordine della pagina: La Fiorita-Cosmos, poi Domagnano-Pennarossa
+    const colonna = ottavi.colonna.map((v) => (eAmmessa(v) ? `*${v.squadra.id}` : ids(v).join('-')));
+    expect(colonna).toEqual(['*lafiorita', 'sangiovanni-cosmos', 'domagnano-faetano', 'pennarossa-cailungo']);
+  });
+
+  it('senza sorteggio noto le semifinali restano da decidere; la finale si costruisce dalle semifinali', () => {
+    const c = costruisciCoppa(tabelloneCoppa(STAGIONE));
+    expect(c.turni.map((t) => [t.nome, t.accoppiamenti.length])).toEqual([
+      ['Ottavi', 3],
+      ['Quarti', 2],
+      ['Semifinali', 0],
+      ['Finale', 0],
+    ]);
+  });
+
+  it('con il sorteggio noto: semifinale con «la vincente di» e finale tra le vincenti', () => {
+    const c = costruisciCoppa(tabelloneCoppa(STAGIONE), [], [
+      { turno: 'Semifinali', accoppiamenti: [['cosmos', ['domagnano', 'pennarossa']]], fonte: 'https://www.fsgc.sm/' },
+    ]);
+    const semi = c.turni.find((t) => t.nome === 'Semifinali')!;
+    expect(semi.accoppiamenti).toHaveLength(1);
+    expect(semi.accoppiamenti[0].daSorteggio).toBe(true);
+    expect(nomeLato(semi.accoppiamenti[0].lati[0])).toBe('Cosmos');
+    expect(nomeLato(semi.accoppiamenti[0].lati[1])).toBe('Vincente Domagnano-Pennarossa');
+  });
+
+  it('un sorteggio con squadre che non sono nel turno di prima si ignora', () => {
+    const c = costruisciCoppa(tabelloneCoppa(STAGIONE), [], [
+      { turno: 'Semifinali', accoppiamenti: [['virtus', 'tremonti' as string]], fonte: 'https://www.fsgc.sm/' },
+    ]);
+    expect(c.turni.find((t) => t.nome === 'Semifinali')!.accoppiamenti).toEqual([]);
+  });
+
+  it('finale decisa ai rigori: vince chi ne segna di più', () => {
+    const html = pagina(
+      turno('Semifinale | andata', [
+        ['Virtus', 0, 'Tre Fiori', 0, '04/03/2026'],
+        ['La Fiorita', 0, 'Juvenes Dogana', 0, '04/03/2026'],
+      ]) +
+        turno('Semifinale | ritorno', [
+          ['Tre Fiori', 1, 'Virtus', 0, '18/03/2026'],
+          ['Juvenes Dogana', 1, 'La Fiorita', 2, '18/03/2026'],
+        ]) +
+        turno('Finale', [['Tre Fiori', 1, 'La Fiorita', 1, '23/05/2026', 3, 4]]),
+    );
+    const c = costruisciCoppa(tabelloneCoppa(html));
+    const finale = c.turni.find((t) => t.nome === 'Finale')!.accoppiamenti[0];
+    expect(finale.rigori).toEqual([3, 4]);
+    expect(finale.passa).toBe('lafiorita');
+    expect(c.vincitrice?.id).toBe('lafiorita');
+    expect(c.turni.find((t) => t.nome === 'Semifinali')!.accoppiamenti.map((a) => a.passa)).toEqual(['trefiori', 'lafiorita']);
+  });
+});
