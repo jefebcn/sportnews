@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { hrefPartita } from '@/lib/indirizzi';
+import { SPORT } from '@/lib/sport';
 import { chiaveLive, type PartitaLive, type Tempo } from '@/lib/dati/live';
 
 export type VoceBarra = {
@@ -111,7 +112,7 @@ export function BarraLiveClient({ voci }: { voci: VoceBarra[] }) {
               {giocando ? (
                 <span aria-hidden className="punto-live" />
               ) : (
-                <span aria-hidden className="h-2 w-2 rounded-full" style={{ backgroundColor: v.sport === 'calcio' ? '#2EA8FF' : '#FF4B2B' }} />
+                <span aria-hidden className="h-2 w-2 rounded-full" style={{ backgroundColor: SPORT[v.sport === 'calcio' ? 'calcio' : 'futsal'].colore }} />
               )}
               <span className="text-sm font-semibold" title={`${v.casaNome} - ${v.ospiteNome}`}>
                 <span className="sr-only">{v.sport === 'calcio' ? 'Calcio' : 'Futsal'}: {v.casaNome} contro {v.ospiteNome}</span>
