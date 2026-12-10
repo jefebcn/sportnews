@@ -1,6 +1,7 @@
 ---
 formato: numeri
 sport: calcio
+sfondo: calcio-bandierina
 occhiello: I numeri del Titano
 titolo: ["Gol subiti *in casa"]
 corpo: 110

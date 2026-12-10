@@ -1,6 +1,7 @@
 ---
 formato: classifica
 sport: calcio
+sfondo: calcio-linee
 occhiello: Campionato del Titano · dopo la 12ª
 titolo: ["Chi insegue", "*la Folgore"]
 corpo: 110

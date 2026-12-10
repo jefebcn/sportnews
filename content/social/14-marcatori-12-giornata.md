@@ -1,6 +1,7 @@
 ---
 formato: risultati
 sport: calcio
+sfondo: calcio-pallone
 occhiello: Campionato del Titano · dopo la 12ª
 titolo: ["*Marcatori"]
 elenco:

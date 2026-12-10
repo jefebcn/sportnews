@@ -1,6 +1,7 @@
 ---
 formato: partite
 sport: calcio
+sfondo: calcio-linee
 occhiello: Domenica 13 dicembre · 13ª giornata
 titolo: ["Oggi *in campo"]
 elenco:
