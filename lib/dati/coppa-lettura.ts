@@ -102,10 +102,11 @@ export function tabelloneCoppa(html: string): Gara[] {
   return gare;
 }
 
-/** La stagione mostrata dalla pagina (il bottone evidenziato): «2025 - 2026» → «2025-26». */
+/** La stagione mostrata dalla pagina (il bottone evidenziato): «2025 - 2026» → «2025-26», «2026 - 2026» → «2026». */
 export function stagioneMostrata(html: string): string | null {
   const m = html.match(/<a class="[^"]*\bbg-primary\b[^"]*" href="[^"]*season_id=\d+"[^>]*>\s*(\d{4})\s*-\s*(\d{4})\s*<\/a>/);
-  return m ? `${m[1]}-${m[2].slice(2)}` : null;
+  if (!m) return null;
+  return m[1] === m[2] ? m[1] : `${m[1]}-${m[2].slice(2)}`;
 }
 
 export type Albo = { stagione: string; vincitore: string; id: string | null };
@@ -316,6 +317,23 @@ export function costruisciCoppa(gare: Gara[], albo: Albo[] = [], sorteggi: Sorte
   const finale = turni.find((t) => t.nome === 'Finale')?.accoppiamenti[0];
   const vinta = finale?.passa ? squadreDi(finale).find((s) => s.id === finale.passa) ?? null : null;
   return { turni, vincitrice: vinta, detentrice, albo, stagione };
+}
+
+export type Supercoppa = {
+  /** la gara dell'edizione mostrata dalla pagina (null se non ancora in calendario) */
+  partita: Accoppiamento | null;
+  stagione: string | null;
+  albo: Albo[];
+};
+
+/**
+ * La Supercoppa (gara unica tra chi ha vinto il campionato e chi ha vinto la Coppa): la pagina
+ * della federazione ha lo stesso «Tabellone» della Coppa, con la sola «Finale».
+ */
+export function supercoppa(html: string): Supercoppa {
+  const gare = tabelloneCoppa(html).filter((g) => g.turno === 'Finale');
+  const partita = gare.length ? costruisciCoppa(gare).turni.find((t) => t.nome === 'Finale')?.accoppiamenti[0] ?? null : null;
+  return { partita, stagione: stagioneMostrata(html), albo: alboDoro(html) };
 }
 
 /** «15/12/2026 20:45» → «15/12, ore 20:45» */

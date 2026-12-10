@@ -8,7 +8,7 @@ import { cache } from 'react';
 import { AGGIORNA_OGNI } from './fonte';
 import { calendarioFsgc, classificaUfficiale, partiteLiveFsgc, type LiveFsgc, type RigaUfficiale } from './fsgc-lettura';
 import { schedaPartitaDa, type SchedaPartita } from './fsgc-partita';
-import { alboDoro, costruisciCoppa, stagioneMostrata, tabelloneCoppa, type Coppa } from './coppa-lettura';
+import { alboDoro, costruisciCoppa, stagioneMostrata, supercoppa, tabelloneCoppa, type Coppa, type Supercoppa } from './coppa-lettura';
 import { SORTEGGI_COPPA } from './coppa-sorteggi';
 import type { Esito, SportDati } from './modello';
 
@@ -17,6 +17,10 @@ const PAGINE: Record<SportDati, string> = {
   futsal: 'https://www.fsgc.sm/it/campionato/campionato-sammarinese-di-futsal/4',
 };
 const LIVE = 'https://www.fsgc.sm/it/live';
+const SUPERCOPPA: Record<SportDati, string> = {
+  calcio: 'https://www.fsgc.sm/it/campionato/supercoppa-sammarinese/3',
+  futsal: 'https://www.fsgc.sm/it/campionato/supercoppa-sammarinese-di-futsal/6',
+};
 const COPPA: Record<SportDati, string> = {
   calcio: 'https://www.fsgc.sm/it/campionato/coppa-titano/2',
   futsal: 'https://www.fsgc.sm/it/campionato/titano-futsal-cup/5',
@@ -63,6 +67,14 @@ export const coppaFsgc = cache(async (sport: SportDati): Promise<Coppa | null> =
   if (!html) return null;
   const gare = tabelloneCoppa(html);
   return gare.length ? costruisciCoppa(gare, alboDoro(html), SORTEGGI_COPPA[sport], stagioneMostrata(html)) : null;
+});
+
+/** La Supercoppa dalla pagina della federazione (null se non risponde o non ha né gara né albo d'oro). */
+export const supercoppaFsgc = cache(async (sport: SportDati): Promise<Supercoppa | null> => {
+  const html = await pagina(SUPERCOPPA[sport], AGGIORNA_OGNI);
+  if (!html) return null;
+  const s = supercoppa(html);
+  return s.partita || s.albo.length ? s : null;
 });
 
 /** Le partite di oggi come le mostra la federazione, aggiornate ogni 30 secondi (null se non risponde). */

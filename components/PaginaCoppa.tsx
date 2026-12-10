@@ -1,8 +1,8 @@
 import { Testata } from './PagineSport';
 import { Squadra } from './Squadra';
 import { datiDi, type DatiSport } from '@/lib/dati';
-import { eAmmessa, nomeLato, quando, squadreDi, type Accoppiamento, type Ammessa, type Gara, type Lato, type SquadraCoppa, type Turno } from '@/lib/dati/coppa-lettura';
-import { coppaFsgc } from '@/lib/dati/fsgc';
+import { eAmmessa, type Albo, type Supercoppa, nomeLato, quando, squadreDi, type Accoppiamento, type Ammessa, type Gara, type Lato, type SquadraCoppa, type Turno } from '@/lib/dati/coppa-lettura';
+import { coppaFsgc, supercoppaFsgc } from '@/lib/dati/fsgc';
 import type { SportDati } from '@/lib/dati/modello';
 
 const FASE: Record<Gara['fase'], string> = { andata: 'Andata', ritorno: 'Ritorno', unica: 'Gara' };
@@ -58,18 +58,15 @@ function RigaLato({ d, a, lato }: { d: DatiSport; a: Accoppiamento; lato: Lato }
   );
 }
 
-function Carta({ d, a, turno }: { d: DatiSport; a: Accoppiamento; turno: Turno['nome'] }) {
+function Carta({ d, a, turno, premio = 'la Coppa' }: { d: DatiSport; a: Accoppiamento; turno: Turno['nome']; premio?: string }) {
   const doppia = a.gare.length > 1;
   const nota: string[] = [];
-  if (a.rigori) {
-    const [x, y] = a.rigori;
-    const s = squadreDi(a);
-    const vince = x > y ? s[0] : s[1];
-    nota.push(`Passa ${come(d, vince).nome} ai rigori, ${Math.max(x, y)}-${Math.min(x, y)}`);
-  }
+  const rigori = a.rigori ? ` ai rigori, ${Math.max(...a.rigori)}-${Math.min(...a.rigori)}` : '';
+  const vincitore = a.passa ? come(d, squadreDi(a).find((s) => s.id === a.passa)!).nome : null;
+  if (vincitore && turno === 'Finale') nota.push(`Vince ${premio}: ${vincitore}${rigori}`);
+  else if (vincitore && rigori) nota.push(`Passa ${vincitore}${rigori}`);
   if (a.prossima) nota.push(`${FASE[a.prossima.fase]}: ${quando(a.prossima.data)}`);
   else if (!a.gare.length) nota.push('Date da definire');
-  if (a.passa && turno === 'Finale') nota.unshift(`Vince la Coppa: ${come(d, squadreDi(a).find((s) => s.id === a.passa)!).nome}`);
   return (
     <div className="scheda px-3 py-2">
       {doppia ? (
@@ -99,9 +96,54 @@ function CartaAmmessa({ d, v }: { d: DatiSport; v: Ammessa }) {
   );
 }
 
+function AlboDoro({ d, id, titolo, albo }: { d: DatiSport; id: string; titolo: string; albo: Albo[] }) {
+  const nome = (r: Albo) => (r.id ? (d.club.get(r.id)?.nome ?? senzaFutsal(r.vincitore)) : senzaFutsal(r.vincitore));
+  const riga = (r: Albo) => (
+    <li key={r.stagione} className="flex justify-between gap-4 py-1.5">
+      <span className="numero text-grigio">{r.stagione}</span>
+      <span className="font-semibold text-notte">{nome(r)}</span>
+    </li>
+  );
+  return (
+    <section aria-labelledby={id}>
+      <h2 id={id} className="sezione-titolo mb-3">{titolo}</h2>
+      <ol className="scheda divide-y divide-notte/5 px-4 py-1 text-sm">{albo.slice(0, 10).map(riga)}</ol>
+      {albo.length > 10 ? (
+        <details className="mt-2 text-sm">
+          <summary className="cursor-pointer font-semibold text-profondo">Tutte le edizioni ({albo.length})</summary>
+          <ol className="scheda mt-2 divide-y divide-notte/5 px-4 py-1">{albo.slice(10).map(riga)}</ol>
+        </details>
+      ) : null}
+    </section>
+  );
+}
+
+/** La Supercoppa: gara unica tra chi ha vinto il campionato e chi ha vinto la Coppa. */
+function SezioneSupercoppa({ d, s }: { d: DatiSport; s: Supercoppa }) {
+  const g = s.partita?.gare[0];
+  const ultima = s.albo[0];
+  return (
+    <section aria-labelledby="supercoppa" className="mt-10">
+      <h2 id="supercoppa" className="sezione-titolo mb-3">Supercoppa{s.stagione ? ` ${s.stagione}` : ''}</h2>
+      <div className="grid gap-4 sm:grid-cols-[minmax(0,22rem)_1fr] sm:items-center">
+        {s.partita ? (
+          <Carta d={d} a={s.partita} turno="Finale" premio="la Supercoppa" />
+        ) : (
+          <p className="rounded-lg border border-dashed border-notte/20 px-3 py-4 text-sm text-grigio">
+            Non ancora in calendario.{ultima ? ` L'ultima l'ha vinta ${ultima.id ? (d.club.get(ultima.id)?.nome ?? senzaFutsal(ultima.vincitore)) : senzaFutsal(ultima.vincitore)} (${ultima.stagione}).` : ''}
+          </p>
+        )}
+        <p className="text-sm text-grigio">
+          Gara unica tra la vincitrice del campionato e quella della Coppa{g?.data && s.partita?.passa ? `, giocata il ${quando(g.data).replace(/, ore .*$/, '')}` : ''}. In parità si va ai rigori.
+        </p>
+      </div>
+    </section>
+  );
+}
+
 /** /calcio/coppa e /futsal/coppa: il tabellone della Coppa dalla pagina della federazione. */
 export async function PaginaCoppa({ sport }: { sport: SportDati }) {
-  const [coppa, d] = await Promise.all([coppaFsgc(sport), datiDi(sport)]);
+  const [coppa, superc, d] = await Promise.all([coppaFsgc(sport), supercoppaFsgc(sport), datiDi(sport)]);
   const prossime = coppa?.turni.flatMap((t) => t.accoppiamenti.filter((a) => a.prossima).map((a) => ({ t, a, g: a.prossima! }))) ?? [];
   const ordina = (s: string | null) => (s ? s.replace(/^(\d{2})\/(\d{2})\/(\d{4}) (.*)$/, '$3$2$1 $4') : '~');
   prossime.sort((x, y) => ordina(x.g.data).localeCompare(ordina(y.g.data)));
@@ -154,32 +196,12 @@ export async function PaginaCoppa({ sport }: { sport: SportDati }) {
               supplementari e rigori, senza la regola dei gol in trasferta. Risultati dal tabellone della federazione.
             </p>
 
-            {coppa.albo.length ? (
-              <section aria-labelledby="albo" className="mt-10 max-w-md">
-                <h2 id="albo" className="sezione-titolo mb-3">Albo d&apos;oro</h2>
-                <ol className="scheda divide-y divide-notte/5 px-4 py-1 text-sm">
-                  {coppa.albo.slice(0, 10).map((r) => (
-                    <li key={r.stagione} className="flex justify-between gap-4 py-1.5">
-                      <span className="numero text-grigio">{r.stagione}</span>
-                      <span className="font-semibold text-notte">{r.id ? (d.club.get(r.id)?.nome ?? senzaFutsal(r.vincitore)) : senzaFutsal(r.vincitore)}</span>
-                    </li>
-                  ))}
-                </ol>
-                {coppa.albo.length > 10 ? (
-                  <details className="mt-2 text-sm">
-                    <summary className="cursor-pointer font-semibold text-profondo">Tutte le edizioni ({coppa.albo.length})</summary>
-                    <ol className="scheda mt-2 divide-y divide-notte/5 px-4 py-1">
-                      {coppa.albo.slice(10).map((r) => (
-                        <li key={r.stagione} className="flex justify-between gap-4 py-1.5">
-                          <span className="numero text-grigio">{r.stagione}</span>
-                          <span className="font-semibold text-notte">{senzaFutsal(r.vincitore)}</span>
-                        </li>
-                      ))}
-                    </ol>
-                  </details>
-                ) : null}
-              </section>
-            ) : null}
+            {superc ? <SezioneSupercoppa d={d} s={superc} /> : null}
+
+            <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:max-w-4xl">
+              {coppa.albo.length ? <AlboDoro d={d} id="albo" titolo="Albo d'oro della Coppa" albo={coppa.albo} /> : null}
+              {superc?.albo.length ? <AlboDoro d={d} id="albo-supercoppa" titolo="Albo d'oro della Supercoppa" albo={superc.albo} /> : null}
+            </div>
           </>
         )}
       </div>

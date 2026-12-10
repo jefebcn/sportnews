@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { alboDoro, costruisciCoppa, eAmmessa, nomeLato, quando, squadreDi, stagioneMostrata, tabelloneCoppa, type Accoppiamento } from '../lib/dati/coppa-lettura';
+import { alboDoro, costruisciCoppa, eAmmessa, nomeLato, quando, squadreDi, stagioneMostrata, supercoppa, tabelloneCoppa, type Accoppiamento } from '../lib/dati/coppa-lettura';
 
 /* HTML di prova con la stessa forma del «Tabellone» della pagina della federazione */
 const riga = (nome: string, gol?: number, rigori?: number, vince = false) => `
@@ -74,6 +74,7 @@ describe('lettura del tabellone della Coppa', () => {
       <a class="py-1 px-2 rounded-5 text-white fw-bold bg-primary" href="https://www.fsgc.sm/it/campionato/x/5?season_id=24">2025 - 2026</a>`;
     expect(stagioneMostrata(bottoni)).toBe('2025-26');
     expect(stagioneMostrata('<p>niente</p>')).toBeNull();
+    expect(stagioneMostrata('<a class="px-2 bg-primary" href="https://www.fsgc.sm/it/campionato/x/3?season_id=50">2026 - 2026</a>')).toBe('2026');
   });
 
   it('pagina senza tabellone: nessuna gara', () => {
@@ -173,5 +174,24 @@ describe('costruzione del tabellone', () => {
     expect(finale.passa).toBe('lafiorita');
     expect(c.vincitrice?.id).toBe('lafiorita');
     expect(c.turni.find((t) => t.nome === 'Semifinali')!.accoppiamenti.map((a) => a.passa)).toEqual(['trefiori', 'lafiorita']);
+  });
+});
+
+describe('Supercoppa', () => {
+  it('gara unica decisa ai rigori, con albo d\'oro', () => {
+    const html =
+      '<a class="px-2 bg-primary" href="https://www.fsgc.sm/it/campionato/x/3?season_id=50">2026 - 2026</a>' +
+      pagina(turno('Finale', [['Tre Fiori', 2, 'La Fiorita', 2, '25/08/2026', 4, 3]]), [['2025-26', 'Virtus']]);
+    const s = supercoppa(html);
+    expect(s.stagione).toBe('2026');
+    expect(s.partita?.rigori).toEqual([4, 3]);
+    expect(s.partita?.passa).toBe('trefiori');
+    expect(s.albo[0]).toEqual({ stagione: '2025-26', vincitore: 'Virtus', id: 'virtus' });
+  });
+
+  it('edizione non ancora in calendario: nessuna gara, resta l\'albo d\'oro', () => {
+    const s = supercoppa(pagina('', [['2025-26', 'Murata Futsal']]));
+    expect(s.partita).toBeNull();
+    expect(s.albo[0].id).toBe('murata');
   });
 });
