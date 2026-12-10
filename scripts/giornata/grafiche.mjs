@@ -263,7 +263,7 @@ function top11() {
   const tutti = [T.portiere, ...T.difensori, ...T.centrocampisti, ...T.attaccanti];
   const top = Math.max(...tutti.map((x) => x.voto));
   const voto = (v) => String(v).replace('.', ',');
-  const pedina = (x) => `<div class="p${x.voto === top ? ' mvp' : ''}"><div class="sh">${maglia(x.club, 78)}<span class="v">${voto(x.voto)}</span>${x.gol ? `<span class="gol">⚽${x.gol > 1 ? `<b>${x.gol}</b>` : ''}</span>` : ''}</div><b>${esc(x.nome)}</b><small>${esc(nome(x.club))}</small></div>`;
+  const pedina = (x) => `<div class="p${x.voto === top ? ' mvp' : ''}"><div class="sh">${maglia(x.club, 78)}<span class="v">${voto(x.voto)}</span>${x.gol ? `<span class="gol">⚽${x.gol > 1 ? `<b>${x.gol}</b>` : ''}</span>` : ''}</div><b>${esc(x.omonimo ? x.nomeCompleto : x.nome)}</b><small>${esc(nome(x.club))}</small></div>`;
   const righe = file.slice().reverse().map((r) => `<div class="fila">${r.map(pedina).join('')}</div>`).join('') + `<div class="fila">${pedina(T.portiere)}</div>`;
   return ricca(`<div class="testa"><div class="occ"><span>La Top 11 · ${T.modulo}</span></div><div class="tit">Squadra della <em>giornata</em></div></div>
 <div class="campo"><svg class="linee" viewBox="0 0 992 820" preserveAspectRatio="none" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="4"><rect x="2" y="2" width="988" height="816" rx="16"/><path d="M2 410H990"/><circle cx="496" cy="410" r="90"/><path d="M296 818V700H696V818"/><path d="M406 818V770H586V818"/><path d="M296 2V120H696V2"/></svg>${righe}</div>

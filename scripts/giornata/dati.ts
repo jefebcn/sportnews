@@ -83,7 +83,19 @@ const diQuesta = dellaGiornata.map((p) => conScheda.find((s) => s.casa === p.cas
 
 const voti = votiGiornata(diQuesta);
 const migliori = FUTSAL ? null : top11(voti);
-const conNome = (v: Voto) => ({ ...v, nomeCompleto: nomeIntero(v.club, v.slug, v.nome) });
+// nomi brevi uguali per giocatori diversi (i fratelli Augusto e Azael Garcia Rufer, «A. Garcia Rufer»):
+// nel listone di FantaTitano o tra i voti della giornata. Nella Top 11 questi vanno col nome intero.
+const breve = (nome: string, cognome: string) => `${nome.trim().charAt(0)}. ${cognome.trim()}`.toLowerCase();
+const contaDiversi = (voci: [string, string][]) => {
+  const m = new Map<string, Set<string>>();
+  for (const [k, chi] of voci) m.set(k, (m.get(k) ?? new Set()).add(chi));
+  return m;
+};
+// due conti separati: il listone e la federazione scrivono a volte lo stesso giocatore in modo diverso
+const nelListone = contaDiversi([...fanta.giocatori.values()].map((g) => [breve(g.nome, g.cognome), `${g.club}:${g.nome} ${g.cognome}`.toLowerCase()]));
+const neiVoti = contaDiversi(voti.map((v) => [v.nome.toLowerCase(), `${v.club}:${v.slug ?? v.nome}`]));
+const omonimo = (v: Voto) => [nelListone, neiVoti].some((m) => (m.get(v.nome.toLowerCase())?.size ?? 0) > 1);
+const conNome = (v: Voto) => ({ ...v, nomeCompleto: nomeIntero(v.club, v.slug, v.nome), omonimo: omonimo(v) });
 
 const prossima = n + 1;
 const dati = {

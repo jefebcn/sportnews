@@ -164,7 +164,7 @@ node scripts/giornata/grafiche.mjs 13
 Il primo comando legge calendario, classifica ufficiale e pagine delle partite su fsgc.sm e scrive `social/giornate/13.json`. Dice se manca qualche partita o se i punti non coincidono con la classifica ufficiale: in quel caso si aspetta o si controlla prima di pubblicare. Il secondo disegna in `public/social/`:
 
 - `giornata-13-risultati.png`: i risultati in una griglia sopra la foto di un giocatore che ha segnato nella giornata;
-- `giornata-13-classifica.png`: la classifica a colori, una riga per squadra con la sua maglia;
+- `giornata-13-classifica.png`: la classifica a colori, una riga per squadra nel suo colore, senza maglie;
 - `giornata-13-marcatori.png`: la classifica marcatori, a pari gol prima chi ha più assist;
 - `giornata-13-top11.png`: la Top 11 del Voto Titano (la formula di FantaTitano sui referti ufficiali), nel modulo con il totale più alto tra quelli di `lib/dati/schieramento.ts`;
 - `giornata-14-partite.png`: le partite della giornata dopo, con giorno, ora e campo.
@@ -181,7 +181,7 @@ node scripts/giornata/grafiche.mjs 13 --foto public/foto/2026/<file>.jpg --fotog
 ```
 
   Senza `--foto` lo sfondo è un campo disegnato. `--centro "50% 20%"` sposta il punto della foto che resta al centro.
-- Nella federazione due giocatori possono avere lo stesso nome breve (i fratelli Augusto e Azael Garcia Rufer della Folgore): gol e voti si contano dal link del giocatore, non dal nome.
+- Nella federazione due giocatori possono avere lo stesso nome breve (i fratelli Augusto e Azael Garcia Rufer della Folgore): gol e voti si contano dal link del giocatore, non dal nome, e nella Top 11 chi ha il nome breve uguale a un altro compare col nome intero.
 
 ### Articoli in uscita (per Buffer)
 
