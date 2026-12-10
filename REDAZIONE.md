@@ -152,6 +152,37 @@ ed esce in `public/social/<nome>.png`. Una volta online ha un indirizzo pubblico
 - Le citazioni sono parole vere, con chi le ha dette e dove.
 - Su Buffer i post del piano settimanale approvato si programmano direttamente (Andrea, 06/12). Il piano Buffer gratuito tiene al massimo 10 post programmati: quando si liberano posti si programmano i successivi. Quello che è fuori dal piano approvato si crea come bozza e lo decide la redazione.
 
+### Grafiche di fine giornata (calcio)
+
+Appena finiscono le partite di una giornata del campionato del Titano, le grafiche si fanno con i dati della federazione, senza aspettare FantaTitano (Andrea, 10/12):
+
+```
+npx vite-node --config scripts/giornata/vite.config.mjs scripts/giornata/dati.ts 13
+node scripts/giornata/grafiche.mjs 13
+```
+
+Il primo comando legge calendario, classifica ufficiale e pagine delle partite su fsgc.sm e scrive `social/giornate/13.json`. Dice se manca qualche partita o se i punti non coincidono con la classifica ufficiale: in quel caso si aspetta o si controlla prima di pubblicare. Il secondo disegna in `public/social/`:
+
+- `giornata-13-risultati.png`: i risultati in una griglia sopra la foto di un giocatore che ha segnato nella giornata;
+- `giornata-13-classifica.png`: la classifica a colori, una riga per squadra con la sua maglia;
+- `giornata-13-marcatori.png`: la classifica marcatori, a pari gol prima chi ha più assist;
+- `giornata-13-top11.png`: la Top 11 del Voto Titano (la formula di FantaTitano sui referti ufficiali), nel modulo con il totale più alto tra quelli di `lib/dati/schieramento.ts`;
+- `giornata-14-partite.png`: le partite della giornata dopo, con giorno, ora e campo.
+
+Le regole (Andrea e Alex, 10/12):
+
+- Ogni tipo di post ha sempre lo stesso stile: tabellone per le partite, righe a colori per la classifica, foto con griglia per i risultati.
+- Si scrive sempre «13ª giornata», mai «dopo 13 giornate».
+- Le maglie sono una sola maglia bianca senza scritte (`assets/social/maglia-base.webp`), colorata dallo script con il colore della squadra; il numero sta a metà petto. Niente stemmi né sponsor.
+- La foto dei risultati la sceglie la redazione: deve essere davvero il giocatore nominato, con il fotografo; se è di un'altra partita si aggiunge `--archivio` («foto d'archivio»):
+
+```
+node scripts/giornata/grafiche.mjs 13 --foto public/foto/2026/<file>.jpg --fotografo <Nome> --giocatore "<Nome Cognome>" --frase "<cosa ha fatto>" --archivio
+```
+
+  Senza `--foto` lo sfondo è un campo disegnato. `--centro "50% 20%"` sposta il punto della foto che resta al centro.
+- Nella federazione due giocatori possono avere lo stesso nome breve (i fratelli Augusto e Azael Garcia Rufer della Folgore): gol e voti si contano dal link del giocatore, non dal nome.
+
 ### Articoli in uscita (per Buffer)
 
 Sul sito escono almeno 2 articoli al giorno, programmati con la data futura (Alex, 08/12). L'elenco di quelli in uscita da oggi ai prossimi 7 giorni è in `social/in-uscita.md`: ora, titolo, sommario, link, foto con credito (o copertina dello sport) e fonti. Lo scrive `node scripts/in-uscita.mjs` e la routine quotidiana lo aggiorna ogni mattina dopo aver programmato gli articoli: non si modifica a mano. Chi prepara i post su Buffer parte da lì; un articolo è online solo dall'ora indicata.
