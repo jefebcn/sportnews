@@ -160,7 +160,9 @@ export function pagina(g) {
     const m = misure(pubblico(g.foto));
     g = { ...g, intera: Boolean(m && m.w > m.h) };
   }
-  if (g.foto && !g.fotografo) throw new Error('foto senza fotografo: il credito «© FSGC / Nome» è obbligatorio');
+  // foto dei comunicati FSRS e FAMS: «fonte: FAMS», credito «© FAMS» senza fotografo (Alex, 10/12)
+  const federazione = ['FSRS', 'FAMS'].includes(g.fonte) ? g.fonte : null;
+  if (g.foto && !g.fotografo && !federazione) throw new Error('foto senza fotografo: il credito «© FSGC / Nome» è obbligatorio');
   const accento = g.accento === 'lime' ? LIME : AZZURRO;
   const righe = (g.titolo ?? []).map((r) => {
     const colore = r.startsWith('*') ? accento : '#fff';
@@ -204,7 +206,7 @@ body{width:1080px;height:${H}px;position:relative;overflow:hidden;font-family:M;
 ${g.foto ? (g.intera ? `<img class="foto dietro" src="${dato(pubblico(g.foto))}"><img class="davanti" src="${dato(pubblico(g.foto))}">` : `<img class="foto" src="${dato(pubblico(g.foto))}">`) : ''}
 <div class="sopra"></div><div class="sotto"></div>${simbolo}
 <img class="logo" src="${dato(pubblico('brand/logo-scuro.webp'))}">
-${g.foto ? `<div class="credito">© FSGC / ${esc(g.fotografo)}</div>` : ''}
+${g.foto ? `<div class="credito">${federazione ? `© ${federazione}` : `© FSGC / ${esc(g.fotografo)}`}</div>` : ''}
 ${sport}<div class="titolo">${virgolette}${righe}</div>${finale}${freccia}
 ${rimando(g.storia)}
 </body></html>`;
