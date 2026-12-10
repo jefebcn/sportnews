@@ -12,7 +12,7 @@ info:
 nota: "Beroide, 28 e 29 novembre. Dai comunicati del Team Canicross San Marino."
 ---
 Due titoli italiani per il Team Canicross San Marino
-Al Campionato Italiano Dryland di Beroide Paola Carinato vince lo scooter con Ragnar e Chiara Capezzone il canicross con Calliope. Il 6 dicembre alla Dog Romagna Race di Milano Marittima arrivano altre vittorie, anche nel parasport, e a Maserada Capezzone vince il kart a otto cani.
+Al Campionato Italiano Dryland di Beroide, le gare con i cani su terra, Paola Carinato vince lo scooter con Ragnar (il cane traina un monopattino) e Chiara Capezzone il canicross con Calliope (si corre legati al cane con una cintura). Il 6 dicembre alla Dog Romagna Race di Milano Marittima arrivano altre vittorie, anche nel parasport, e a Maserada Capezzone vince il kart a otto cani.
 
 Dai comunicati del Team Canicross San Marino. Articolo completo sul sito, link in bio.
 Foto: Frank Kovalchek / Wikimedia Commons, CC BY 2.0 (https://commons.wikimedia.org/wiki/File:This_sled_dog_is_on_a_mission_(3413939482).jpg)
