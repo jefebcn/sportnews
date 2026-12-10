@@ -47,7 +47,8 @@ const campo = () => `<svg class="campo" preserveAspectRatio="xMidYMax slice" sty
 /**
  * Le foto di sfondo di calcio e futsal (Andrea 08/12), da Wikimedia Commons con licenza libera:
  * public/sfondi/<nome>.jpg, autore e licenza in public/sfondi/crediti.json. Si usano sotto un velo scuro
- * nelle grafiche con dati senza foto né copertina; il credito va sulla grafica e nella didascalia.
+ * nelle grafiche con dati senza foto né copertina; il credito va solo nella didascalia, con il link
+ * (sulla grafica no: Andrea, 10/12).
  * «sfondo: calcio-linee» ne sceglie una, «sfondo: false» torna al campo disegnato; senza, si sceglie
  * dal nome del file, così i post vicini non hanno tutti la stessa.
  */
@@ -119,10 +120,10 @@ body::after{content:'';position:absolute;left:0;right:0;bottom:0;height:10px;bac
 .occhiello{font:700 28px M;letter-spacing:3px;text-transform:uppercase;color:${AZZURRO};margin-bottom:8px}
 .tit{font:900 ${g.corpo ?? 120}px/.95 B;text-transform:uppercase;white-space:nowrap}
 .elenco{margin-top:34px;display:flex;flex-direction:column;gap:${g.storia ? 22 : 14}px}
-.riga{display:grid;grid-template-columns:calc((100% - 150px) / 2) 150px calc((100% - 150px) / 2);align-items:center;background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.08);border-radius:14px;padding:${g.storia ? 24 : 16}px 24px}
+.riga{display:grid;grid-template-columns:calc((100% - 150px) / 2) 150px calc((100% - 150px) / 2);align-items:center;border-bottom:1px solid rgba(255,255,255,.12);padding:${g.storia ? 24 : 16}px 24px}
 .uno .riga{grid-template-columns:calc((100% - 210px) / 2) 210px calc((100% - 210px) / 2);padding:40px 28px}
 .uno .riga b{font-size:64px}.uno .riga .r.ora{font-size:88px}.uno .riga small{font-size:32px;margin-top:14px}
-.riga.evid{border-color:${AZZURRO};background:rgba(46,168,255,.16)}
+.riga.evid{border-bottom-color:${AZZURRO}}
 .riga b{font:800 44px/1 B;text-transform:uppercase;white-space:nowrap}
 .riga .a{text-align:right}.riga .b{text-align:left}
 .riga .r{text-align:center;font:900 64px/1 B;color:#fff}
@@ -145,7 +146,7 @@ body::after{content:'';position:absolute;left:0;right:0;bottom:0;height:10px;bac
 .credsf{position:absolute;right:16px;bottom:${g.storia ? 260 : 90}px;writing-mode:vertical-rl;transform:rotate(180deg);font:500 17px M;color:rgba(255,255,255,.6);z-index:5}
 .cop{position:absolute;left:0;bottom:-70px;width:1080px;-webkit-mask-image:linear-gradient(transparent 18%,#000 55%);mask-image:linear-gradient(transparent 18%,#000 55%)}
 </style></head><body>
-${g.copertina ? `<img class="cop" src="${dato(pubblico(`copertine/${g.copertina}.jpg`))}">` : sf ? `<img class="sf" src="${dato(pubblico(`sfondi/${sf}.jpg`))}"><div class="velo"></div><div class="credsf">${esc(creditoSfondo(sf))}</div>` : g.sport === 'calcio' || g.sport === 'futsal' ? campo() : ''}
+${g.copertina ? `<img class="cop" src="${dato(pubblico(`copertine/${g.copertina}.jpg`))}">` : sf ? `<img class="sf" src="${dato(pubblico(`sfondi/${sf}.jpg`))}"><div class="velo"></div>` : g.sport === 'calcio' || g.sport === 'futsal' ? campo() : ''}
 <img class="logo" src="${dato(pubblico('brand/logo-scuro.webp'))}">${sport}
 <div class="testa">${g.occhiello ? `<div class="occhiello">${esc(g.occhiello)}</div>` : ''}<div class="tit">${titolo}</div>${corpo}${g.nota ? `<div class="nota">${esc(g.nota)}</div>` : ''}</div>${g.carosello ? '<div class="freccia">⟶</div>' : ''}
 ${rimando(g.storia)}
@@ -160,7 +161,9 @@ export function pagina(g) {
     const m = misure(pubblico(g.foto));
     g = { ...g, intera: Boolean(m && m.w > m.h) };
   }
-  if (g.foto && !g.fotografo) throw new Error('foto senza fotografo: il credito «© FSGC / Nome» è obbligatorio');
+  // foto dei comunicati FSRS e FAMS: «fonte: FAMS», credito «© FAMS» senza fotografo (Alex, 10/12)
+  const federazione = ['FSRS', 'FAMS'].includes(g.fonte) ? g.fonte : null;
+  if (g.foto && !g.fotografo && !federazione) throw new Error('foto senza fotografo: il credito «© FSGC / Nome» è obbligatorio');
   const accento = g.accento === 'lime' ? LIME : AZZURRO;
   const righe = (g.titolo ?? []).map((r) => {
     const colore = r.startsWith('*') ? accento : '#fff';
@@ -204,7 +207,7 @@ body{width:1080px;height:${H}px;position:relative;overflow:hidden;font-family:M;
 ${g.foto ? (g.intera ? `<img class="foto dietro" src="${dato(pubblico(g.foto))}"><img class="davanti" src="${dato(pubblico(g.foto))}">` : `<img class="foto" src="${dato(pubblico(g.foto))}">`) : ''}
 <div class="sopra"></div><div class="sotto"></div>${simbolo}
 <img class="logo" src="${dato(pubblico('brand/logo-scuro.webp'))}">
-${g.foto ? `<div class="credito">© FSGC / ${esc(g.fotografo)}</div>` : ''}
+${g.foto ? `<div class="credito">${federazione ? `© ${federazione}` : `© FSGC / ${esc(g.fotografo)}`}</div>` : ''}
 ${sport}<div class="titolo">${virgolette}${righe}</div>${finale}${freccia}
 ${rimando(g.storia)}
 </body></html>`;
