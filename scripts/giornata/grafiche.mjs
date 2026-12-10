@@ -7,7 +7,7 @@
  *   giornata-<n>-2-top11.png      squadra della giornata del Voto Titano, con gol e assist (solo calcio)
  *   giornata-<n>-3-classifica.png classifica a colori, senza maglie
  *   giornata-<n>-4-marcatori.png  classifica marcatori: a pari gol prima chi ha più assist
- * e il post «Domani in campo», il giorno prima della prima partita della giornata dopo (Andrea, 10/12):
+ * e il post «Domani si torna in campo», il giorno prima della prima partita della giornata dopo (Andrea, 10/12):
  *   giornata-<n+1>-partite.png    le partite della giornata dopo (stile A, tabellone)
  *
  *   node scripts/giornata/grafiche.mjs 13
@@ -115,7 +115,7 @@ function partite() {
     if (u && u.giorno === g) u.p.push(p);
     else gruppi.push({ giorno: g, p: [p] });
   }
-  // «Oggi in campo» (--giorno) non è uguale a «Domani in campo»: sotto c'è la foto di un campo (Andrea, 10/12).
+  // «Oggi in campo» (--giorno) non è uguale a «Domani si torna in campo»: sotto c'è la foto di un campo (Andrea, 10/12).
   // Le foto sono in public/sfondi, da Commons: il credito va solo nella didascalia.
   // --sfondo <nome> anche senza --giorno: «Oggi il futsal» ha tutta la giornata, anche la partita del martedì
   // lo sfondo cambia da un giorno all'altro, ma è sempre un campo dello sport giusto (Andrea, 10/12):
@@ -127,6 +127,9 @@ function partite() {
   const fondo = campo
     ? `background:linear-gradient(rgba(5,8,15,.45),rgba(5,8,15,.6) 45%,rgba(5,8,15,.8)),url(${dato(path.join(RADICE, 'public/sfondi', `${campo}.jpg`))}) center/cover`
     : `background:${PAL.fondo}`;
+  // titolo su due righe con «|»: il post del giorno prima è «Domani si torna / in campo» (Andrea, 10/12)
+  const [t1, t2] = (arg('titolo') ?? 'Domani si torna|in campo').split('|');
+  const dueRighe = t2 ? `.tit{font-size:112px;line-height:.92}.tit em{font-style:normal;color:${AZ}}.pannello{top:430px}` : '';
   const css = `body{${fondo}}
 body::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 40% at 50% -5%,rgba(${PAL.rgb},${campo ? '.35' : '.55'}),transparent 70%),radial-gradient(circle at 50% 120%,rgba(${PAL.rgb},.18),transparent 50%)}
 .punti{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.08) 1.5px,transparent 1.6px);background-size:14px 14px;-webkit-mask-image:linear-gradient(#000,transparent 40%);mask-image:linear-gradient(#000,transparent 40%)}
@@ -142,10 +145,10 @@ body::before{content:'';position:absolute;inset:0;background:radial-gradient(ell
 .led{justify-self:center;min-width:150px;text-align:center;font:900 52px/1 B;letter-spacing:3px;color:${AZ};text-shadow:0 0 14px rgba(${PAL.rgb},.9)}
 .led small{display:block;font:700 15px M;letter-spacing:1px;color:rgba(255,255,255,.45);text-shadow:none;margin-top:2px}
 .rim{position:absolute;left:0;right:0;bottom:40px;text-align:center;font:500 24px M;color:rgba(255,255,255,.7);z-index:3}
-.fonte{position:absolute;left:0;right:0;bottom:78px;text-align:center;font:500 18px M;color:rgba(255,255,255,.4);z-index:3}${campo ? '.pannello{background:rgba(8,13,24,.42);backdrop-filter:blur(4px)}' : ''}`;
+.fonte{position:absolute;left:0;right:0;bottom:78px;text-align:center;font:500 18px M;color:rgba(255,255,255,.4);z-index:3}${campo ? '.pannello{background:rgba(8,13,24,.42);backdrop-filter:blur(4px)}' : ''}${dueRighe}`;
   const riga = (p) => `<div class="r"><div class="sq"><i class="bar" style="background:${col(p.casa)}"></i>${esc(nome(p.casa))}</div><div class="led">${p.inizio ? ora(p.inizio) : '—'}<small>${esc((p.luogo ?? '').replace(/^Stadio di /, ''))}</small></div><div class="sq b"><i class="bar" style="background:${col(p.ospite)}"></i>${esc(nome(p.ospite))}</div></div>`;
   const corpo = gruppi.map((g) => `<div class="g">${esc(g.giorno)}</div>${g.p.map(riga).join('')}`).join('');
-  return doc(css, `<div class="punti"></div><img class="logo" src="${LOGO}"><div class="testa"><div class="occ">${esc(arg('occhiello') ?? `${FUTSAL ? 'Futsal · ' : ''}${P.giornata}ª giornata`)}</div><div class="tit">${esc(arg('titolo') ?? 'Domani in campo')}</div></div><div class="pannello">${corpo}</div><div class="fonte">Orari e campi dal calendario FSGC</div><div class="rim">${RIMANDO}</div>`);
+  return doc(css, `<div class="punti"></div><img class="logo" src="${LOGO}"><div class="testa"><div class="occ">${esc(arg('occhiello') ?? `${FUTSAL ? 'Futsal · ' : ''}${P.giornata}ª giornata`)}</div><div class="tit">${esc(t1)}${t2 ? `<br><em>${esc(t2)}</em>` : ''}</div></div><div class="pannello">${corpo}</div><div class="fonte">Orari e campi dal calendario FSGC</div><div class="rim">${RIMANDO}</div>`);
 }
 
 /* ------------------------------------------------------------------ C. classifica a colori */
