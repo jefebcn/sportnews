@@ -47,7 +47,8 @@ const campo = () => `<svg class="campo" preserveAspectRatio="xMidYMax slice" sty
 /**
  * Le foto di sfondo di calcio e futsal (Andrea 08/12), da Wikimedia Commons con licenza libera:
  * public/sfondi/<nome>.jpg, autore e licenza in public/sfondi/crediti.json. Si usano sotto un velo scuro
- * nelle grafiche con dati senza foto né copertina; il credito va sulla grafica e nella didascalia.
+ * nelle grafiche con dati senza foto né copertina; il credito va solo nella didascalia, con il link
+ * (sulla grafica no: Andrea, 10/12).
  * «sfondo: calcio-linee» ne sceglie una, «sfondo: false» torna al campo disegnato; senza, si sceglie
  * dal nome del file, così i post vicini non hanno tutti la stessa.
  */
@@ -145,7 +146,7 @@ body::after{content:'';position:absolute;left:0;right:0;bottom:0;height:10px;bac
 .credsf{position:absolute;right:16px;bottom:${g.storia ? 260 : 90}px;writing-mode:vertical-rl;transform:rotate(180deg);font:500 17px M;color:rgba(255,255,255,.6);z-index:5}
 .cop{position:absolute;left:0;bottom:-70px;width:1080px;-webkit-mask-image:linear-gradient(transparent 18%,#000 55%);mask-image:linear-gradient(transparent 18%,#000 55%)}
 </style></head><body>
-${g.copertina ? `<img class="cop" src="${dato(pubblico(`copertine/${g.copertina}.jpg`))}">` : sf ? `<img class="sf" src="${dato(pubblico(`sfondi/${sf}.jpg`))}"><div class="velo"></div><div class="credsf">${esc(creditoSfondo(sf))}</div>` : g.sport === 'calcio' || g.sport === 'futsal' ? campo() : ''}
+${g.copertina ? `<img class="cop" src="${dato(pubblico(`copertine/${g.copertina}.jpg`))}">` : sf ? `<img class="sf" src="${dato(pubblico(`sfondi/${sf}.jpg`))}"><div class="velo"></div>` : g.sport === 'calcio' || g.sport === 'futsal' ? campo() : ''}
 <img class="logo" src="${dato(pubblico('brand/logo-scuro.webp'))}">${sport}
 <div class="testa">${g.occhiello ? `<div class="occhiello">${esc(g.occhiello)}</div>` : ''}<div class="tit">${titolo}</div>${corpo}${g.nota ? `<div class="nota">${esc(g.nota)}</div>` : ''}</div>${g.carosello ? '<div class="freccia">⟶</div>' : ''}
 ${rimando(g.storia)}

@@ -42,7 +42,8 @@ const arg = (nome) => {
 };
 const n = Number(process.argv[2]);
 if (!n) throw new Error('uso: node scripts/giornata/grafiche.mjs <giornata> [--foto … --fotografo … --giocatore … --frase …]');
-const fileDati = path.join(RADICE, 'social/giornate', `${n}.json`);
+// --dati <file.json>: altri dati con la stessa forma (per esempio le partite del futsal)
+const fileDati = arg('dati') ? path.resolve(arg('dati')) : path.join(RADICE, 'social/giornate', `${n}.json`);
 if (!fs.existsSync(fileDati)) throw new Error(`manca ${path.relative(RADICE, fileDati)}: prima scripts/giornata/dati.ts ${n}`);
 const D = JSON.parse(fs.readFileSync(fileDati, 'utf8'));
 const foto = arg('foto');
@@ -313,16 +314,16 @@ Object.assign(MAGLIE, await pag.evaluate(async ({ base, colori, navy }) => {
 }, { base, colori, navy: NAVY }));
 
 const tutte = [
-  [`giornata-${n}-risultati`, risultati()],
-  [`giornata-${n}-classifica`, classifica()],
-  [`giornata-${n}-marcatori`, marcatori()],
-  ...(D.top11 ? [[`giornata-${n}-top11`, top11()]] : []),
-  ...(D.prossima.partite.length ? [[`giornata-${D.prossima.giornata}-partite`, partite()]] : []),
+  [`giornata-${n}-risultati`, risultati],
+  [`giornata-${n}-classifica`, classifica],
+  [`giornata-${n}-marcatori`, marcatori],
+  ...(D.top11 ? [[`giornata-${n}-top11`, top11]] : []),
+  ...(D.prossima.partite.length ? [[`giornata-${D.prossima.giornata}-partite`, partite]] : []),
 ];
 // --solo partite --nome <file>: una grafica sola, con il nome scelto
 const pagine = arg('solo') ? tutte.filter(([f]) => f.endsWith(`-${arg('solo')}`)).map(([f, h]) => [arg('nome') ?? f, h]) : tutte;
-for (const [nomeFile, html] of pagine) {
-  await pag.setContent(html, { waitUntil: 'load' });
+for (const [nomeFile, disegna] of pagine) {
+  await pag.setContent(disegna(), { waitUntil: 'load' });
   await pag.evaluate(() => document.fonts.ready);
   // nomi lunghi: si rimpiccioliscono finché stanno nello spazio
   await pag.evaluate(() => {
