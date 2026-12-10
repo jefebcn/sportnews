@@ -7,6 +7,7 @@ Portale di notizie sportive su San Marino, testata indipendente. Non si scrive �
 - Ogni foto porta il credito «© FSGC / Nome fotografo» (foto libere di Commons: «Foto: Nome / Wikimedia Commons, licenza», con il link; foto dei comunicati FSRS e FAMS: «© FSRS», «© FAMS»). Se un'immagine nomina un giocatore, la foto è davvero di lui; altrimenti foto di squadra o nessuna foto.
 - Stemmi e loghi di terzi solo con permesso: finché non arriva, nome e colore della squadra.
 - Non inventare dati. Niente inviti a commentare o taggare.
+- I minorenni (per esempio gli atleti delle categorie Under 13-17) non si nominano mai: né nel titolo, né nel testo, né nelle didascalie, né nell'indirizzo della pagina, anche se la fonte li nomina. Si scrive «un giovane della società X».
 - Il viola `#4B06FC` compare solo nel box FantaTitano. Il lime solo per live, finale e MVP.
 - I loghi in `public/brand/` non si ridisegnano né si rigenerano.
 - Il repo FantaTitano (jefebcn/fantasyfootballrsm) e il suo database si leggono soltanto: mai modifiche.

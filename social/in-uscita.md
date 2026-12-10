@@ -1,6 +1,6 @@
 # Articoli in uscita su titanpulse.site
 
-Aggiornato il giovedì 10 dicembre alle 11:29 (ora di Roma) da `node scripts/in-uscita.mjs`. Non si modifica a mano.
+Aggiornato il giovedì 10 dicembre alle 17:17 (ora di Roma) da `node scripts/in-uscita.mjs`. Non si modifica a mano.
 
 Per i post su Buffer: un articolo è online solo dall'ora indicata. Foto e crediti seguono le regole di REDAZIONE.md; senza foto si usa la copertina dello sport.
 
@@ -72,14 +72,14 @@ In finale batte Gianrico Biordi, al termine di un campionato con 24 iscritti gio
 - Foto: nessuna, copertina https://titanpulse.site/copertine/altro.jpg
 - Fonte: San Marino RTV (https://www.sanmarinortv.sm/sport/sport-sammarinese-c16/cinque-birilli-maurizio-gobbi-e-campione-sammarinese-2026-a299526)
 
-### 17:00 · Pesistica, Davide Muccioli vicecampione italiano Under 13 a Lignano
+### 17:00 · Pesistica, un giovane della Polisportiva San Marino Pesi vicecampione italiano Under 13 a Lignano
 
 Alle finali nazionali FIPE, categoria +65 kg, tre argenti tra strappo, slancio e totale e un bronzo nella classifica Under 15. Nello strappo migliora il personale di 3 kg.
 
-- Link: https://titanpulse.site/notizie/pesistica-muccioli-under-13
+- Link: https://titanpulse.site/notizie/pesistica-under-13-lignano
 - Sport: altro
 - Foto: nessuna, copertina https://titanpulse.site/copertine/altro.jpg
-- Fonte: San Marino RTV (comunicato della Polisportiva San Marino Pesi) (https://www.sanmarinortv.sm/sport/comunicati-sport-c22/davide-muccioli-protagonista-alle-finali-nazionali-fipe-under-13-15-quattro-medaglie-per-la-polisportiva-san-marino-pesi-a299238)
+- Fonte: San Marino RTV, comunicato della Polisportiva San Marino Pesi
 
 ## Venerdì 11 dicembre
 
