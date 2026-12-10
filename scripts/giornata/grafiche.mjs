@@ -98,7 +98,7 @@ const doc = (css, corpo, fuori = '') =>
 /* ------------------------------------------------------------------ A. partite della giornata dopo
  * Gli orari sono aperti, senza rettangolo attorno (Andrea, 10/12). */
 function partite() {
-  // --giorno 2026-12-12: solo le partite di quel giorno (per «Oggi in campo»)
+  // --giorno 2026-12-12: solo le partite di quel giorno (per «Oggi si gioca»)
   const solo = arg('giorno');
   const delGiorno = (iso) => iso && new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Rome' }).format(new Date(iso)) === solo;
   const P = { ...D.prossima, partite: D.prossima.partite.filter((p) => !solo || delGiorno(p.inizio)) };
@@ -115,7 +115,7 @@ function partite() {
     if (u && u.giorno === g) u.p.push(p);
     else gruppi.push({ giorno: g, p: [p] });
   }
-  // «Oggi in campo» (--giorno) non è uguale a «Domani si torna in campo»: sotto c'è la foto di un campo (Andrea, 10/12).
+  // «Oggi si gioca» (--giorno) non è uguale a «Domani si torna in campo»: sotto c'è la foto di un campo (Andrea, 10/12).
   // Le foto sono in public/sfondi, da Commons: il credito va solo nella didascalia.
   // --sfondo <nome> anche senza --giorno: «Oggi il futsal» ha tutta la giornata, anche la partita del martedì
   // lo sfondo cambia da un giorno all'altro, ma è sempre un campo dello sport giusto (Andrea, 10/12):
@@ -128,8 +128,9 @@ function partite() {
     ? `background:linear-gradient(rgba(5,8,15,.45),rgba(5,8,15,.6) 45%,rgba(5,8,15,.8)),url(${dato(path.join(RADICE, 'public/sfondi', `${campo}.jpg`))}) center/cover`
     : `background:${PAL.fondo}`;
   // titolo su due righe con «|»: il post del giorno prima è «Domani si torna / in campo» (Andrea, 10/12)
-  const [t1, t2] = (arg('titolo') ?? 'Domani si torna|in campo').split('|');
-  const dueRighe = t2 ? `.tit{font-size:112px;line-height:.92}.tit em{font-style:normal;color:${AZ}}.pannello{top:430px}` : '';
+  // la storia del giorno di gara è «Oggi si gioca», il post del giorno prima «Domani si torna in campo», tutto in bianco (Andrea, 10/12)
+  const [t1, t2] = (arg('titolo') ?? (solo ? 'Oggi si gioca' : 'Domani si torna|in campo')).split('|');
+  const dueRighe = t2 ? `.tit{font-size:112px;line-height:.92}.tit em{font-style:normal}.pannello{top:430px}` : '';
   const css = `body{${fondo}}
 body::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 40% at 50% -5%,rgba(${PAL.rgb},${campo ? '.35' : '.55'}),transparent 70%),radial-gradient(circle at 50% 120%,rgba(${PAL.rgb},.18),transparent 50%)}
 .punti{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.08) 1.5px,transparent 1.6px);background-size:14px 14px;-webkit-mask-image:linear-gradient(#000,transparent 40%);mask-image:linear-gradient(#000,transparent 40%)}
