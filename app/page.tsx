@@ -8,6 +8,7 @@ import { TabelloneGiornata } from '@/components/Partite';
 import { RubricheSettimana, rubricheUscite } from '@/components/RubricheSettimana';
 import { Sezione } from '@/components/Sezione';
 import { articoli as tuttiGliArticoli } from '@/lib/contenuti/articoli';
+import { sceltaApertura } from '@/lib/contenuti/evidenza';
 import { datiCalcio, datiFutsal } from '@/lib/dati';
 import { giornataAttuale, partiteDiOggi, perGiornata } from '@/lib/dati/modello';
 import { ALTRI_SPORT } from '@/lib/sport';
@@ -19,8 +20,8 @@ export default async function Home() {
   const articoli = tuttiGliArticoli();
   const [calcio, futsal] = await Promise.all([datiCalcio(), datiFutsal().catch(() => null)]);
 
-  // In evidenza: prima l'articolo segnato «evidenza» più recente, poi tutti gli altri in ordine di data
-  const principale = articoli.find((a) => a.evidenza) ?? articoli[0];
+  // In apertura: cambia da sola con le uscite (regole in lib/contenuti/evidenza.ts)
+  const principale = sceltaApertura(articoli, adesso);
   const ultime = articoli.filter((a) => a !== principale).slice(0, 6);
 
   const gCalcio = giornataAttuale(calcio.partite);
