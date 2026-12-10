@@ -75,11 +75,17 @@ const FONT = `@font-face{font-family:B;font-weight:900;src:url(${font('barlow-co
 @font-face{font-family:M;font-weight:500;src:url(${font('montserrat', 'montserrat-latin-500-normal.woff2')})}
 @font-face{font-family:M;font-weight:700;src:url(${font('montserrat', 'montserrat-latin-700-normal.woff2')})}
 *{margin:0;padding:0;box-sizing:border-box}body{width:1080px;height:1350px;position:relative;overflow:hidden;font-family:M;color:#fff}`;
-const doc = (css, corpo) => `<!doctype html><html><head><meta charset="utf-8"><style>${FONT}${css}</style></head><body>${corpo}</body></html>`;
+/** con --storia la stessa grafica sta al centro di una storia 1080×1920, lontano dai bordi coperti da Instagram */
+const STORIA = process.argv.includes('--storia');
+const doc = (css, corpo) =>
+  `<!doctype html><html><head><meta charset="utf-8"><style>${FONT}${css}${STORIA ? 'body{height:1920px}.tela{position:absolute;left:0;top:285px;width:1080px;height:1350px}' : ''}</style></head><body>${STORIA ? `<div class="tela">${corpo}</div>` : corpo}</body></html>`;
 
 /* ------------------------------------------------------------------ A. partite della giornata dopo */
 function partite() {
-  const P = D.prossima;
+  // --giorno 2026-12-12: solo le partite di quel giorno (per «Oggi in campo»)
+  const solo = arg('giorno');
+  const delGiorno = (iso) => iso && new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Rome' }).format(new Date(iso)) === solo;
+  const P = { ...D.prossima, partite: D.prossima.partite.filter((p) => !solo || delGiorno(p.inizio)) };
   const giorno = (iso) => {
     const s = new Intl.DateTimeFormat('it-IT', { timeZone: 'Europe/Rome', weekday: 'long', day: 'numeric', month: 'long' }).format(new Date(iso));
     return s.charAt(0).toUpperCase() + s.slice(1);
@@ -110,7 +116,7 @@ body::before{content:'';position:absolute;inset:0;background:radial-gradient(ell
 .fonte{position:absolute;left:0;right:0;bottom:78px;text-align:center;font:500 18px M;color:rgba(255,255,255,.4);z-index:3}`;
   const riga = (p) => `<div class="r"><div class="sq"><i class="bar" style="background:${col(p.casa)}"></i>${esc(nome(p.casa))}</div><div class="led">${p.inizio ? ora(p.inizio) : '—'}<small>${esc((p.luogo ?? '').replace(/^Stadio di /, ''))}</small></div><div class="sq b"><i class="bar" style="background:${col(p.ospite)}"></i>${esc(nome(p.ospite))}</div></div>`;
   const corpo = gruppi.map((g) => `<div class="g">${esc(g.giorno)}</div>${g.p.map(riga).join('')}`).join('');
-  return doc(css, `<div class="punti"></div><img class="logo" src="${LOGO}"><div class="testa"><div class="occ">La ${P.giornata}ª giornata</div><div class="tit">Si gioca</div></div><div class="pannello">${corpo}</div><div class="fonte">Orari e campi dal calendario FSGC</div><div class="rim">${RIMANDO}</div>`);
+  return doc(css, `<div class="punti"></div><img class="logo" src="${LOGO}"><div class="testa"><div class="occ">${esc(arg('occhiello') ?? `La ${P.giornata}ª giornata`)}</div><div class="tit">${esc(arg('titolo') ?? 'Si gioca')}</div></div><div class="pannello">${corpo}</div><div class="fonte">Orari e campi dal calendario FSGC</div><div class="rim">${RIMANDO}</div>`);
 }
 
 /* ------------------------------------------------------------------ C. classifica a colori */
@@ -259,7 +265,7 @@ function top11() {
 /* ------------------------------------------------------------------ disegno */
 const { chromium } = richiedi('playwright');
 const browser = await chromium.launch();
-const pag = await browser.newPage({ viewport: { width: 1080, height: 1350 } });
+const pag = await browser.newPage({ viewport: { width: 1080, height: STORIA ? 1920 : 1350 } });
 
 // la maglia bianca colorata nel colore di ogni squadra: le ombre del tessuto restano,
 // colletto e polsini (le parti scure) diventano blu scuro sulle maglie chiare e bianchi su quelle scure
@@ -306,13 +312,15 @@ Object.assign(MAGLIE, await pag.evaluate(async ({ base, colori, navy }) => {
   return fuori;
 }, { base, colori, navy: NAVY }));
 
-const pagine = [
+const tutte = [
   [`giornata-${n}-risultati`, risultati()],
   [`giornata-${n}-classifica`, classifica()],
   [`giornata-${n}-marcatori`, marcatori()],
   ...(D.top11 ? [[`giornata-${n}-top11`, top11()]] : []),
   ...(D.prossima.partite.length ? [[`giornata-${D.prossima.giornata}-partite`, partite()]] : []),
 ];
+// --solo partite --nome <file>: una grafica sola, con il nome scelto
+const pagine = arg('solo') ? tutte.filter(([f]) => f.endsWith(`-${arg('solo')}`)).map(([f, h]) => [arg('nome') ?? f, h]) : tutte;
 for (const [nomeFile, html] of pagine) {
   await pag.setContent(html, { waitUntil: 'load' });
   await pag.evaluate(() => document.fonts.ready);
