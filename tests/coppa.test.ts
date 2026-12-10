@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { alboDoro, costruisciCoppa, eAmmessa, nomeLato, quando, squadreDi, tabelloneCoppa, type Accoppiamento } from '../lib/dati/coppa-lettura';
+import { alboDoro, costruisciCoppa, eAmmessa, nomeLato, quando, squadreDi, stagioneMostrata, tabelloneCoppa, type Accoppiamento } from '../lib/dati/coppa-lettura';
 
 /* HTML di prova con la stessa forma del «Tabellone» della pagina della federazione */
 const riga = (nome: string, gol?: number, rigori?: number, vince = false) => `
@@ -69,6 +69,13 @@ describe('lettura del tabellone della Coppa', () => {
     expect(g[0]).toMatchObject({ turno: 'Finale', fase: 'unica', gc: 1, go: 1, rc: 3, ro: 4 });
   });
 
+  it('legge la stagione mostrata dalla pagina', () => {
+    const bottoni = `<a class="py-1 px-2 rounded-5 text-white bg-secondary" href="https://www.fsgc.sm/it/campionato/x/5?season_id=4">2024 - 2025</a>
+      <a class="py-1 px-2 rounded-5 text-white fw-bold bg-primary" href="https://www.fsgc.sm/it/campionato/x/5?season_id=24">2025 - 2026</a>`;
+    expect(stagioneMostrata(bottoni)).toBe('2025-26');
+    expect(stagioneMostrata('<p>niente</p>')).toBeNull();
+  });
+
   it('pagina senza tabellone: nessuna gara', () => {
     expect(tabelloneCoppa('<html><body>niente</body></html>')).toEqual([]);
   });
@@ -109,6 +116,15 @@ describe('costruzione del tabellone', () => {
     // quarti nell'ordine della pagina: La Fiorita-Cosmos, poi Domagnano-Pennarossa
     const colonna = ottavi.colonna.map((v) => (eAmmessa(v) ? `*${v.squadra.id}` : ids(v).join('-')));
     expect(colonna).toEqual(['*lafiorita', 'sangiovanni-cosmos', 'domagnano-faetano', 'pennarossa-cailungo']);
+  });
+
+  it("se la pagina mostra un'edizione già nell'albo d'oro, la detentrice è la vincitrice dell'edizione prima", () => {
+    const albo = [
+      { stagione: '2025-26', vincitore: 'Murata Futsal', id: 'murata' },
+      { stagione: '2024-25', vincitore: 'La Fiorita Futsal', id: 'lafiorita' },
+    ];
+    expect(costruisciCoppa(tabelloneCoppa(STAGIONE), albo, [], '2025-26').detentrice).toBe('lafiorita');
+    expect(costruisciCoppa(tabelloneCoppa(STAGIONE), albo, [], '2026-27').detentrice).toBe('murata');
   });
 
   it('senza sorteggio noto le semifinali restano da decidere; la finale si costruisce dalle semifinali', () => {

@@ -8,7 +8,7 @@ import { cache } from 'react';
 import { AGGIORNA_OGNI } from './fonte';
 import { calendarioFsgc, classificaUfficiale, partiteLiveFsgc, type LiveFsgc, type RigaUfficiale } from './fsgc-lettura';
 import { schedaPartitaDa, type SchedaPartita } from './fsgc-partita';
-import { alboDoro, costruisciCoppa, tabelloneCoppa, type Coppa } from './coppa-lettura';
+import { alboDoro, costruisciCoppa, stagioneMostrata, tabelloneCoppa, type Coppa } from './coppa-lettura';
 import { SORTEGGI_COPPA } from './coppa-sorteggi';
 import type { Esito, SportDati } from './modello';
 
@@ -17,7 +17,10 @@ const PAGINE: Record<SportDati, string> = {
   futsal: 'https://www.fsgc.sm/it/campionato/campionato-sammarinese-di-futsal/4',
 };
 const LIVE = 'https://www.fsgc.sm/it/live';
-const COPPA = 'https://www.fsgc.sm/it/campionato/coppa-titano/2';
+const COPPA: Record<SportDati, string> = {
+  calcio: 'https://www.fsgc.sm/it/campionato/coppa-titano/2',
+  futsal: 'https://www.fsgc.sm/it/campionato/titano-futsal-cup/5',
+};
 
 async function pagina(url: string, ogni: number): Promise<string | null> {
   try {
@@ -55,11 +58,11 @@ export const classificaFsgc = cache(async (sport: SportDati = 'calcio'): Promise
 });
 
 /** Il tabellone della Coppa dalla pagina della federazione (null se non risponde o non ha il tabellone). */
-export const coppaFsgc = cache(async (): Promise<Coppa | null> => {
-  const html = await pagina(COPPA, AGGIORNA_OGNI);
+export const coppaFsgc = cache(async (sport: SportDati): Promise<Coppa | null> => {
+  const html = await pagina(COPPA[sport], AGGIORNA_OGNI);
   if (!html) return null;
   const gare = tabelloneCoppa(html);
-  return gare.length ? costruisciCoppa(gare, alboDoro(html), SORTEGGI_COPPA) : null;
+  return gare.length ? costruisciCoppa(gare, alboDoro(html), SORTEGGI_COPPA[sport], stagioneMostrata(html)) : null;
 });
 
 /** Le partite di oggi come le mostra la federazione, aggiornate ogni 30 secondi (null se non risponde). */

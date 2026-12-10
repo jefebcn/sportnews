@@ -24,7 +24,7 @@ async function pagineSport(sport: 'calcio' | 'futsal'): Promise<MetadataRoute.Si
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const fisse = ['', '/notizie', '/calcio', '/calcio/classifica', '/calcio/calendario', '/calcio/coppa', '/futsal', '/futsal/classifica', '/futsal/calendario', '/altri-sport', '/rubriche', '/live', '/info'];
+  const fisse = ['', '/notizie', '/calcio', '/calcio/classifica', '/calcio/calendario', '/calcio/coppa', '/futsal', '/futsal/classifica', '/futsal/calendario', '/futsal/coppa', '/altri-sport', '/rubriche', '/live', '/info'];
   return [
     ...fisse.map((p) => ({ url: `${SITO.url}${p}`, changeFrequency: 'daily' as const })),
     ...ALTRI_SPORT.map((s) => ({ url: `${SITO.url}/altri-sport/${s}`, changeFrequency: 'daily' as const })),

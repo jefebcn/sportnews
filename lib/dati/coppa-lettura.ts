@@ -102,6 +102,12 @@ export function tabelloneCoppa(html: string): Gara[] {
   return gare;
 }
 
+/** La stagione mostrata dalla pagina (il bottone evidenziato): «2025 - 2026» → «2025-26». */
+export function stagioneMostrata(html: string): string | null {
+  const m = html.match(/<a class="[^"]*\bbg-primary\b[^"]*" href="[^"]*season_id=\d+"[^>]*>\s*(\d{4})\s*-\s*(\d{4})\s*<\/a>/);
+  return m ? `${m[1]}-${m[2].slice(2)}` : null;
+}
+
 export type Albo = { stagione: string; vincitore: string; id: string | null };
 
 /** L'albo d'oro (stagione e vincitrice), dalla più recente. */
@@ -154,7 +160,7 @@ export type Turno = {
 
 export const eAmmessa = (v: Accoppiamento | Ammessa): v is Ammessa => 'turno' in v;
 
-export type Coppa = { turni: Turno[]; vincitrice: SquadraCoppa | null; detentrice: string | null; albo: Albo[] };
+export type Coppa = { turni: Turno[]; vincitrice: SquadraCoppa | null; detentrice: string | null; albo: Albo[]; stagione: string | null };
 
 /**
  * Accoppiamenti del turno successivo già sorteggiati ma non ancora sulla pagina del tabellone
@@ -213,8 +219,9 @@ function accoppiamento(gare: Gara[]): Accoppiamento {
  * incontra nel turno dopo stia vicino, le squadre ammesse direttamente a un turno (la detentrice)
  * e i turni ancora da giocare, con «la vincente di» quando l'incrocio è già noto.
  */
-export function costruisciCoppa(gare: Gara[], albo: Albo[] = [], sorteggi: SorteggioNoto[] = []): Coppa {
-  const detentrice = albo[0]?.id ?? null;
+export function costruisciCoppa(gare: Gara[], albo: Albo[] = [], sorteggi: SorteggioNoto[] = [], stagione: string | null = null): Coppa {
+  // la detentrice è la vincitrice dell'edizione prima di quella mostrata
+  const detentrice = albo.find((r) => r.stagione !== stagione)?.id ?? null;
   const presenti = TURNI.filter((t) => gare.some((g) => g.turno === t));
   const turni: Turno[] = presenti.map((nome) => {
     const gruppi = new Map<string, Gara[]>();
@@ -308,7 +315,7 @@ export function costruisciCoppa(gare: Gara[], albo: Albo[] = [], sorteggi: Sorte
 
   const finale = turni.find((t) => t.nome === 'Finale')?.accoppiamenti[0];
   const vinta = finale?.passa ? squadreDi(finale).find((s) => s.id === finale.passa) ?? null : null;
-  return { turni, vincitrice: vinta, detentrice, albo };
+  return { turni, vincitrice: vinta, detentrice, albo, stagione };
 }
 
 /** «15/12/2026 20:45» → «15/12, ore 20:45» */

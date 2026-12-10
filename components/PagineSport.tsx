@@ -27,7 +27,7 @@ export function Testata({ sport, titolo, sotto, occhiello }: { sport: SportDati;
             [`/${sport}/risultati`, 'Risultati'],
             [`/${sport}/classifica`, 'Classifica'],
             [`/${sport}/calendario`, 'Calendario'],
-            ...(sport === 'calcio' ? [['/calcio/coppa', 'Coppa']] : []),
+            [`/${sport}/coppa`, 'Coppa'],
           ].map(([href, nome]) => (
             <Link key={href} href={href} className="rounded-full border border-white/20 px-3.5 py-1.5 text-sm font-semibold text-white no-underline hover:border-brand hover:text-brand">
               {nome}
