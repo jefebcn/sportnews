@@ -4,7 +4,10 @@
     "sport": "motori",
     "fonte": "FAMS",
     "ritrae": "ambiente",
-    "persone": ["Nemo Mazza", "Mauro Marchiori"],
+    "persone": [
+      "Nemo Mazza",
+      "Mauro Marchiori"
+    ],
     "evento": "Historic Rally Fafe 2026, Portogallo (FIA European Historic Rally Championship Gravel)",
     "alt": "La Ford Escort grigia numero 8 di Mazza e Marchiori in derapata su una strada sterrata, sollevando una nuvola di polvere",
     "didascalia": "Nemo Mazza e Mauro Marchiori con la Ford Escort MK2 all'Historic Rally Fafe, in Portogallo",
@@ -16,11 +19,462 @@
     "sport": "motori",
     "fonte": "FAMS",
     "ritrae": "ambiente",
-    "persone": ["Nemo Mazza", "Mauro Marchiori"],
+    "persone": [
+      "Nemo Mazza",
+      "Mauro Marchiori"
+    ],
     "evento": "Historic Rally Fafe 2026, Portogallo (FIA European Historic Rally Championship Gravel)",
     "alt": "Due uomini in piedi sulla Ford Escort numero 8 con le braccia alzate, davanti alle coppe sul tetto dell'auto e a un palazzo ad archi",
     "didascalia": "Nemo Mazza e Mauro Marchiori festeggiano il terzo posto all'Historic Rally Fafe",
     "origine": "FAMS, comunicato stampa n. 10 del 10 dicembre 2026",
+    "aggiunta": "2026-12-10"
+  },
+  {
+    "file": "/foto/archivio/motori/pelliccioni-ercolani-vermentino-podio.jpg",
+    "sport": "motori",
+    "fonte": "FAMS",
+    "ritrae": "ambiente",
+    "persone": [
+      "Bruno Pelliccioni",
+      "Lorenzo Ercolani"
+    ],
+    "evento": "Rally del Vermentino Historicu 2026, Sardegna (Campionato Italiano Rally Terra Storico)",
+    "alt": "Il podio del Rally del Vermentino Historicu in una piazza, con gli equipaggi sui gradini e un gruppo in costume tradizionale sardo ai lati",
+    "didascalia": "Il podio del Rally del Vermentino Historicu, vinto da Bruno Pelliccioni e Lorenzo Ercolani",
+    "origine": "FAMS, notizia del 3 novembre 2026 su fams.sm (https://fams.sm/bruno-pelliccioni-e-campione-italiano-rally-terra-storico-2rm/)",
+    "aggiunta": "2026-12-10"
+  },
+  {
+    "file": "/foto/archivio/motori/pelliccioni-ercolani-vermentino-gara.jpg",
+    "sport": "motori",
+    "fonte": "FAMS",
+    "ritrae": "ambiente",
+    "persone": [
+      "Bruno Pelliccioni",
+      "Lorenzo Ercolani"
+    ],
+    "evento": "Rally del Vermentino Historicu 2026, Sardegna",
+    "alt": "Una Ford Escort rossa numero 201 in curva su una strada sterrata tra la macchia mediterranea",
+    "didascalia": "Bruno Pelliccioni e Lorenzo Ercolani con la Ford Escort al Rally del Vermentino Historicu",
+    "origine": "FAMS, notizia del 3 novembre 2026 su fams.sm (https://fams.sm/bruno-pelliccioni-e-campione-italiano-rally-terra-storico-2rm/)",
+    "aggiunta": "2026-12-10"
+  },
+  {
+    "file": "/foto/archivio/motori/guerrini-prusak-ecodolomites-lancia.jpg",
+    "sport": "motori",
+    "fonte": "FAMS",
+    "ritrae": "ambiente",
+    "persone": [
+      "Guido Guerrini",
+      "Artur Prusak"
+    ],
+    "evento": "EcoDolomites GT 2026 (FIA Ecorally Cup)",
+    "alt": "La Lancia Ypsilon bianca e verde di Guerrini e Prusak ferma su un ponte, con un paese di montagna sullo sfondo",
+    "didascalia": "La Lancia Ypsilon di Guido Guerrini e Artur Prusak all'EcoDolomites GT",
+    "origine": "FAMS, notizia del 19 ottobre 2026 su fams.sm (https://fams.sm/storica-prima-vittoria-di-lancia-nella-fia-ecorally-cup/)",
+    "aggiunta": "2026-12-10"
+  },
+  {
+    "file": "/foto/archivio/motori/guerrini-prusak-ecodolomites-podio.jpg",
+    "sport": "motori",
+    "fonte": "FAMS",
+    "ritrae": "ambiente",
+    "persone": [
+      "Guido Guerrini",
+      "Artur Prusak",
+      "Giorgi"
+    ],
+    "evento": "EcoDolomites GT 2026 (FIA Ecorally Cup)",
+    "alt": "Tre uomini in maglia azzurra sul gradino più alto del podio con le coppe in mano e la bandiera di San Marino",
+    "didascalia": "Guerrini e Prusak, con il manager Giorgi, vincono l'EcoDolomites GT",
+    "origine": "FAMS, notizia del 19 ottobre 2026 su fams.sm (https://fams.sm/storica-prima-vittoria-di-lancia-nella-fia-ecorally-cup/)",
+    "aggiunta": "2026-12-10"
+  },
+  {
+    "file": "/foto/archivio/motori/guerrini-prusak-coruna-premiazione.jpg",
+    "sport": "motori",
+    "fonte": "FAMS",
+    "ritrae": "ambiente",
+    "persone": [
+      "Guido Guerrini",
+      "Artur Prusak",
+      "Nábělek",
+      "Žďárský"
+    ],
+    "evento": "Repsol Ecorally A Coruña 2026, Spagna (FIA Ecorally Cup)",
+    "alt": "Quattro uomini davanti a un pannello degli sponsor, due in maglia rossa con le targhe del numero 1 della FIA Eco Rally Cup",
+    "didascalia": "Guerrini e Prusak con Žďárský e Nábělek, vincitori della Coppa, ad A Coruña",
+    "origine": "FAMS, notizia del 21 settembre 2026 su fams.sm (https://fams.sm/una-foratura-e-guerrini-prusak-abdicano-in-spagna/)",
+    "aggiunta": "2026-12-10"
+  },
+  {
+    "file": "/foto/archivio/motori/lancia-ypsilon-coruna.jpg",
+    "sport": "motori",
+    "fonte": "FAMS",
+    "ritrae": "ambiente",
+    "persone": [
+      "Guido Guerrini",
+      "Artur Prusak"
+    ],
+    "evento": "Repsol Ecorally A Coruña 2026, Spagna",
+    "alt": "La Lancia Ypsilon di Guerrini e Prusak in una piazza, con la bandiera di San Marino stesa sul cofano",
+    "didascalia": "La Lancia Ypsilon di Guerrini e Prusak con la bandiera di San Marino in Spagna",
+    "origine": "FAMS, notizia del 21 settembre 2026 su fams.sm (https://fams.sm/una-foratura-e-guerrini-prusak-abdicano-in-spagna/)",
+    "aggiunta": "2026-12-10"
+  },
+  {
+    "file": "/foto/archivio/motori/guerrini-prusak-cina-podio.jpg",
+    "sport": "motori",
+    "fonte": "FAMS",
+    "ritrae": "ambiente",
+    "persone": [
+      "Guido Guerrini",
+      "Artur Prusak"
+    ],
+    "evento": "Ecorally China 2026, Anhui (FIA Ecorally Cup)",
+    "alt": "Il podio dell'Ecorally China su un palco azzurro, con sei piloti sui gradini e uno striscione in cinese e inglese",
+    "didascalia": "Il podio dell'Ecorally China: Guerrini e Prusak secondi",
+    "origine": "FAMS, notizia del 15 settembre 2026 su fams.sm (https://fams.sm/guerrini-e-prusak-secondi-in-cina/)",
+    "aggiunta": "2026-12-10"
+  },
+  {
+    "file": "/foto/archivio/motori/guerrini-prusak-cina-bandiera.jpg",
+    "sport": "motori",
+    "fonte": "FAMS",
+    "ritrae": "ambiente",
+    "persone": [
+      "Guido Guerrini",
+      "Artur Prusak"
+    ],
+    "evento": "Ecorally China 2026, Anhui",
+    "alt": "Un gruppo sul palco dell'Ecorally China con le coppe e una grande bandiera di San Marino",
+    "didascalia": "Festa con la bandiera di San Marino sul palco dell'Ecorally China",
+    "origine": "FAMS, notizia del 15 settembre 2026 su fams.sm (https://fams.sm/guerrini-e-prusak-secondi-in-cina/)",
+    "aggiunta": "2026-12-10"
+  },
+  {
+    "file": "/foto/archivio/motori/revival-2026-renna-abalsamo.jpg",
+    "sport": "motori",
+    "fonte": "FAMS",
+    "ritrae": "ambiente",
+    "persone": [
+      "Flavio Renna",
+      "Paolo Abalsamo"
+    ],
+    "evento": "33° San Marino Revival, 29-30 agosto 2026",
+    "alt": "Un'Autobianchi A112 rossa sotto l'arco di partenza del 33° San Marino Revival, davanti al Multieventi Sport Domus",
+    "didascalia": "Flavio Renna e Paolo Abalsamo, vincitori del 33° San Marino Revival",
+    "origine": "FAMS, notizia del 30 agosto 2026 su fams.sm (https://fams.sm/renna-abalsamo-firmano-il-33-san-marino-revival/)",
+    "aggiunta": "2026-12-10"
+  },
+  {
+    "file": "/foto/archivio/motori/revival-2026-passanante.jpg",
+    "sport": "motori",
+    "fonte": "FAMS",
+    "ritrae": "ambiente",
+    "persone": [
+      "Passanante"
+    ],
+    "evento": "33° San Marino Revival, 29-30 agosto 2026",
+    "alt": "Un'Autobianchi A112 rossa numero 2 su una strada di collina",
+    "didascalia": "L'equipaggio Passanante al 33° San Marino Revival",
+    "origine": "FAMS, notizia del 30 agosto 2026 su fams.sm (https://fams.sm/renna-abalsamo-firmano-il-33-san-marino-revival/)",
+    "aggiunta": "2026-12-10"
+  },
+  {
+    "file": "/foto/archivio/motori/revival-2026-sisti.jpg",
+    "sport": "motori",
+    "fonte": "FAMS",
+    "ritrae": "ambiente",
+    "persone": [
+      "Sisti"
+    ],
+    "evento": "33° San Marino Revival, 29-30 agosto 2026",
+    "alt": "Un'auto d'epoca nera in curva su una strada di montagna, con le rocce sullo sfondo",
+    "didascalia": "L'equipaggio Sisti al 33° San Marino Revival",
+    "origine": "FAMS, notizia del 30 agosto 2026 su fams.sm (https://fams.sm/renna-abalsamo-firmano-il-33-san-marino-revival/)",
+    "aggiunta": "2026-12-10"
+  },
+  {
+    "file": "/foto/archivio/motori/revival-2026-zanotti-gasperoni.jpg",
+    "sport": "motori",
+    "fonte": "FAMS",
+    "ritrae": "ambiente",
+    "persone": [
+      "Isaia Zanotti",
+      "Roberto Gasperoni"
+    ],
+    "evento": "33° San Marino Revival, 29-30 agosto 2026",
+    "alt": "Una Fiat Ritmo rossa numero 5 su una strada, con il Monte Titano e le sue torri sullo sfondo",
+    "didascalia": "Isaia Zanotti e Roberto Gasperoni, quarti assoluti e primi nel loro raggruppamento al 33° San Marino Revival",
+    "origine": "FAMS, notizia del 30 agosto 2026 su fams.sm (https://fams.sm/renna-abalsamo-firmano-il-33-san-marino-revival/)",
+    "aggiunta": "2026-12-10"
+  },
+  {
+    "file": "/foto/archivio/motori/revival-2026-gulotta.jpg",
+    "sport": "motori",
+    "fonte": "FAMS",
+    "ritrae": "ambiente",
+    "persone": [
+      "Gulotta"
+    ],
+    "evento": "33° San Marino Revival, 29-30 agosto 2026",
+    "alt": "Una Fiat 600 azzurra numero 3 su una strada, con il Monte Titano sullo sfondo",
+    "didascalia": "L'equipaggio Gulotta al 33° San Marino Revival",
+    "origine": "FAMS, notizia del 30 agosto 2026 su fams.sm (https://fams.sm/renna-abalsamo-firmano-il-33-san-marino-revival/)",
+    "aggiunta": "2026-12-10"
+  },
+  {
+    "file": "/foto/archivio/motori/revival-2025-partenza.jpg",
+    "sport": "motori",
+    "fonte": "FAMS",
+    "ritrae": "ambiente",
+    "persone": [],
+    "evento": "San Marino Revival 2025",
+    "alt": "Una donna sventola la bandiera di San Marino alla partenza del San Marino Revival, sotto l'arco della gara",
+    "didascalia": "La partenza del San Marino Revival 2025 (foto d'archivio)",
+    "origine": "FAMS, notizia del 21 agosto 2026 su fams.sm (https://fams.sm/san-marino-revival-iscrizioni-fino-al-26-agosto/)",
+    "aggiunta": "2026-12-10"
+  },
+  {
+    "file": "/foto/archivio/motori/guerrini-prusak-scozia-guado.jpg",
+    "sport": "motori",
+    "fonte": "FAMS",
+    "fotografo": "Lee Fisher",
+    "ritrae": "ambiente",
+    "persone": [
+      "Guido Guerrini",
+      "Artur Prusak"
+    ],
+    "evento": "Ecorally Scotland 2026 (FIA Ecorally Cup)",
+    "alt": "La Lancia Ypsilon di Guerrini e Prusak attraversa un guado sollevando un'onda d'acqua",
+    "didascalia": "Guerrini e Prusak all'Ecorally di Scozia",
+    "origine": "FAMS, notizia del 3 agosto 2026 su fams.sm (https://fams.sm/lancia-ypsilon-sfiora-la-vittoria-allecorally-fia-di-scozia/)",
+    "aggiunta": "2026-12-10"
+  },
+  {
+    "file": "/foto/archivio/motori/guerrini-prusak-scozia-gara.jpg",
+    "sport": "motori",
+    "fonte": "FAMS",
+    "fotografo": "Lee Fisher",
+    "ritrae": "ambiente",
+    "persone": [
+      "Guido Guerrini",
+      "Artur Prusak"
+    ],
+    "evento": "Ecorally Scotland 2026",
+    "alt": "La Lancia Ypsilon di Guerrini e Prusak su una stradina tra i prati",
+    "didascalia": "La Lancia Ypsilon di Guerrini e Prusak in Scozia, secondi nella regolarità",
+    "origine": "FAMS, notizia del 3 agosto 2026 su fams.sm (https://fams.sm/lancia-ypsilon-sfiora-la-vittoria-allecorally-fia-di-scozia/)",
+    "aggiunta": "2026-12-10"
+  },
+  {
+    "file": "/foto/archivio/motori/ecorally-scozia-podio.jpg",
+    "sport": "motori",
+    "fonte": "FAMS",
+    "ritrae": "ambiente",
+    "persone": [
+      "Guido Guerrini",
+      "Artur Prusak"
+    ],
+    "evento": "Ecorally Scotland 2026",
+    "alt": "Tre auto con le bandiere sul cofano e gli equipaggi che festeggiano davanti a un edificio moderno",
+    "didascalia": "Il podio della regolarità all'Ecorally di Scozia",
+    "origine": "FAMS, notizia del 3 agosto 2026 su fams.sm (https://fams.sm/lancia-ypsilon-sfiora-la-vittoria-allecorally-fia-di-scozia/)",
+    "aggiunta": "2026-12-10"
+  },
+  {
+    "file": "/foto/archivio/motori/guerrini-prusak-lettonia-arrivo.jpg",
+    "sport": "motori",
+    "fonte": "FAMS",
+    "fotografo": "Raimonds Volonts",
+    "ritrae": "ambiente",
+    "persone": [
+      "Guido Guerrini",
+      "Artur Prusak"
+    ],
+    "evento": "Neste MY Renewable Charge EV Rally Latvia 2026 (FIA Ecorally Cup)",
+    "alt": "Due uomini seduti sui finestrini della Lancia Ypsilon sotto l'arco della gara, con la bandiera di San Marino sul cofano",
+    "didascalia": "Guerrini e Prusak al traguardo dell'Ecorally di Lettonia",
+    "origine": "FAMS, notizia del 13 luglio 2026 su fams.sm (https://fams.sm/ancora-punti-per-lancia-e-san-marino-in-lettonia/)",
+    "aggiunta": "2026-12-10"
+  },
+  {
+    "file": "/foto/archivio/motori/guerrini-prusak-lettonia-gara.jpg",
+    "sport": "motori",
+    "fonte": "FAMS",
+    "fotografo": "Raimonds Volonts",
+    "ritrae": "ambiente",
+    "persone": [
+      "Guido Guerrini",
+      "Artur Prusak"
+    ],
+    "evento": "Neste MY Renewable Charge EV Rally Latvia 2026",
+    "alt": "La Lancia Ypsilon di Guerrini e Prusak su una strada sterrata bagnata nel bosco",
+    "didascalia": "Guerrini e Prusak in gara in Lettonia",
+    "origine": "FAMS, notizia del 13 luglio 2026 su fams.sm (https://fams.sm/ancora-punti-per-lancia-e-san-marino-in-lettonia/)",
+    "aggiunta": "2026-12-10"
+  },
+  {
+    "file": "/foto/archivio/motori/guerrini-prusak-lettonia-partenza.jpg",
+    "sport": "motori",
+    "fonte": "FAMS",
+    "fotografo": "Raimonds Volonts",
+    "ritrae": "ambiente",
+    "persone": [
+      "Guido Guerrini",
+      "Artur Prusak"
+    ],
+    "evento": "Neste MY Renewable Charge EV Rally Latvia 2026",
+    "alt": "La Lancia Ypsilon di Guerrini e Prusak sotto l'arco di partenza dell'Ecorally di Lettonia",
+    "didascalia": "La partenza di Guerrini e Prusak in Lettonia",
+    "origine": "FAMS, notizia del 13 luglio 2026 su fams.sm (https://fams.sm/ancora-punti-per-lancia-e-san-marino-in-lettonia/)",
+    "aggiunta": "2026-12-10"
+  },
+  {
+    "file": "/foto/archivio/motori/guerrini-prusak-slovenia-podio.jpg",
+    "sport": "motori",
+    "fonte": "FAMS",
+    "ritrae": "ambiente",
+    "persone": [
+      "Guido Guerrini",
+      "Artur Prusak"
+    ],
+    "evento": "Ecorally di Slovenia 2026, Nova Gorica (FIA Ecorally Cup)",
+    "alt": "Il podio dell'Ecorally di Slovenia con sei uomini e le coppe alzate",
+    "didascalia": "Il podio dell'Ecorally di Slovenia: Guerrini e Prusak terzi",
+    "origine": "FAMS, notizia del 20 aprile 2026 su fams.sm (https://fams.sm/slovenia-ancora-un-terzo-posto-per-guerrini-e-prusak-con-i-colori-di-san-marino/)",
+    "aggiunta": "2026-12-10"
+  },
+  {
+    "file": "/foto/archivio/motori/mazza-marchiori-fafe-polvere.jpg",
+    "sport": "motori",
+    "fonte": "FAMS",
+    "ritrae": "ambiente",
+    "persone": [
+      "Nemo Mazza",
+      "Mauro Marchiori"
+    ],
+    "evento": "Historic Rally Fafe 2026, Portogallo",
+    "alt": "La Ford Escort di Mazza e Marchiori in curva su uno sterrato in una nuvola di polvere",
+    "didascalia": "Nemo Mazza e Mauro Marchiori all'Historic Rally Fafe, chiuso al terzo posto assoluto",
+    "origine": "FAMS, notizia del 14 aprile 2026 su fams.sm (https://fams.sm/nemo-mazza-splendido-terzo-assoluto-nel-rally-di-fafe-europeo/)",
+    "aggiunta": "2026-12-10"
+  },
+  {
+    "file": "/foto/archivio/motori/guerrini-prusak-slovenia-bandiera.jpg",
+    "sport": "motori",
+    "fonte": "FAMS",
+    "ritrae": "ambiente",
+    "persone": [
+      "Guido Guerrini",
+      "Artur Prusak"
+    ],
+    "evento": "Ecorally di Slovenia 2026, Nova Gorica",
+    "alt": "Due uomini accanto a un'auto scura con la bandiera di San Marino stesa sul cofano",
+    "didascalia": "Guerrini e Prusak con la bandiera di San Marino in Slovenia",
+    "origine": "FAMS, notizia del 20 aprile 2026 su fams.sm (https://fams.sm/slovenia-ancora-un-terzo-posto-per-guerrini-e-prusak-con-i-colori-di-san-marino/)",
+    "aggiunta": "2026-12-10"
+  },
+  {
+    "file": "/foto/archivio/motori/mazza-marchiori-fafe-salto.jpg",
+    "sport": "motori",
+    "fonte": "FAMS",
+    "ritrae": "ambiente",
+    "persone": [
+      "Nemo Mazza",
+      "Mauro Marchiori"
+    ],
+    "evento": "Historic Rally Fafe 2026, Portogallo",
+    "alt": "La Ford Escort di Mazza e Marchiori in salto su un dosso, con una pala eolica sullo sfondo",
+    "didascalia": "Il salto di Fafe per Nemo Mazza e Mauro Marchiori",
+    "origine": "FAMS, notizia del 14 aprile 2026 su fams.sm (https://fams.sm/nemo-mazza-splendido-terzo-assoluto-nel-rally-di-fafe-europeo/)",
+    "aggiunta": "2026-12-10"
+  },
+  {
+    "file": "/foto/archivio/motori/premiazione-fams-2025-sala.jpg",
+    "sport": "motori",
+    "fonte": "FAMS",
+    "ritrae": "ambiente",
+    "persone": [],
+    "evento": "Assemblea nazionale e premiazione FAMS della stagione 2025, 19 febbraio 2026",
+    "alt": "Una sala da cena piena di persone sedute ai tavoli davanti a uno schermo con il logo della federazione",
+    "didascalia": "La serata della premiazione FAMS della stagione 2025",
+    "origine": "FAMS, notizia del 23 febbraio 2026 su fams.sm (https://fams.sm/fams-assemblea-nazionale-e-premiazione-stagione-2025/)",
+    "aggiunta": "2026-12-10"
+  },
+  {
+    "file": "/foto/archivio/motori/premiazione-fams-2025-trofeo-stefanelli.jpg",
+    "sport": "motori",
+    "fonte": "FAMS",
+    "ritrae": "ambiente",
+    "persone": [],
+    "evento": "Premiazione FAMS della stagione 2025",
+    "alt": "Un giovane con il trofeo della federazione accanto a una donna, davanti al pannello FAMS",
+    "didascalia": "La consegna del Trofeo Silvio Stefanelli alla premiazione FAMS",
+    "origine": "FAMS, notizia del 23 febbraio 2026 su fams.sm (https://fams.sm/fams-assemblea-nazionale-e-premiazione-stagione-2025/)",
+    "aggiunta": "2026-12-10"
+  },
+  {
+    "file": "/foto/archivio/motori/premiazione-fams-2025-trofeo-ercolani.jpg",
+    "sport": "motori",
+    "fonte": "FAMS",
+    "ritrae": "ambiente",
+    "persone": [],
+    "evento": "Premiazione FAMS della stagione 2025",
+    "alt": "Quattro persone in piedi con il trofeo della federazione davanti al pannello FAMS",
+    "didascalia": "La consegna del Trofeo Massimo Ercolani alla premiazione FAMS",
+    "origine": "FAMS, notizia del 23 febbraio 2026 su fams.sm (https://fams.sm/fams-assemblea-nazionale-e-premiazione-stagione-2025/)",
+    "aggiunta": "2026-12-10"
+  },
+  {
+    "file": "/foto/archivio/motori/premiazione-fams-2025-trofeo-meloni.jpg",
+    "sport": "motori",
+    "fonte": "FAMS",
+    "ritrae": "ambiente",
+    "persone": [],
+    "evento": "Premiazione FAMS della stagione 2025",
+    "alt": "Due uomini si stringono la mano tenendo il trofeo della federazione, davanti al pannello FAMS",
+    "didascalia": "La consegna del Trofeo Walter Meloni alla premiazione FAMS",
+    "origine": "FAMS, notizia del 23 febbraio 2026 su fams.sm (https://fams.sm/fams-assemblea-nazionale-e-premiazione-stagione-2025/)",
+    "aggiunta": "2026-12-10"
+  },
+  {
+    "file": "/foto/archivio/motori/premiazione-fams-2025-guerrini.jpg",
+    "sport": "motori",
+    "fonte": "FAMS",
+    "ritrae": "ambiente",
+    "persone": [
+      "Guido Guerrini"
+    ],
+    "evento": "Premiazione FAMS della stagione 2025",
+    "alt": "Due uomini in giacca con il trofeo della federazione, davanti al pannello FAMS",
+    "didascalia": "Guido Guerrini (a sinistra), campione del mondo FIA delle energie alternative, alla premiazione FAMS",
+    "origine": "FAMS, notizia del 23 febbraio 2026 su fams.sm (https://fams.sm/fams-assemblea-nazionale-e-premiazione-stagione-2025/)",
+    "aggiunta": "2026-12-10"
+  },
+  {
+    "file": "/foto/archivio/motori/fams-consiglio-direttivo.jpg",
+    "sport": "motori",
+    "fonte": "FAMS",
+    "ritrae": "ambiente",
+    "persone": [],
+    "evento": "Assemblea nazionale FAMS, 19 febbraio 2026",
+    "alt": "Otto persone in piedi dietro un tavolo con una torta e le candeline, davanti al logo FAMS",
+    "didascalia": "Il consiglio direttivo della FAMS alla serata della premiazione",
+    "origine": "FAMS, notizia del 23 febbraio 2026 su fams.sm (https://fams.sm/fams-assemblea-nazionale-e-premiazione-stagione-2025/)",
+    "aggiunta": "2026-12-10"
+  },
+  {
+    "file": "/foto/archivio/motori/san-marino-rally-2025.jpg",
+    "sport": "motori",
+    "fonte": "FAMS",
+    "ritrae": "ambiente",
+    "persone": [],
+    "evento": "San Marino Rally 2025",
+    "alt": "Un'auto da rally in una nuvola di polvere su uno sterrato, con il Monte Titano sullo sfondo",
+    "didascalia": "Il San Marino Rally 2025 (foto d'archivio)",
+    "origine": "FAMS, notizia del 23 gennaio 2026 su fams.sm (https://fams.sm/presentato-il-calendario-gare-fams-2026-ufficiale-e-completo/)",
     "aggiunta": "2026-12-10"
   }
 ]
