@@ -1,6 +1,6 @@
 # Articoli in uscita su titanpulse.site
 
-Aggiornato il giovedì 10 dicembre alle 11:24 (ora di Roma) da `node scripts/in-uscita.mjs`. Non si modifica a mano.
+Aggiornato il giovedì 10 dicembre alle 11:29 (ora di Roma) da `node scripts/in-uscita.mjs`. Non si modifica a mano.
 
 Per i post su Buffer: un articolo è online solo dall'ora indicata. Foto e crediti seguono le regole di REDAZIONE.md; senza foto si usa la copertina dello sport.
 
@@ -49,7 +49,7 @@ Alla prima stagione internazionale il pilota di San Marino, con Mauro Marchiori 
 
 - Link: https://titanpulse.site/notizie/motori-nemo-mazza-europeo-rally-storici
 - Sport: motori
-- Foto: https://titanpulse.site/foto/2026/motori-mazza-fafe.jpg · © FAMS
+- Foto: https://titanpulse.site/foto/archivio/motori/mazza-marchiori-fafe-gara.jpg · © FAMS
 - Fonte: FAMS, comunicato stampa n. 10 del 10 dicembre 2026
 
 ### 13:00 · Baseball, il San Marino prepara il 2027 con un catcher spagnolo e un lanciatore mancino
