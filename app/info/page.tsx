@@ -128,26 +128,47 @@ export default function Info() {
 
         <Blocco id="privacy" titolo="Privacy e cookie">
           <p>
-            Titan Pulse non usa cookie di profilazione né pubblicità personalizzata, e non chiede dati a chi legge.
+            Titan Pulse non usa cookie di profilazione né pubblicità personalizzata, e non chiede dati a chi legge: non ci
+            sono iscrizioni, moduli o commenti.
+          </p>
+          <h3>Chi tratta i dati</h3>
+          <p>
+            Titolare del trattamento è {SITO.editore}. Per qualunque richiesta sui dati personali scrivi a{' '}
+            <a href={`mailto:${SITO.email}`}>{SITO.email}</a>.
+          </p>
+          <h3>Dati tecnici per far funzionare il sito</h3>
+          <p>
+            Il sito è ospitato da Vercel Inc. Per sicurezza e funzionamento, Vercel registra dati tecnici delle richieste (per
+            esempio indirizzo IP, pagina visitata, browser) e li conserva per il tempo limitato previsto dal servizio. La base
+            giuridica è il legittimo interesse a tenere il sito sicuro e raggiungibile (art. 6, par. 1, lett. f del GDPR).
           </p>
           <p>
-            Per sapere quante persone leggono il sito e quali pagine, usiamo Vercel Web Analytics, lo strumento di statistica del
-            fornitore che ospita il sito. Non usa cookie e non riconosce chi legge: conta le visite in forma anonima e aggregata
-            (pagina, paese, tipo di dispositivo e sito di provenienza). Parte solo se lo accetti.
+            Tutte le immagini, comprese quelle dei personaggi di FantaTitano nelle formazioni, passano dal nostro sito: mentre
+            leggi, il tuo dispositivo non si collega a siti di altri.
+          </p>
+          <h3>Conteggio anonimo delle visite</h3>
+          <p>
+            Per sapere quante persone leggono il sito e quali pagine, usiamo Vercel Web Analytics. Non usa cookie, non conserva
+            l&apos;indirizzo IP e non riconosce chi legge: conta le visite in forma anonima e aggregata (pagina, paese, tipo di
+            dispositivo, browser e sito di provenienza). Parte solo se lo accetti: la base giuridica è il tuo consenso (art. 6,
+            par. 1, lett. a del GDPR), che puoi ritirare quando vuoi.
           </p>
           <p>
-            Il fornitore che ospita il sito, per sicurezza e funzionamento, registra dati tecnici delle richieste (per esempio
-            indirizzo IP e pagina visitata) e li conserva per un tempo limitato.
+            Alla prima visita un avviso ti chiede se accettare: «Accetta» e «Rifiuta» hanno lo stesso peso, e chiudere
+            l&apos;avviso con la X vale come rifiuto. Il sito funziona allo stesso modo in tutti i casi. La scelta resta nella
+            memoria locale del tuo dispositivo, senza cookie e senza inviarla a nessuno, per sei mesi; puoi cambiarla quando
+            vuoi da «Preferenze cookie», in fondo a ogni pagina.
           </p>
+          <h3>Dati fuori dall&apos;Unione europea</h3>
           <p>
-            Alla prima visita un avviso ti chiede se accettare il conteggio anonimo delle visite: «Accetta» e «Rifiuta» hanno lo
-            stesso peso, e chiudere l&apos;avviso con la X vale come rifiuto. Il sito funziona allo stesso modo in tutti i casi. La
-            scelta resta nella memoria locale del tuo dispositivo, senza cookie e senza inviarla a nessuno, per sei mesi; puoi
-            cambiarla quando vuoi da «Preferenze cookie», in fondo a ogni pagina.
+            Vercel è un&apos;azienda con sede negli Stati Uniti: i dati tecnici e il conteggio delle visite possono quindi essere
+            trattati anche fuori dall&apos;Unione europea, con le garanzie previste dal GDPR per questi trasferimenti.
           </p>
+          <h3>I tuoi diritti</h3>
           <p>
-            Titolare del trattamento è {SITO.editore}. Per qualunque richiesta sui dati personali (accesso, rettifica,
-            cancellazione): <a href={`mailto:${SITO.email}`}>{SITO.email}</a>.
+            Puoi chiedere di accedere ai tuoi dati, correggerli o cancellarli, limitarne il trattamento, opporti e ritirare il
+            consenso, scrivendo a <a href={`mailto:${SITO.email}`}>{SITO.email}</a>. Se ritieni che i tuoi dati siano trattati
+            in modo scorretto, puoi presentare reclamo al Garante per la protezione dei dati personali (garanteprivacy.it).
           </p>
         </Blocco>
 

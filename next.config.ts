@@ -2,7 +2,11 @@ import type { NextConfig } from 'next';
 
 const config: NextConfig = {
   poweredByHeader: false,
-  images: { formats: ['image/avif', 'image/webp'] },
+  images: {
+    formats: ['image/avif', 'image/webp'],
+    // personaggi FantaTitano: li scarica il nostro server, così il telefono di chi legge non contatta Supabase
+    remotePatterns: [{ protocol: 'https', hostname: '*.supabase.co', pathname: '/storage/v1/object/public/personaggi/**' }],
+  },
   // gli articoli si leggono dal disco anche quando una pagina si rigenera sul server
   outputFileTracingIncludes: { '/**': ['./content/**'] },
   async headers() {

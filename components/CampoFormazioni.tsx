@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import type { Giocatore, RigaCronaca } from '@/lib/dati/fsgc-partita';
 import { lineeDa, segniDa, segnoDi, testoSu, type Segni } from '@/lib/dati/schieramento';
 import { nomeSquadra } from './Squadra';
@@ -27,13 +28,13 @@ function Pedina({ g, colore, segni, larghezza = 'w-[19%] max-w-[88px]' }: { g: G
       <span className="relative">
         {g.personaggio ? (
           <span className="relative block h-14 w-12 sm:h-[76px] sm:w-16">
-            {/* eslint-disable-next-line @next/next/no-img-element -- immagine di FantaTitano, già leggera (webp) */}
-            <img
+            {/* passa dal nostro sito (/_next/image): chi legge non si collega allo spazio di FantaTitano */}
+            <Image
               src={g.personaggio}
               alt=""
-              loading="lazy"
-              decoding="async"
-              className="h-full w-full object-contain object-bottom [filter:drop-shadow(0_2px_2px_rgba(0,0,0,0.45))]"
+              fill
+              sizes="64px"
+              className="object-contain object-bottom [filter:drop-shadow(0_2px_2px_rgba(0,0,0,0.45))]"
             />
             <span
               className="numero absolute -bottom-1 -right-1.5 flex h-5 min-w-5 items-center justify-center rounded-full px-0.5 text-[11px] ring-2 ring-white sm:h-6 sm:min-w-6 sm:text-xs"
