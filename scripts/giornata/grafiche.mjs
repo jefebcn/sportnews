@@ -2,8 +2,9 @@
 /**
  * Le grafiche di fine giornata del campionato del Titano (1080×1350), dai dati di social/giornate/<n>.json
  * scritti da scripts/giornata/dati.ts. Stili scelti da Andrea e Alex (10/12):
- *   giornata-<n>-risultati.png    risultati: foto di un marcatore e griglia dei punteggi (stile F)
- *   giornata-<n>-classifica.png   classifica a colori con le maglie (stile C)
+ *   giornata-<n>-risultati.png    risultati: foto di un marcatore e griglia dei punteggi, un solo post
+ *                                 a giornata finita, rimando in fondo senza barra (Andrea, 10/12)
+ *   giornata-<n>-classifica.png   classifica a colori, senza maglie (Andrea, 10/12)
  *   giornata-<n>-marcatori.png    classifica marcatori: a pari gol prima chi ha più assist
  *   giornata-<n>-top11.png        Top 11 del Voto Titano
  *   giornata-<n+1>-partite.png    le partite della giornata dopo (stile A, tabellone)
@@ -173,7 +174,7 @@ function risultati() {
 .chi{position:absolute;left:56px;right:56px;bottom:112px;z-index:3;display:flex;align-items:center;gap:14px;font:700 26px M}
 .chi i{width:6px;height:44px;background:${AZ}}
 .chi small{display:block;font:500 20px M;color:rgba(255,255,255,.75)}
-.fondo{position:absolute;left:0;right:0;bottom:0;height:86px;z-index:3;background:linear-gradient(#fff 0 8px,${AZ} 8px);display:flex;align-items:center;justify-content:center;font:500 24px M;color:#fff}`;
+.fondo{position:absolute;left:0;right:0;bottom:0;height:86px;z-index:3;display:flex;align-items:center;justify-content:center;font:500 24px M;color:#fff}`;
   const cella = (p) => {
     const finita = p.gc !== null && p.go !== null;
     // rinviata o sospesa: al posto del punteggio la parola della federazione
@@ -193,7 +194,7 @@ function risultati() {
     : 'Dai referti ufficiali');
   const chi = foto ? `<div class="chi"><i></i><div>${esc(arg('giocatore'))}<small>${esc(sotto)}</small></div></div>` : `<div class="chi"><i></i><div><small>${esc(sotto)}</small></div></div>`;
   // nella storia la foto e il velo coprono tutto lo schermo, non solo il riquadro centrale
-  const storiaCss = STORIA ? 'body>.ft,body>.velo{height:1920px}.fondo{background:none}' : '';
+  const storiaCss = STORIA ? 'body>.ft,body>.velo{height:1920px}' : '';
   return doc(css + storiaCss, `<img class="logo" src="${LOGO}">${credito}<div class="bad"><div><b>${n}ª</b><small>giornata</small></div></div>
 <div class="tit"><span>${CAMP}</span>Risultati</div><div class="griglia">${D.risultati.map(cella).join('')}</div>${chi}<div class="fondo">${RIMANDO}</div>`, `${sfondo}<div class="velo"></div>`);
 }

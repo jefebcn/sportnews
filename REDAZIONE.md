@@ -189,12 +189,12 @@ Sul sito escono almeno 2 articoli al giorno, programmati con la data futura (Ale
 
 ### Ritmo
 
-Ogni giorno due post, alle 12:00 e alle 18:00, e due storie, alle 9:30 e alle 20:00; nei giorni di gara la storia della sera va a fine partite (Andrea, 10/12). Fuori dal weekend al massimo un post al giorno di calcio o futsal: l'altro è su un altro sport (volley, basket, tennis, ciclismo, atletica, motori, roller, eventi). Se non c'è una notizia vera, un numero o una curiosità verificata, mai riempitivi.
+Ogni giorno due post, alle 12:00 e alle 18:00, e due storie, alle 9:30 e alle 20:00; nei giorni di gara il post dei risultati va a fine partite, senza una storia doppione (Andrea, 10/12). Fuori dal weekend al massimo un post al giorno di calcio o futsal: l'altro è su un altro sport (volley, basket, tennis, ciclismo, atletica, motori, roller, eventi). Se non c'è una notizia vera, un numero o una curiosità verificata, mai riempitivi.
 
 La scaletta di calcio e futsal (Andrea, 10/12), pensata per non riempire il profilo:
 - **Storie.** Il giorno di gara alle 9:30 «Oggi in campo» (calcio, «Oggi il futsal», Coppa, Nazionali). I risultati solo dopo che si è giocata l'ultima partita della giornata: niente risultati parziali, niente storie «domani».
-- **Calcio.** Venerdì alle 12 il post «Si gioca» con tutte le partite della giornata (i post servono per l'elenco completo). Domenica, dopo l'ultima partita, carosello con risultati e classifica e storia con i risultati alle 20. Lunedì alle 12 carosello con Top 11 e marcatori.
-- **Futsal.** Lunedì alle 9:30 la storia «Oggi il futsal» con tutta la giornata, anche la partita del martedì. Risultati e classifica dopo l'ultima partita: se la giornata finisce il martedì, il mercoledì (storia alle 9:30 e carosello alle 12).
+- **Calcio.** Venerdì alle 12 il post «Si gioca» con tutte le partite della giornata (i post servono per l'elenco completo). Domenica, dopo l'ultima partita di tutta la giornata, un solo post (carosello con risultati e classifica): niente storia dei risultati, sarebbe un doppione (Andrea, 10/12). Lunedì alle 12 carosello con Top 11 e marcatori.
+- **Futsal.** Lunedì alle 9:30 la storia «Oggi il futsal» con tutta la giornata, anche la partita del martedì. Risultati e classifica dopo l'ultima partita: se la giornata finisce il martedì, il mercoledì alle 12, un solo carosello con risultati, classifica e marcatori (niente storia dei risultati).
 - **Coppa.** Storia alle 9:30 il giorno della partita e storia con il risultato la mattina dopo; il post solo per finali o qualificazioni.
 - Così il calcio e il futsal hanno circa 4 post su 14 a settimana; gli altri sono di altri sport. I risultati non si programmano prima: li prepara la redazione a partite finite.
 - Futsal e Coppa usano lo stesso stile del calcio. Per il futsal i dati ufficiali FSGC: `dati.ts 13 --futsal` scrive `social/giornate/futsal-13.json`, poi `grafiche.mjs 13 --dati social/giornate/futsal-13.json` (risultati, classifica, marcatori senza assist; niente Top 11).
