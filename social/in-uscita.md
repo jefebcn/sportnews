@@ -1,10 +1,19 @@
 # Articoli in uscita su titanpulse.site
 
-Aggiornato il giovedì 10 dicembre alle 09:32 (ora di Roma) da `node scripts/in-uscita.mjs`. Non si modifica a mano.
+Aggiornato il giovedì 10 dicembre alle 09:43 (ora di Roma) da `node scripts/in-uscita.mjs`. Non si modifica a mano.
 
 Per i post su Buffer: un articolo è online solo dall'ora indicata. Foto e crediti seguono le regole di REDAZIONE.md; senza foto si usa la copertina dello sport.
 
 ## Giovedì 10 dicembre
+
+### 09:00 · Apnea, la Sub Haggi Statti vince per il secondo anno il triangolare di Borgo Maggiore
+
+All'11ª edizione del triangolare di apnea dinamica in vasca corta, alla piscina Tavolucci, la squadra di San Marino ha battuto le due società di Riccione.
+
+- Link: https://titanpulse.site/notizie/apnea-triangolare-haggi-statti
+- Sport: altro
+- Foto: nessuna, copertina https://titanpulse.site/copertine/altro.jpg
+- Fonte: San Marino RTV (https://www.sanmarinortv.sm/sport/sport-sammarinese-c16/bis-della-sub-haggi-statti-al-triangolare-di-apnea-dinamica-a299622)
 
 ### 09:00 · Basket 2000 San Marino, venerdì al Multieventi arriva l'ultima in classifica
 
