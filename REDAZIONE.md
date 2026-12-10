@@ -191,7 +191,13 @@ Sul sito escono almeno 2 articoli al giorno, programmati con la data futura (Ale
 
 Ogni giorno due post, alle 12:00 e alle 18:00, e due storie, alle 9:30 e alle 20:00; nei giorni di gara la storia della sera va a fine partite (Andrea, 10/12). Fuori dal weekend al massimo un post al giorno di calcio o futsal: l'altro è su un altro sport (volley, basket, tennis, ciclismo, atletica, motori, roller, eventi). Se non c'è una notizia vera, un numero o una curiosità verificata, mai riempitivi.
 
-Il calcio nella settimana con la giornata nel weekend: domenica, appena finiscono le partite, risultati con la foto e classifica in un carosello; lunedì alle 12 la Top 11; martedì alle 12 la classifica marcatori; giovedì o venerdì alle 12 il post «Si gioca» con tutte le partite della giornata (i post servono per l'elenco completo); il giorno delle partite «Oggi in campo» è una storia, non un post; sabato e domenica una storia a fine partite (Andrea, 10/12). Futsal e Coppa usano lo stesso stile a tabellone del calcio (`--dati` per dati diversi dal campionato).
+La scaletta di calcio e futsal (Andrea, 10/12), pensata per non riempire il profilo:
+- **Storie.** Il giorno di gara alle 9:30 «Oggi in campo» (calcio, «Oggi il futsal», Coppa, Nazionali). I risultati solo dopo che si è giocata l'ultima partita della giornata: niente risultati parziali, niente storie «domani».
+- **Calcio.** Venerdì alle 12 il post «Si gioca» con tutte le partite della giornata (i post servono per l'elenco completo). Domenica, dopo l'ultima partita, carosello con risultati e classifica e storia con i risultati alle 20. Lunedì alle 12 carosello con Top 11 e marcatori.
+- **Futsal.** Lunedì alle 9:30 la storia «Oggi il futsal» con tutta la giornata, anche la partita del martedì. Risultati e classifica dopo l'ultima partita: se la giornata finisce il martedì, il mercoledì (storia alle 9:30 e carosello alle 12).
+- **Coppa.** Storia alle 9:30 il giorno della partita e storia con il risultato la mattina dopo; il post solo per finali o qualificazioni.
+- Così il calcio e il futsal hanno circa 4 post su 14 a settimana; gli altri sono di altri sport. I risultati non si programmano prima: li prepara la redazione a partite finite.
+- Futsal e Coppa usano lo stesso stile a tabellone del calcio (`--dati` per dati diversi dal campionato).
 
 Il piano gratuito di Buffer tiene 10 post programmati, meno di tre giorni: ogni mattina un'attività programmata riempie i posti liberi e manda il resoconto ad Andrea. Non cancella mai post.
 
