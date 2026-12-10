@@ -1,6 +1,6 @@
 # Articoli in uscita su titanpulse.site
 
-Aggiornato il giovedì 10 dicembre alle 10:01 (ora di Roma) da `node scripts/in-uscita.mjs`. Non si modifica a mano.
+Aggiornato il giovedì 10 dicembre alle 10:02 (ora di Roma) da `node scripts/in-uscita.mjs`. Non si modifica a mano.
 
 Per i post su Buffer: un articolo è online solo dall'ora indicata. Foto e crediti seguono le regole di REDAZIONE.md; senza foto si usa la copertina dello sport.
 
@@ -112,6 +112,15 @@ Undicesima con 9 punti nel girone E della Serie B maschile, la squadra di San Ma
 - Fonte: Comunicato stampa From Here (San Marino RTV) (https://www.sanmarinortv.sm/news/comunicati-c9/from-here-il-mondo-di-kimi-tutto-in-un-giorno-sabato-19-dicembre-a-imola-e-a-san-marino-a299609)
 - Fonte: San Marino RTV (https://www.sanmarinortv.sm/sport/motori-c17/san-marino-e-pronta-ad-ospitare-from-here-il-mondo-di-kimi-in-un-giorno-a299610)
 - Fonte: Libertas (https://www.libertas.sm/kimi-antonelli-festeggia-il-titolo-mondiale-il-19-dicembre-eventi-a-imola-e-san-marino/)
+
+### 17:00 · Toto Wolff commendatore dell'Ordine di Sant'Agata, la Mercedes apre a progetti con San Marino
+
+Nel paddock di Abu Dhabi i segretari di Stato Rossano Fabbri e Alessandro Bevitori hanno consegnato l'onorificenza al team principal della scuderia campione del mondo con Kimi Antonelli.
+
+- Link: https://titanpulse.site/notizie/toto-wolff-ordine-sant-agata
+- Sport: motori
+- Foto: nessuna, copertina https://titanpulse.site/copertine/motori.jpg
+- Fonte: GiornaleSM (https://giornalesm.com/san-marino-toto-wolff-insignito-dellonorificenza-di-santagata-apre-a-progetti-sul-titano/)
 
 ## Sabato 12 dicembre
 
