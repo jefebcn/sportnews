@@ -1,6 +1,6 @@
 # Articoli in uscita su titanpulse.site
 
-Aggiornato il giovedì 10 dicembre alle 07:02 (ora di Roma) da `node scripts/in-uscita.mjs`. Non si modifica a mano.
+Aggiornato il giovedì 10 dicembre alle 09:25 (ora di Roma) da `node scripts/in-uscita.mjs`. Non si modifica a mano.
 
 Per i post su Buffer: un articolo è online solo dall'ora indicata. Foto e crediti seguono le regole di REDAZIONE.md; senza foto si usa la copertina dello sport.
 
@@ -73,6 +73,16 @@ Si comincia venerdì sera con Juvenes/Dogana-Academy. Sabato giocano Virtus, La 
 - Sport: calcio · rubrica verso-la-giornata
 - Foto: https://titanpulse.site/foto/2026/folgore-squadra-novelli.jpg · © FSGC / Novelli
 
+### 11:00 · Futsal, l'Ungheria batte la Nazionale 8-0 al Multieventi. Suscsák ne segna quattro
+
+Nell'amichevole di Serravalle i magiari, tra le prime sedici d'Europa, chiudono il primo tempo sul 4-0. Nella ripresa San Marino sfiora il gol con Verri e Zafferani, poi tre reti di Suscsák in un minuto chiudono i conti.
+
+- Link: https://titanpulse.site/notizie/futsal-nazionale-ungheria
+- Sport: futsal
+- Foto: nessuna, copertina https://titanpulse.site/copertine/futsal.jpg
+- Fonte: FSGC (https://www.fsgc.sm/it/notizia/futsal-lungheria-bussa-otto-volte-san-marino-vicino-al-gol-con-verri-e-zafferani/2530)
+- Fonte: San Marino RTV (https://www.sanmarinortv.sm/sport/calcio-sammarinese-c15/netta-vittoria-dell-ungheria-su-san-marino-i-magiari-vincono-8-0-a299633)
+
 ### 13:00 · Volley, la Gemini Med cerca punti salvezza contro Montorio
 
 Undicesima con 9 punti nel girone E della Serie B maschile, la squadra di San Marino ospita sabato alle 17:30 il Montorio, decimo a quota 10. Tre sconfitte al tie-break in casa pesano sulla classifica.
@@ -82,6 +92,17 @@ Undicesima con 9 punti nel girone E della Serie B maschile, la squadra di San Ma
 - Foto: nessuna, copertina https://titanpulse.site/copertine/pallavolo.jpg
 - Fonte: FIPAV, calendario e classifica ufficiali (Serie B maschile, girone E) (https://www.federvolley.it/campionati/serie-a-b#home/2026/B/M/E)
 - Fonte: San Marino RTV (https://www.sanmarinortv.sm/sport/sport-sammarinese-c16/titan-services-altra-vittoria-cade-la-gemini-med-a299500)
+
+### 15:00 · Kimi Antonelli, il 19 dicembre la festa del campione del mondo tra Imola e il Multieventi
+
+«From Here», di giorno all'autodromo con la Mercedes di Formula 1, dalle 17 a mezzanotte a Serravalle con un Fans Village e uno spettacolo. Ingresso gratuito con registrazione, aperta dal 10 dicembre.
+
+- Link: https://titanpulse.site/notizie/antonelli-from-here-19-dicembre
+- Sport: motori
+- Foto: nessuna, copertina https://titanpulse.site/copertine/motori.jpg
+- Fonte: Comunicato stampa From Here (San Marino RTV) (https://www.sanmarinortv.sm/news/comunicati-c9/from-here-il-mondo-di-kimi-tutto-in-un-giorno-sabato-19-dicembre-a-imola-e-a-san-marino-a299609)
+- Fonte: San Marino RTV (https://www.sanmarinortv.sm/sport/motori-c17/san-marino-e-pronta-ad-ospitare-from-here-il-mondo-di-kimi-in-un-giorno-a299610)
+- Fonte: Libertas (https://www.libertas.sm/kimi-antonelli-festeggia-il-titolo-mondiale-il-19-dicembre-eventi-a-imola-e-san-marino/)
 
 ## Sabato 12 dicembre
 
