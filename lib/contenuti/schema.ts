@@ -8,7 +8,7 @@ import { RUBRICHE } from '@/content/rubriche';
 
 const slugRubriche = RUBRICHE.map((r) => r.slug) as [string, ...string[]];
 
-/** Per queste foto il nome del fotografo è obbligatorio; per quelle dei comunicati FSRS e FAMS no. */
+/** Per queste foto il nome del fotografo è obbligatorio; per quelle delle federazioni FSRS, FAMS e FSC no. */
 const FONTI_CON_FOTOGRAFO: string[] = ['FSGC', 'Wikimedia Commons'];
 
 export const schemaFoto = z
@@ -17,14 +17,14 @@ export const schemaFoto = z
     file: z.string().regex(/^(\/|https:\/\/)/, 'la foto va in public/ (inizia con /) o è un URL https'),
     /**
      * diventa «© FSGC / Nome fotografo» o «Foto: Nome / Wikimedia Commons, licenza»: per queste due è obbligatorio.
-     * Per le foto dei comunicati FSRS e FAMS è facoltativo: senza, il credito è «© FSRS» o «© FAMS».
+     * Per le foto di FSRS, FAMS e FSC è facoltativo: senza, il credito è «© FSRS», «© FAMS» o «© FSC».
      */
     fotografo: z.string().min(3, 'manca il nome del fotografo').optional(),
     /**
      * da dove viene: FSGC (predefinito), le federazioni che ci mandano le foto nei comunicati (FSRS roller, via libera
-     * scritto del 9/12; FAMS automobilismo, decisione di Alex del 10/12) o una foto libera di Wikimedia Commons
+     * scritto del 9/12; FAMS automobilismo, decisione di Alex del 10/12; FSC ciclismo, foto del sito fsc.sm, Alex 11/12) o una foto libera di Wikimedia Commons
      */
-    fonte: z.enum(['FSGC', 'FSRS', 'FAMS', 'Wikimedia Commons']).default('FSGC'),
+    fonte: z.enum(['FSGC', 'FSRS', 'FAMS', 'FSC', 'Wikimedia Commons']).default('FSGC'),
     /** solo per Commons: la licenza esatta (CC0, CC BY 4.0, CC BY-SA 3.0, …) e la pagina della foto */
     licenza: z.string().regex(/^(CC0|Pubblico dominio|CC BY(-SA)? \d\.\d)$/, 'licenza: CC0, Pubblico dominio, CC BY x.x o CC BY-SA x.x').optional(),
     link: z.string().url().startsWith('https://commons.wikimedia.org/').optional(),

@@ -27,6 +27,9 @@ describe('archivio foto', () => {
     expect(problemiScheda({ ...base, file: '/foto/archivio/calcio/prova.jpg', sport: 'calcio' })).toHaveLength(1); // FAMS non va per il calcio
     expect(problemiScheda({ ...base, file: '/foto/archivio/motori/prova.jpg', sport: 'altro' })).toHaveLength(1);
     expect(problemiScheda({ ...base, file: '/foto/2026/prova.jpg' })).toHaveLength(1);
+    const fsc = { sport: 'ciclismo', fonte: 'FSC', ritrae: 'ambiente', alt: 'Prova', origine: 'FSC, galleria su fsc.sm' };
+    expect(problemiScheda({ ...fsc, file: '/foto/archivio/ciclismo/prova.jpg' })).toEqual([]);
+    expect(problemiScheda({ ...fsc, file: '/foto/archivio/motori/prova.jpg', sport: 'motori' })).toHaveLength(1); // FSC solo per il ciclismo
     expect(problemiScheda({ ...base, file: '/foto/archivio/motori/prova.jpg', origine: undefined })).toHaveLength(1);
   });
 

@@ -46,8 +46,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 /** Nel testo MDX le immagini vanno con il componente Foto, che obbliga al credito. */
 const componenti = {
   Foto: (p: { file: string; fotografo?: string; alt: string; didascalia?: string; ritrae?: string; centro?: number; fonte?: string; licenza?: string; link?: string }) => {
-    const fonte = p.fonte === 'Wikimedia Commons' || p.fonte === 'FSRS' || p.fonte === 'FAMS' ? p.fonte : 'FSGC';
-    if ((fonte === 'FSGC' || fonte === 'Wikimedia Commons') && !p.fotografo) throw new Error('<Foto> vuole fotografo="…" (facoltativo solo per fonte="FSRS" o "FAMS")');
+    const fonte = p.fonte === 'Wikimedia Commons' || p.fonte === 'FSRS' || p.fonte === 'FAMS' || p.fonte === 'FSC' ? p.fonte : 'FSGC';
+    if ((fonte === 'FSGC' || fonte === 'Wikimedia Commons') && !p.fotografo) throw new Error('<Foto> vuole fotografo="…" (facoltativo solo per fonte="FSRS", "FAMS" o "FSC")');
     if (fonte === 'Wikimedia Commons' && (!p.licenza || !p.link)) {
       throw new Error('<Foto fonte="Wikimedia Commons"> vuole anche licenza="…" e link="https://commons.wikimedia.org/…"');
     }

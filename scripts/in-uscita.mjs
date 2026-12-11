@@ -25,7 +25,7 @@ const giornoLungo = (d) => new Intl.DateTimeFormat('it-IT', { timeZone: FUSO, we
 export function credito(foto) {
   if (!foto?.file) return null;
   if (foto.fonte === 'Wikimedia Commons') return `Foto: ${foto.fotografo} / Wikimedia Commons, ${foto.licenza} (${foto.link})`;
-  const chi = foto.fonte === 'FSRS' || foto.fonte === 'FAMS' ? foto.fonte : 'FSGC';
+  const chi = foto.fonte === 'FSRS' || foto.fonte === 'FAMS' || foto.fonte === 'FSC' ? foto.fonte : 'FSGC';
   return foto.fotografo ? `© ${chi} / ${foto.fotografo}` : `© ${chi}`;
 }
 

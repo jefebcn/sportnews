@@ -34,7 +34,7 @@ export const CARTELLE = {
   basket: { sport: 'basket', fonti: [COMMONS] },
   pallavolo: { sport: 'pallavolo', fonti: [COMMONS] },
   baseball: { sport: 'baseball', fonti: [COMMONS] },
-  ciclismo: { sport: 'ciclismo', fonti: [COMMONS] },
+  ciclismo: { sport: 'ciclismo', fonti: ['FSC', COMMONS] },
   motori: { sport: 'motori', fonti: ['FAMS', COMMONS] },
   tennis: { sport: 'tennis', fonti: [COMMONS] },
   nuoto: { sport: 'nuoto', fonti: [COMMONS] },
