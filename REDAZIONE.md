@@ -163,10 +163,10 @@ node scripts/giornata/grafiche.mjs 13
 
 Il primo comando legge calendario, classifica ufficiale e pagine delle partite su fsgc.sm e scrive `social/giornate/13.json`. Dice se manca qualche partita o se i punti non coincidono con la classifica ufficiale: in quel caso si aspetta o si controlla prima di pubblicare. Il secondo disegna in `public/social/`:
 
-- `giornata-13-risultati.png`: i risultati in una griglia sopra la foto di un giocatore che ha segnato nella giornata;
-- `giornata-13-classifica.png`: la classifica a colori, una riga per squadra nel suo colore, senza maglie;
-- `giornata-13-marcatori.png`: la classifica marcatori, a pari gol prima chi ha più assist;
-- `giornata-13-top11.png`: la Top 11 del Voto Titano (la formula di FantaTitano sui referti ufficiali), nel modulo con il totale più alto tra quelli di `lib/dati/schieramento.ts`;
+- `giornata-13-1-risultati.png`: i risultati in una griglia sopra la foto del migliore della giornata (o di un giocatore che ha segnato), ogni volta una foto diversa;
+- `giornata-13-2-top11.png`: la squadra della giornata del Voto Titano (la formula di FantaTitano sui referti ufficiali), nel modulo con il totale più alto tra quelli di `lib/dati/schieramento.ts`, con gol e assist;
+- `giornata-13-3-classifica.png`: la classifica a colori, una riga per squadra;
+- `giornata-13-4-marcatori.png`: la classifica marcatori, a pari gol prima chi ha più assist;
 - `giornata-14-partite.png`: le partite della giornata dopo, con giorno, ora e campo.
 
 Le regole (Andrea e Alex, 10/12):
@@ -191,14 +191,19 @@ Sul sito escono almeno 2 articoli al giorno, programmati con la data futura (Ale
 
 Ogni giorno due post, alle 12:00 e alle 18:00, e due storie, alle 9:30 e alle 20:00; nei giorni di gara il post dei risultati va a fine partite, senza una storia doppione (Andrea, 10/12). Fuori dal weekend al massimo un post al giorno di calcio o futsal: l'altro è su un altro sport (volley, basket, tennis, ciclismo, atletica, motori, roller, eventi). Se non c'è una notizia vera, un numero o una curiosità verificata, mai riempitivi.
 
-La scaletta di calcio e futsal (Andrea, 10/12), pensata per non riempire il profilo:
-- **Storie.** Il giorno di gara alle 9:30 «Oggi in campo» (calcio, «Oggi il futsal», Coppa, Nazionali). I risultati solo dopo che si è giocata l'ultima partita della giornata: niente risultati parziali, niente storie «domani».
-- **Calcio.** Venerdì alle 12 il post «Si gioca» con tutte le partite della giornata (i post servono per l'elenco completo). Domenica, dopo l'ultima partita di tutta la giornata, un solo post (carosello con risultati e classifica): niente storia dei risultati, sarebbe un doppione (Andrea, 10/12). Lunedì alle 12 carosello con Top 11 e marcatori.
-- **Futsal.** Lunedì alle 9:30 la storia «Oggi il futsal» con tutta la giornata, anche la partita del martedì. Risultati e classifica dopo l'ultima partita: se la giornata finisce il martedì, il mercoledì alle 12, un solo carosello con risultati, classifica e marcatori (niente storia dei risultati).
+Più notizie fuori dal calcio (Andrea, 10/12): ogni giorno almeno un post e almeno una storia su altri sport (basket, volley, motori, roller, tennis, ciclismo, atletica, nuoto, tiro, baseball, hyrox, eventi), e nei giorni senza partite di calcio o futsal tutti i posti sono di altri sport. Il calcio esce solo con la scaletta qui sotto, senza post in più.
+
+Ogni notizia importante che esce sul sito va anche su Instagram (Andrea, 10/12), con un post che rimanda all'articolo: mai prima che l'articolo sia online (`social/in-uscita.md` dice l'ora), e tra più notizie si segue l'ordine di uscita sul sito. Post con foto a tutta pagina e poco testo (titolo, una riga, «Leggi di più su titanpulse.site»), credito della foto solo in didascalia.
+
+La scaletta di calcio e futsal (Andrea, 10/12), pensata per non riempire il profilo. Calcio e futsal restano sempre in post separati, mai insieme; per ogni sport due post a giornata: «Domani si torna in campo» e un carosello con tutto il resto.
+- **Calcio.** Il giorno prima della prima partita, alle 12, il post «Domani si torna in campo» con tutte le partite della giornata: di solito venerdì, giovedì se c'è un anticipo il venerdì. Così post e storia non escono mai lo stesso giorno (Andrea, 10/12). Il giorno di gara alle 9:30 la storia «Oggi si gioca» con le partite di quel giorno. Il giorno dopo l'ultima partita (di solito lunedì alle 10:30) un carosello di 4 pagine: risultati, squadra della giornata, classifica, marcatori (`grafiche.mjs` li numera in quest'ordine). Lo prepara il promemoria della domenica alle 18, a partite finite, e lo programma subito; poi avvisa Andrea in chat con le immagini (le notifiche sul telefono per ora non arrivano), e lui può fermarlo rispondendo «ferma» o mettendolo in bozza dall'app di Buffer.
+- **Futsal.** Il giorno prima della prima partita (di solito domenica alle 12) il post «Domani si torna in campo» del futsal con tutta la giornata, anche la partita del martedì. Lunedì alle 9:30 la storia «Oggi si gioca» con le partite del lunedì; la partita sola del martedì non ha una storia sua, è già nel post. Il giorno dopo l'ultima partita (il mercoledì alle 10:30 se finisce il martedì) un carosello di 3 pagine: risultati, classifica, marcatori, programmato appena pronto e con l'avviso in chat ad Andrea come per il calcio. La squadra della giornata del futsal solo se ci sono i dati: oggi la federazione non pubblica le formazioni del futsal, quindi niente voti.
 - **Coppa.** Storia alle 9:30 il giorno della partita e storia con il risultato la mattina dopo; il post solo per finali o qualificazioni.
-- Così il calcio e il futsal hanno circa 4 post su 14 a settimana; gli altri sono di altri sport. I risultati non si programmano prima: li prepara la redazione a partite finite.
-- Futsal e Coppa usano lo stesso stile del calcio. Per il futsal i dati ufficiali FSGC: `dati.ts 13 --futsal` scrive `social/giornate/futsal-13.json`, poi `grafiche.mjs 13 --dati social/giornate/futsal-13.json` (risultati, classifica, marcatori senza assist; niente Top 11).
-- Gli orari si scrivono aperti, senza rettangolo attorno (Andrea, 10/12).
+- **Niente doppioni.** Nessuna storia dei risultati di campionato (i risultati sono nel carosello), niente risultati parziali, niente storie «domani». I risultati non si programmano prima: li prepara la redazione a partite finite.
+- **Stile.** Il futsal ha colori suoi, petrolio e turchese, diversi dal blu notte del calcio. Sfondo di «Oggi si gioca»: per il calcio sempre un campo in erba verde, per il futsal sempre un campo da futsal; `grafiche.mjs` li fa girare da solo (`--sfondo` per sceglierne uno) e stampa il credito da mettere nella didascalia. Gli orari si scrivono aperti, senza rettangolo attorno.
+- **Foto dei risultati.** Ogni giornata una foto diversa, possibilmente del migliore della giornata: senza `--foto` lo script dice chi è (voto più alto nel calcio, più gol nel futsal); `social/foto-risultati.json` tiene le foto già usate e lo script avvisa se una torna. Nel futsal le foto dei singoli sono poche: con una foto di squadra `--squadra <id>` al posto di `--giocatore`.
+- **Squadra della giornata.** Accanto alla maglia il pallone per i gol e la scarpetta per gli assist, con il numero se sono più di uno.
+- Comandi del futsal: `dati.ts 13 --futsal` scrive `social/giornate/futsal-13.json`, poi `grafiche.mjs 13 --dati social/giornate/futsal-13.json` (i file si chiamano `futsal-giornata-…`).
 
 Il piano gratuito di Buffer tiene 10 post programmati, meno di tre giorni: ogni mattina un'attività programmata riempie i posti liberi e manda il resoconto ad Andrea. Non cancella mai post.
 

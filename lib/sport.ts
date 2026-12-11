@@ -1,7 +1,7 @@
 /** Gli sport di Titan Pulse, con il colore del pallino dell'etichetta. */
 export const SPORT = {
   calcio: { nome: 'Calcio', colore: '#2EA8FF' },
-  futsal: { nome: 'Futsal', colore: '#FF4B2B' },
+  futsal: { nome: 'Futsal', colore: '#14B8A6' },
   basket: { nome: 'Basket', colore: '#FF9F1C' },
   ciclismo: { nome: 'Ciclismo', colore: '#FFD23F' },
   motori: { nome: 'Motori', colore: '#B8C2D6' },

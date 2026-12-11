@@ -92,7 +92,7 @@ tests/              prove (vitest)
 | Solo nel box FantaTitano | viola `#4B06FC` |
 
 - Font: Barlow Condensed 800-900 corsivo maiuscolo per titoli e numeri, Montserrat per i testi.
-- Etichette sport: calcio `#2EA8FF`, futsal `#FF4B2B`, basket `#FF9F1C`, ciclismo `#FFD23F`, motori `#B8C2D6`, tennis `#C8FF2E`.
+- Etichette sport: calcio `#2EA8FF`, futsal `#14B8A6` (turchese, come le grafiche del futsal; Andrea, 10/12), basket `#FF9F1C`, ciclismo `#FFD23F`, motori `#B8C2D6`, tennis `#C8FF2E`.
 - Stemmi di terzi solo con permesso: finché non arriva, le squadre si mostrano con nome e colore.
 
 ## Fasi
