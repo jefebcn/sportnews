@@ -1,6 +1,6 @@
 # Articoli in uscita su titanpulse.site
 
-Aggiornato il venerdì 11 dicembre alle 07:18 (ora di Roma) da `node scripts/in-uscita.mjs`. Non si modifica a mano.
+Aggiornato il venerdì 11 dicembre alle 10:20 (ora di Roma) da `node scripts/in-uscita.mjs`. Non si modifica a mano.
 
 Per i post su Buffer: un articolo è online solo dall'ora indicata. Foto e crediti seguono le regole di REDAZIONE.md; senza foto si usa la copertina dello sport.
 
@@ -54,6 +54,16 @@ Nel paddock di Abu Dhabi i segretari di Stato Rossano Fabbri e Alessandro Bevito
 - Foto: nessuna, copertina https://titanpulse.site/copertine/motori.jpg
 - Fonte: San Marino RTV (il post su Facebook del segretario di Stato Rossano Fabbri) (https://www.sanmarinortv.sm/news/attualita-c4/toto-wolff-pronto-ad-avviare-collaborazioni-con-san-marino-a299535)
 - Fonte: GiornaleSM (https://giornalesm.com/san-marino-toto-wolff-insignito-dellonorificenza-di-santagata-apre-a-progetti-sul-titano/)
+
+### 19:00 · Eros Bologna all'Assemblea dei Comitati Olimpici a Hong Kong, Berraf primo presidente africano dell'ANOC
+
+Il segretario generale del Comitato Olimpico di San Marino ha partecipato all'Assemblea Generale dell'ANOC, che ha eletto Mustapha Berraf alla presidenza fino al 2030. Sul tavolo anche Brisbane 2032.
+
+- Link: https://titanpulse.site/notizie/cons-eros-bologna-assemblea-anoc
+- Sport: altro
+- Foto: nessuna, copertina https://titanpulse.site/copertine/altro.jpg
+- Fonte: Comitato Olimpico di San Marino (CONS) (https://www.cons.sm/2026/12/10/eros-bologna-allassemblea-generale-anoc-di-hong-kong/)
+- Fonte: San Marino RTV (comunicato del CONS) (https://www.sanmarinortv.sm/sport/comunicati-sport-c22/eros-bologna-all-assemblea-generale-anoc-di-hong-kong-a299698)
 
 ## Sabato 12 dicembre
 
