@@ -10,6 +10,7 @@ import {
   conOrdineUfficiale,
   giocatoriCalcioDa,
   giornataAttuale,
+  giornataInCorso,
   golDellaPartita,
   marcatori,
   partiteDa,
@@ -66,6 +67,16 @@ describe('partite e classifica', () => {
     // 23:30 UTC del 5/12 = 00:30 del 6/12 a San Marino
     expect(partiteDiOggi(partite, new Date('2026-12-05T23:30:00Z')).map((p) => p.casa)).toEqual(['folgore']);
     expect(partiteDiOggi(partite, new Date('2026-12-05T12:00:00Z'))).toEqual([]);
+  });
+
+  it('nei giorni di gara il riquadro passa subito alla giornata di oggi, anche prima del primo risultato', () => {
+    const p = (giornata: number, inizio: string, gol: number | null) =>
+      ({ giornata, casa: `c${giornata}${inizio.slice(8, 10)}`, ospite: 'o', inizio, golCasa: gol, golOspite: gol }) as never;
+    const turno = [p(12, '2026-12-06T14:00:00Z', 1), p(13, '2026-12-11T20:15:00Z', null), p(13, '2026-12-12T14:00:00Z', null), p(10, '2026-12-16T19:00:00Z', null)];
+    expect(giornataAttuale(turno)).toBe(12);
+    expect(giornataInCorso(turno, new Date('2026-12-10T12:00:00Z'))).toBe(12); // giovedì: ancora la 12ª
+    expect(giornataInCorso(turno, new Date('2026-12-11T20:30:00Z'))).toBe(13); // venerdì sera, anticipo in corso
+    expect(giornataInCorso(turno, new Date('2026-12-16T18:00:00Z'))).toBe(12); // un recupero non fa tornare indietro
   });
 });
 

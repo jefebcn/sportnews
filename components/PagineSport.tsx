@@ -8,7 +8,7 @@ import { ListaPartite } from './Partite';
 import { Squadra } from './Squadra';
 import { articoli, articoliDiSquadra } from '@/lib/contenuti/articoli';
 import { datiDi, type DatiSport } from '@/lib/dati';
-import { andamento, casaFuori, giornataAttuale, marcatori, perGiornata, prossimaDi, rosaDi, type Bilancio, type Partita, type SportDati } from '@/lib/dati/modello';
+import { andamento, casaFuori, giornataAttuale, giornataInCorso, marcatori, perGiornata, prossimaDi, rosaDi, type Bilancio, type Partita, type SportDati } from '@/lib/dati/modello';
 import { dataLunga, ora } from '@/lib/formato';
 import { hrefPartita } from '@/lib/indirizzi';
 
@@ -45,7 +45,7 @@ const ultimeGiornate = (d: DatiSport) => Math.max(...d.partite.map((p) => p.gior
 export async function PaginaSport({ sport }: { sport: SportDati }) {
   const d = await datiDi(sport);
   const notizie = articoli().filter((a) => a.sport === sport);
-  const g = giornataAttuale(d.partite);
+  const g = giornataInCorso(d.partite);
   return (
     <>
       <Testata sport={sport} titolo={sport === 'calcio' ? 'Calcio' : 'Futsal'} />
@@ -363,5 +363,5 @@ function Prossima({ d, p, club }: { d: DatiSport; p: Partita; club: string }) {
 }
 
 export async function giornataDaMostrare(sport: SportDati) {
-  return giornataAttuale((await datiDi(sport)).partite);
+  return giornataInCorso((await datiDi(sport)).partite);
 }

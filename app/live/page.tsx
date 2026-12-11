@@ -5,7 +5,7 @@ import { BarraLive } from '@/components/BarraLive';
 import { ListaPartite } from '@/components/Partite';
 import { articoli } from '@/lib/contenuti/articoli';
 import { datiCalcio, datiFutsal } from '@/lib/dati';
-import { giornataAttuale, partiteDiOggi, perGiornata } from '@/lib/dati/modello';
+import { giornataInCorso, partiteDiOggi, perGiornata } from '@/lib/dati/modello';
 
 export const revalidate = 600;
 export const metadata: Metadata = { title: 'Live e media', alternates: { canonical: '/live' } };
@@ -42,7 +42,7 @@ export default async function Live() {
 
       <div className="contenitore mt-8 grid gap-6 md:grid-cols-2">
         {blocchi.map(({ d, nome, href }) => {
-          const g = giornataAttuale(d.partite);
+          const g = giornataInCorso(d.partite, adesso);
           return (
             <section key={nome} className="scheda px-4 py-3" aria-label={nome}>
               <div className="flex items-center justify-between border-b border-notte/10 pb-2">

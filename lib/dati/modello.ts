@@ -316,6 +316,16 @@ export function partiteDiOggi(partite: Partita[], ora = new Date()): Partita[] {
     .sort((a, b) => (a.inizio as string).localeCompare(b.inizio as string));
 }
 
+/**
+ * La giornata da mostrare nei riquadri «giornata» (home, /live, pagine di sport): nei giorni di gara quella delle
+ * partite di oggi, così l'anticipo del venerdì compare subito con orario e punteggio in diretta; negli altri giorni
+ * l'ultima giocata. Non torna mai indietro per un recupero. La classifica resta «dopo la giornataAttuale».
+ */
+export function giornataInCorso(partite: Partita[], ora = new Date()): number {
+  const oggi = partiteDiOggi(partite, ora);
+  return Math.max(giornataAttuale(partite), ...oggi.map((p) => p.giornata));
+}
+
 /* ---------------------------------------------------------------- marcatori */
 
 export type Marcatore = { giocatore: string; club: string; gol: number };

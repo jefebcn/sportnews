@@ -10,7 +10,7 @@ import { Sezione } from '@/components/Sezione';
 import { articoli as tuttiGliArticoli } from '@/lib/contenuti/articoli';
 import { sceltaApertura } from '@/lib/contenuti/evidenza';
 import { datiCalcio, datiFutsal } from '@/lib/dati';
-import { giornataAttuale, partiteDiOggi, perGiornata } from '@/lib/dati/modello';
+import { giornataInCorso, partiteDiOggi, perGiornata } from '@/lib/dati/modello';
 import { ALTRI_SPORT } from '@/lib/sport';
 
 export const revalidate = 600;
@@ -24,12 +24,12 @@ export default async function Home() {
   const principale = sceltaApertura(articoli, adesso);
   const ultime = articoli.filter((a) => a !== principale).slice(0, 6);
 
-  const gCalcio = giornataAttuale(calcio.partite);
+  const gCalcio = giornataInCorso(calcio.partite, adesso);
   const partiteCalcio = perGiornata(calcio.partite, gCalcio);
   const tabella = calcio.classifica;
 
   const notizieFutsal = articoli.filter((a) => a.sport === 'futsal' && a !== principale).slice(0, 3);
-  const gFutsal = futsal ? giornataAttuale(futsal.partite) : 0;
+  const gFutsal = futsal ? giornataInCorso(futsal.partite, adesso) : 0;
   const altriSport = articoli.filter((a) => a.sport && ALTRI_SPORT.includes(a.sport as never)).slice(0, 4);
 
   return (
