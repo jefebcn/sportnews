@@ -1,85 +1,8 @@
 # Articoli in uscita su titanpulse.site
 
-Aggiornato il giovedì 10 dicembre alle 17:17 (ora di Roma) da `node scripts/in-uscita.mjs`. Non si modifica a mano.
+Aggiornato il venerdì 11 dicembre alle 07:18 (ora di Roma) da `node scripts/in-uscita.mjs`. Non si modifica a mano.
 
 Per i post su Buffer: un articolo è online solo dall'ora indicata. Foto e crediti seguono le regole di REDAZIONE.md; senza foto si usa la copertina dello sport.
-
-## Giovedì 10 dicembre
-
-### 09:00 · Apnea, la Sub Haggi Statti vince per il secondo anno il triangolare di Borgo Maggiore
-
-All'11ª edizione del triangolare di apnea dinamica in vasca corta, alla piscina Tavolucci, la squadra di San Marino ha battuto le due società di Riccione.
-
-- Link: https://titanpulse.site/notizie/apnea-triangolare-haggi-statti
-- Sport: altro
-- Foto: nessuna, copertina https://titanpulse.site/copertine/altro.jpg
-- Fonte: San Marino RTV (https://www.sanmarinortv.sm/sport/sport-sammarinese-c16/bis-della-sub-haggi-statti-al-triangolare-di-apnea-dinamica-a299622)
-
-### 09:00 · Basket 2000 San Marino, venerdì al Multieventi arriva l'ultima in classifica
-
-Venerdì alle 21:30 al Multieventi arriva lo Sporting Club Cattolica, ancora senza vittorie dopo nove giornate. Il Basket 2000, quinto con 10 punti, in casa ha vinto tre partite su quattro.
-
-- Link: https://titanpulse.site/notizie/basket-2000-cattolica-anteprima
-- Sport: basket
-- Foto: nessuna, copertina https://titanpulse.site/copertine/basket.jpg
-- Fonte: Federazione Italiana Pallacanestro, risultati Emilia-Romagna, Divisione Regionale 2 girone F (https://fip.it/risultati/?group=campionati-regionali&regione_codice=EM&comitato_codice=REM&sesso=M&codice_campionato=PM&codice_fase=1&codice_girone=85838&codice_ar=1&giornata=10)
-
-### 09:00 · Coppa, il Pennarossa ribalta il Tre Penne e trova la Virtus in semifinale. Il Cosmos passa 3-0
-
-Il Pennarossa vince 4-1 e rimonta il 2-1 dell'andata. La Virtus batte 2-1 la Folgore con la doppietta di Gjoni. Il Cosmos supera 3-0 La Fiorita e aspetta chi passa tra Domagnano e Tre Fiori.
-
-- Link: https://titanpulse.site/notizie/coppa-quarti-ritorno-risultati
-- Sport: calcio
-- Foto: https://titanpulse.site/foto/2026/coppa-pennarossa-maltoni.jpg · © FSGC / Novelli
-- Fonte: FSGC, quarti di ritorno (https://www.fsgc.sm/it/notizia/coppa-titano-notte-da-sogno-per-il-pennarossa-il-cosmos-ne-fa-tre-a-la-fiorita/2531)
-
-### 11:00 · Bowling, Thomas De Marini vince la Coppa Italia Eccellenza con la King Torino
-
-È il primo giocatore di San Marino a conquistare il titolo italiano a squadre. In finale la King Torino batte il Bowling Oltremare 789 a 752.
-
-- Link: https://titanpulse.site/notizie/bowling-de-marini-coppa-italia
-- Sport: altro
-- Foto: nessuna, copertina https://titanpulse.site/copertine/altro.jpg
-- Fonte: San Marino RTV (https://www.sanmarinortv.sm/sport/sport-sammarinese-c16/bowling-thomas-de-marini-e-campione-italiano-a-squadre-a299551)
-- Fonte: Tuttosport (la finale della Coppa Italia) (https://www.tuttosport.com/news/piemonte-news/2026/12/06-153108368/l_asd_king_torino_trionfa_in_coppa_italia)
-
-### 12:00 · Rally, Nemo Mazza chiude quarto l'Europeo storici su terra e sale sul podio delle due ruote motrici
-
-Alla prima stagione internazionale il pilota di San Marino, con Mauro Marchiori alle note e la Ford Escort MK2, è terzo tra le due ruote motrici e nella sua categoria. Tre podi assoluti tra Portogallo, Grecia e Italia.
-
-- Link: https://titanpulse.site/notizie/motori-nemo-mazza-europeo-rally-storici
-- Sport: motori
-- Foto: https://titanpulse.site/foto/archivio/motori/mazza-marchiori-fafe-gara.jpg · © FAMS
-- Fonte: FAMS, comunicato stampa n. 10 del 10 dicembre 2026
-
-### 13:00 · Baseball, il San Marino prepara il 2027 con un catcher spagnolo e un lanciatore mancino
-
-In tre settimane il club ha annunciato Marc Rodriguez, Javier Fandiño e tre giovani nati nel 2009. Il nuovo roster prende forma in vista della preparazione.
-
-- Link: https://titanpulse.site/notizie/baseball-roster-2027
-- Sport: baseball
-- Foto: https://titanpulse.site/foto/2026/baseball-stadio-serravalle.jpg · Foto: Biello di Biella / Wikimedia Commons, CC BY-SA 3.0 (https://commons.wikimedia.org/wiki/File:Stadio_del_baseball_di_Serravalle_(24-08-2012).jpg)
-- Fonte: San Marino RTV (comunicato del San Marino Baseball su Rodriguez) (https://www.sanmarinortv.sm/sport/sport-sammarinese-c16/san-marino-baseball-arriva-lo-spagnolo-marc-rodriguez-a298662)
-- Fonte: San Marino RTV (comunicato del San Marino Baseball su Fandiño) (https://www.sanmarinortv.sm/sport/sport-sammarinese-c16/javier-fandino-al-san-marino-baseball-a299138)
-- Fonte: San Marino RTV (tre giovani nel roster) (https://www.sanmarinortv.sm/sport/sport-sammarinese-c16/tre-giovani-per-il-roster-del-san-marino-baseball-a299011)
-
-### 15:00 · Biliardo, Maurizio Gobbi campione 2026 di cinque birilli
-
-In finale batte Gianrico Biordi, al termine di un campionato con 24 iscritti giocato dal 16 novembre al 3 dicembre. È l'ultima tappa dell'anno per il ranking federale.
-
-- Link: https://titanpulse.site/notizie/biliardo-gobbi-cinque-birilli
-- Sport: altro
-- Foto: nessuna, copertina https://titanpulse.site/copertine/altro.jpg
-- Fonte: San Marino RTV (https://www.sanmarinortv.sm/sport/sport-sammarinese-c16/cinque-birilli-maurizio-gobbi-e-campione-sammarinese-2026-a299526)
-
-### 17:00 · Pesistica, un giovane della Polisportiva San Marino Pesi vicecampione italiano Under 13 a Lignano
-
-Alle finali nazionali FIPE, categoria +65 kg, tre argenti tra strappo, slancio e totale e un bronzo nella classifica Under 15. Nello strappo migliora il personale di 3 kg.
-
-- Link: https://titanpulse.site/notizie/pesistica-under-13-lignano
-- Sport: altro
-- Foto: nessuna, copertina https://titanpulse.site/copertine/altro.jpg
-- Fonte: San Marino RTV, comunicato della Polisportiva San Marino Pesi
 
 ## Venerdì 11 dicembre
 
