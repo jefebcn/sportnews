@@ -8,7 +8,7 @@ Portale di notizie sportive su San Marino, testata indipendente. Non si scrive �
 - Stemmi e loghi di terzi solo con permesso: finché non arriva, nome e colore della squadra.
 - Non inventare dati. Niente inviti a commentare o taggare.
 - I minorenni (per esempio gli atleti delle categorie Under 13-17) non si nominano mai: né nel titolo, né nel testo, né nelle didascalie, né nell'indirizzo della pagina, anche se la fonte li nomina. Si scrive «un giovane della società X».
-- Il viola `#4B06FC` compare solo nel box FantaTitano. Il lime solo per live, finale e MVP.
+- Il viola `#4B06FC` compare solo nel box FantaTitano. Il lime solo per live, finale e MVP, più il pallino del tennis (eccezione decisa da Alex, 11/12).
 - I loghi in `public/brand/` non si ridisegnano né si rigenerano.
 - Il repo FantaTitano (jefebcn/fantasyfootballrsm) e il suo database si leggono soltanto: mai modifiche.
 - Chiavi e token solo nelle variabili d'ambiente di Vercel, mai nel repo né in chat.
