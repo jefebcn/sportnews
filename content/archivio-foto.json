@@ -476,5 +476,52 @@
     "didascalia": "Il San Marino Rally 2025 (foto d'archivio)",
     "origine": "FAMS, notizia del 23 gennaio 2026 su fams.sm (https://fams.sm/presentato-il-calendario-gare-fams-2026-ufficiale-e-completo/)",
     "aggiunta": "2026-12-10"
+  },
+  {
+    "file": "/foto/archivio/bowling/birilli-palla-pinstack.jpg",
+    "sport": "altro",
+    "fonte": "Wikimedia Commons",
+    "fotografo": "Nan Palmero",
+    "licenza": "CC BY 2.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Bowling_Pins_Being_Hit_by_a_Bowling_Ball_-_PINSTACK_Plano_(2015-04-10_19.34.19_by_Nan_Palmero).jpg",
+    "ritrae": "ambiente",
+    "persone": [],
+    "evento": "Pinstack, Plano (Texas), 2015",
+    "alt": "Una palla da bowling rossa in movimento colpisce i birilli bianchi con le fasce rosse, che si riflettono sulla pista lucida",
+    "didascalia": "Una palla da bowling colpisce i birilli",
+    "origine": "Wikimedia Commons",
+    "aggiunta": "2026-12-11"
+  },
+  {
+    "file": "/foto/archivio/motori/toto-wolff-melbourne-2026.jpg",
+    "sport": "motori",
+    "fonte": "Wikimedia Commons",
+    "fotografo": "Yu Chu Chin",
+    "licenza": "CC BY-SA 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Toto_Wolff_at_the_Melbourne_Walk_during_the_2026_Australian_Grand_Prix_(028A8431)_cropped.jpg",
+    "ritrae": "ambiente",
+    "persone": [
+      "Toto Wolff"
+    ],
+    "evento": "Gran Premio d'Australia 2026, Melbourne",
+    "alt": "Toto Wolff con la camicia nera della Mercedes e gli occhiali da sole, nel paddock del circuito di Melbourne",
+    "didascalia": "Toto Wolff al Gran Premio d'Australia 2026 a Melbourne",
+    "origine": "Wikimedia Commons",
+    "aggiunta": "2026-12-11"
+  },
+  {
+    "file": "/foto/archivio/atletica/corsie-pista-serramanna.jpg",
+    "sport": "atletica",
+    "fonte": "Wikimedia Commons",
+    "fotografo": "Carlos82",
+    "licenza": "CC BY-SA 3.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Corsie_pista_atletica_serramanna.JPG",
+    "ritrae": "ambiente",
+    "persone": [],
+    "evento": "Pista di atletica di Serramanna",
+    "alt": "Le corsie rosse di una pista di atletica vuota, con i numeri 3, 4 e 5 dipinti in bianco sulla linea",
+    "didascalia": "Le corsie di una pista di atletica",
+    "origine": "Wikimedia Commons",
+    "aggiunta": "2026-12-11"
   }
 ]
