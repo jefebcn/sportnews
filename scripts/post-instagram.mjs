@@ -18,7 +18,10 @@ import matter from 'gray-matter';
 const RADICE = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const richiedi = createRequire(import.meta.url);
 const NAVY = '#0A1430', AZZURRO = '#2EA8FF', LIME = '#C8FF2E';
-const SPORT = { futsal: '#2CE0C8', basket: '#FF9F1C', ciclismo: '#FFD23F', motori: '#B8C2D6', tennis: LIME, multisport: '#FFD23F', atletica: '#E76F51', hyrox: '#FF5D8F', calcio: AZZURRO };
+// i colori degli sport sono quelli del sito (lib/colori-sport.json); il futsal ha un turchese più chiaro,
+// che sullo sfondo petrolio scuro si legge meglio (REDAZIONE.md). «multisport» usa il colore di «altro».
+const COLORI = JSON.parse(fs.readFileSync(path.join(RADICE, 'lib/colori-sport.json'), 'utf8'));
+const SPORT = { ...COLORI, futsal: '#2CE0C8', multisport: COLORI.altro };
 
 const dato = (p) => {
   const est = path.extname(p).slice(1).replace('jpg', 'jpeg');
