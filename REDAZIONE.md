@@ -25,6 +25,8 @@ Nessuno, oltre ad Alex, tocca Vercel, le variabili d'ambiente o le chiavi.
 
 **Apertura della home.** La notizia grande in cima cambia da sola man mano che escono gli articoli: un articolo con `evidenza: true` resta in apertura solo nelle prime 24 ore dall'uscita; poi va in apertura il più recente con la foto, se è uscito nelle ultime 48 ore; altrimenti il più recente in assoluto (regole in `lib/contenuti/evidenza.ts`).
 
+**Calcio e futsal: più notizie, non tutte in home (Alex, 12/12).** Nelle sezioni calcio e futsal le notizie escono più spesso: ogni giorno almeno 2 tra calcio e futsal, in più delle 2 del sito, e nei giorni di gara anche un resoconto per ogni partita. Le notizie minori (il resoconto di una sola partita, le brevi, i numeri della giornata, le notizie FSGC più piccole) hanno `home: false` nel frontmatter: escono in /calcio o /futsal, nelle pagine di squadra e di partita, in /notizie e nel feed, ma non in home. In home restano il pezzo principale della giornata, le notizie grandi e gli altri sport.
+
 **Tabellone della Coppa** (`/calcio/coppa` e `/futsal/coppa`). Si aggiorna da solo dalla pagina della Coppa sul sito della federazione: risultati di andata e ritorno, chi passa, la detentrice ammessa ai quarti, la prossima gara, la classifica marcatori, l'albo d'oro; sotto, la Supercoppa (gara e albo d'oro, dalla sua pagina sul sito della federazione). Quando la federazione annuncia un sorteggio (es. le semifinali) prima di metterlo nel tabellone, si scrive in `lib/dati/coppa-sorteggi.ts` (per sport) con la fonte; appena il tabellone lo mostra, vale la pagina della federazione.
 
 ## Le foto
@@ -122,7 +124,7 @@ Ogni mattina una sessione automatica di Claude prepara le bozze dalle fonti e ap
 5. Per ogni notizia scelta apre la pagina originale e verifica i fatti come sopra (per il campionato del Titano anche referti e dati del sito). Se non riesce a verificare, scarta e lo scrive.
 6. Scrive l'articolo in `content/articoli/`, da 150 a 350 parole:
    - frontmatter completo: `titolo`, `sommario`, `data` (adesso), `sport`, `fonti`;
-   - niente `evidenza`;
+   - niente `evidenza`; per calcio e futsal le notizie minori con `home: false` (regola «Calcio e futsal: più notizie, non tutte in home»);
    - foto solo per calcio e futsal: prima il catalogo FantaTitano, poi la foto dell'articolo FSGC, con le regole sopra; per roller, automobilismo e ciclismo le foto di FSRS, FAMS e FSC (regole sopra), cercando prima nell'archivio foto; per gli altri sport nessuna foto (il sito mette la copertina grafica);
    - stile del sito: frasi brevi, niente aggettivi inutili, nomi completi alla prima citazione.
 7. Segna come viste tutte le notizie considerate, scritte e scartate (`--segna`).

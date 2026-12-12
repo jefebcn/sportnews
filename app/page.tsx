@@ -17,7 +17,8 @@ export const revalidate = 600;
 
 export default async function Home() {
   const adesso = new Date();
-  const articoli = tuttiGliArticoli();
+  // in home solo gli articoli senza «home: false» (le brevi di calcio e futsal stanno nelle loro sezioni)
+  const articoli = tuttiGliArticoli().filter((a) => a.home);
   const [calcio, futsal] = await Promise.all([datiCalcio(), datiFutsal().catch(() => null)]);
 
   // In apertura: cambia da sola con le uscite (regole in lib/contenuti/evidenza.ts)

@@ -61,6 +61,11 @@ export const schemaArticolo = z
     squadre: z.array(z.string().regex(/^[a-z0-9_]+$/, 'scrivi la squadra come negli indirizzi, es. folgore')).default([]),
     /** in apertura della home per le prime 24 ore dall'uscita (poi decide lib/contenuti/evidenza.ts) */
     evidenza: z.boolean().default(false),
+    /**
+     * false = la notizia esce nella sua sezione (/calcio, /futsal), nelle pagine di squadra e partita, in /notizie
+     * e nel feed, ma non in home: per i pezzi brevi di calcio e futsal, che escono più spesso (Alex, 12/12)
+     */
+    home: z.boolean().default(true),
     foto: schemaFoto.optional(),
     /** correzioni dichiarate: compaiono in fondo all'articolo, con la data */
     correzioni: z
