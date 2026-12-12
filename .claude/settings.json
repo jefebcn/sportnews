@@ -17,7 +17,9 @@
       "mcp__Buffer__list_post_templates",
       "mcp__Buffer__get_post_template",
       "mcp__Buffer__list_tags",
-      "mcp__Buffer__get_tag"
+      "mcp__Buffer__get_tag",
+      "Bash(git pull -q --rebase origin main)",
+      "Bash(git push origin HEAD:main)"
     ],
     "ask": [
       "mcp__Buffer__delete_post",

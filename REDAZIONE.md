@@ -134,6 +134,8 @@ Ogni mattina una sessione automatica di Claude prepara le bozze dalle fonti e ap
    - le notizie scartate, con il motivo.
 10. Non fa mai push su `main` e non fa mai merge: decide Alex.
 
+Push automatico (Alex, 12/12): in `.claude/settings.json` il comando `git push origin HEAD:main` è permesso senza conferma, perché gli articoli della routine quotidiana vadano online da soli. Vale solo per le sessioni che lavorano per Alex o Andrea; le bozze automatiche restano sul loro ramo e non fanno mai push su `main`.
+
 Se non ci sono notizie nuove, non apre nessuna pull request.
 
 ## Instagram
