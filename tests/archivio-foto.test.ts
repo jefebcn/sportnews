@@ -17,6 +17,12 @@ describe('archivio foto', () => {
     }
   });
 
+  it('le foto Commons non hanno descrizione, al massimo «Foto d\'archivio» (Andrea, 12/12)', () => {
+    for (const s of catalogo.filter((x) => x.fonte === 'Wikimedia Commons')) {
+      expect([undefined, "Foto d'archivio"], s.file).toContain(s.didascalia);
+    }
+  });
+
   it('cartelle, file e schede vanno d\'accordo', () => {
     expect(controlla(catalogo)).toEqual([]);
   });
