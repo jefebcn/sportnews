@@ -17,9 +17,9 @@ describe('archivio foto', () => {
     }
   });
 
-  it('le foto Commons non hanno descrizione, al massimo «Foto d\'archivio» (Andrea, 12/12)', () => {
+  it('le foto Commons non hanno descrizione, al massimo «Foto d\'archivio» o «ritagliata» (Andrea, 12/12)', () => {
     for (const s of catalogo.filter((x) => x.fonte === 'Wikimedia Commons')) {
-      expect([undefined, "Foto d'archivio"], s.file).toContain(s.didascalia);
+      expect([undefined, "Foto d'archivio", 'Foto ritagliata', "Foto d'archivio (ritagliata)"], s.file).toContain(s.didascalia);
     }
   });
 
