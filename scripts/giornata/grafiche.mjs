@@ -238,8 +238,10 @@ function risultati() {
 }
 
 /* ------------------------------------------------------------------ base di marcatori e Top 11 */
-// l'assist si segna con una scarpa da calcio, come si usa nelle app di calcio; il disegno è nostro
-const SCARPA = `<svg viewBox="0 0 28 20"><path d="M1.5 14.5V5.2c0-.9.7-1.6 1.6-1.6h4.6l2.6 3.8 8.6 2c4.6 1 8.1 2.2 8.1 4.6v.5z" fill="${NAVY}"/><path d="M10.8 8.3l1.4-1.6M13.3 8.9l1.4-1.6M15.8 9.5l1.4-1.6" stroke="#fff" stroke-width="1.1" stroke-linecap="round"/><g fill="${NAVY}"><rect x="2.6" y="15" width="2.6" height="3.4" rx=".7"/><rect x="7.4" y="15" width="2.6" height="3.4" rx=".7"/><rect x="16.4" y="15" width="2.6" height="3.4" rx=".7"/><rect x="22" y="15" width="2.6" height="3.4" rx=".7"/></g></svg>`;
+// gol e assist senza sfondo, accanto alla maglia, senza legenda (Andrea, 13/12): il pallone classico
+// bianco e nero in basso a sinistra, uno per gol; la scarpa bianca in basso a destra, una per assist. Disegni nostri.
+const PALLONE = `<svg viewBox="0 0 24 24"><defs><clipPath id="pc"><circle cx="12" cy="12" r="10.4"/></clipPath><radialGradient id="pg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#e8ecf2"/><stop offset="1" stop-color="#9aa3b2"/></radialGradient></defs><circle cx="12" cy="12" r="10.4" fill="url(#pg)"/><g clip-path="url(#pc)" fill="#15181f" stroke="#15181f" stroke-width="1.3" stroke-linejoin="round"><path d="M12 7.6l4.2 3-1.6 4.9H9.4l-1.6-4.9z"/><path d="M12 7.6V3.4M16.2 10.6l4-1.3M14.6 15.5l2.5 3.4M9.4 15.5l-2.5 3.4M7.8 10.6l-4-1.3" fill="none"/><path d="M9.6 .4h4.8L12 3.4zM21.6 5.8l1.5 4.6-2.9-1.1zM20.5 21l-3.9 2.8.5-4.9zM3.5 21l3.9 2.8-.5-4.9zM2.4 5.8L.9 10.4l2.9-1.1z"/></g><circle cx="12" cy="12" r="10.4" fill="none" stroke="#15181f" stroke-width="1.6"/></svg>`;
+const SCARPA = `<svg viewBox="0 0 24 24"><path d="M3.4 6.2c0-.7.5-1.2 1.2-1.2h4.1c.5 0 .9.3 1.1.7l1.1 2.4 5.6 1.6c3.4 1 5.4 2.2 5.4 4.1v.6c0 .5-.4.9-.9.9H4.6c-.7 0-1.2-.5-1.2-1.2z" fill="#fff" stroke="${NAVY}" stroke-width="1"/><path d="M11.3 9.4l.9-1.2M13.4 10l.9-1.2M15.5 10.6l.9-1.2" stroke="${NAVY}" stroke-width="1" stroke-linecap="round"/><g fill="#fff" stroke="${NAVY}" stroke-width=".8"><rect x="4.6" y="15" width="1.9" height="2.8" rx=".6"/><rect x="8.2" y="15" width="1.9" height="2.8" rx=".6"/><rect x="14.6" y="15" width="1.9" height="2.8" rx=".6"/><rect x="18.6" y="15" width="1.9" height="2.8" rx=".6"/></g></svg>`;
 const grana = `data:image/svg+xml;base64,${Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0"/></filter><rect width="300" height="300" filter="url(#n)"/></svg>').toString('base64')}`;
 const ricca = (corpo, { css = '', filigrana = '', giornata = false } = {}) => doc(`body{background:radial-gradient(ellipse 80% 60% at 85% 0%,rgba(${PAL.rgb},.35),transparent 60%),radial-gradient(ellipse at 50% 18%,${PAL.ricca} 60%,${NAVY})}
 body::after{content:'';position:absolute;left:0;right:0;bottom:0;height:10px;background:linear-gradient(90deg,${AZ},${PAL.luce})}
@@ -303,11 +305,13 @@ function top11() {
   const tutti = [T.portiere, ...T.difensori, ...T.centrocampisti, ...T.attaccanti];
   const top = Math.max(...tutti.map((x) => x.voto));
   const voto = (v) => String(v).replace('.', ',');
-  const pedina = (x) => `<div class="p${x.voto === top ? ' mvp' : ''}"><div class="sh">${maglia(x.club, 78)}<span class="v">${voto(x.voto)}</span>${x.gol ? `<span class="gol">⚽${x.gol > 1 ? `<b>${x.gol}</b>` : ''}</span>` : ''}${x.assist ? `<span class="as${x.gol ? ' sotto' : ''}">${SCARPA}${x.assist > 1 ? `<b>${x.assist}</b>` : ''}</span>` : ''}</div><b>${esc(x.omonimo ? x.nomeCompleto : x.nome)}</b><small>${esc(nome(x.club))}</small></div>`;
+  // fino a tre, un'icona per ogni gol o assist; da quattro in su un'icona sola con il numero
+  const segni = (icona, quanti, cls) => (quanti ? `<span class="ev ${cls}">${quanti > 3 ? `<i>${icona}</i><b>${quanti}</b>` : `<i>${icona}</i>`.repeat(quanti)}</span>` : '');
+  const pedina = (x) => `<div class="p${x.voto === top ? ' mvp' : ''}"><div class="sh">${maglia(x.club, 78)}<span class="v">${voto(x.voto)}</span>${segni(PALLONE, x.gol, 'gol')}${segni(SCARPA, x.assist, 'as')}</div><b>${esc(x.omonimo ? x.nomeCompleto : x.nome)}</b><small>${esc(nome(x.club))}</small></div>`;
   const righe = file.slice().reverse().map((r) => `<div class="fila">${r.map(pedina).join('')}</div>`).join('') + `<div class="fila">${pedina(T.portiere)}</div>`;
   return ricca(`<div class="testa"><div class="occ"><span>La Top 11 · ${T.modulo}</span></div><div class="tit">Squadra della <em>giornata</em></div></div>
 <div class="campo"><svg class="linee" viewBox="0 0 992 820" preserveAspectRatio="none" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="4"><rect x="2" y="2" width="988" height="816" rx="16"/><path d="M2 410H990"/><circle cx="496" cy="410" r="90"/><path d="M296 818V700H696V818"/><path d="M406 818V770H586V818"/><path d="M296 2V120H696V2"/></svg>${righe}</div>
-${tutti.some((x) => x.assist) ? `<div class="leg"><span>⚽ gol</span><span>${SCARPA} assist</span></div>` : ''}<div class="nota">Voto Titano calcolato sui referti ufficiali</div>`, {
+<div class="nota">Voto Titano calcolato sui referti ufficiali</div>`, {
     filigrana: '11',
     giornata: true,
     css: `.tit{font-size:96px}
@@ -317,11 +321,11 @@ ${tutti.some((x) => x.assist) ? `<div class="leg"><span>⚽ gol</span><span>${SC
 .sh{position:relative;width:78px;height:87px;margin:0 auto 2px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.45))}
 .v{position:absolute;right:-34px;top:-6px;min-width:58px;padding:3px 7px 1px;border-radius:9px;background:${NAVY};border:3px solid ${AZ};font:900 30px/1.1 B}
 .mvp .v{background:${AZ};color:${NAVY};border-color:#fff;transform:scale(1.12)}
-.p b{display:block;font:800 29px/1 B;text-transform:uppercase;white-space:nowrap;text-shadow:0 2px 4px rgba(0,0,0,.6)}
+.p b{display:block;max-width:186px;margin:0 auto;font:800 29px/.95 B;text-transform:uppercase;text-wrap:balance;text-shadow:0 2px 4px rgba(0,0,0,.6)}
 .p small{display:block;margin-top:3px;white-space:nowrap;font:700 18px M;text-shadow:0 1px 3px rgba(0,0,0,.6)}
-.gol{position:absolute;left:-40px;top:-6px;display:flex;align-items:center;gap:2px;padding:2px 7px 2px 4px;border-radius:999px;background:#fff;font:22px/1.2 'Noto Color Emoji';box-shadow:0 3px 6px rgba(0,0,0,.35)}.gol b{font:900 26px/1 B;color:${NAVY}}
-.as{position:absolute;left:-40px;top:-6px;display:flex;align-items:center;gap:2px;padding:3px 7px 3px 5px;border-radius:999px;background:#fff;box-shadow:0 3px 6px rgba(0,0,0,.35)}.as.sotto{top:30px}.as svg{width:30px;height:22px}.as b{font:900 26px/1 B;color:${NAVY}}
-.leg{position:absolute;left:0;right:0;bottom:112px;display:flex;justify-content:center;gap:26px;font:600 20px M;color:rgba(255,255,255,.8)}.leg span{display:flex;align-items:center;gap:7px}.leg svg{width:28px;height:20px}
+.ev{position:absolute;bottom:3px;display:flex;align-items:center;filter:drop-shadow(0 3px 4px rgba(0,0,0,.5))}.ev.gol{right:calc(100% - 12px)}.ev.as{left:calc(100% - 12px);bottom:1px}
+.ev i{display:block;width:32px;height:32px}.ev i+i{margin-left:-12px}.ev.as i{width:38px;height:38px}.ev svg{width:100%;height:100%}
+.ev b{margin:0 3px;font:900 28px/1 B;color:#fff}.ev.gol b{order:-1}
 .nota{position:absolute;left:0;right:0;bottom:74px;text-align:center;font:500 22px M;color:rgba(255,255,255,.65)}`,
   });
 }
