@@ -317,7 +317,7 @@ ${tutti.some((x) => x.assist) ? `<div class="leg"><span>⚽ gol</span><span>${SC
 .sh{position:relative;width:78px;height:87px;margin:0 auto 2px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.45))}
 .v{position:absolute;right:-34px;top:-6px;min-width:58px;padding:3px 7px 1px;border-radius:9px;background:${NAVY};border:3px solid ${AZ};font:900 30px/1.1 B}
 .mvp .v{background:${AZ};color:${NAVY};border-color:#fff;transform:scale(1.12)}
-.p b{display:block;font:800 29px/1 B;text-transform:uppercase;white-space:nowrap;text-shadow:0 2px 4px rgba(0,0,0,.6)}
+.p b{display:block;max-width:186px;margin:0 auto;font:800 29px/.95 B;text-transform:uppercase;text-wrap:balance;text-shadow:0 2px 4px rgba(0,0,0,.6)}
 .p small{display:block;margin-top:3px;white-space:nowrap;font:700 18px M;text-shadow:0 1px 3px rgba(0,0,0,.6)}
 .gol{position:absolute;left:-40px;top:-6px;display:flex;align-items:center;gap:2px;padding:2px 7px 2px 4px;border-radius:999px;background:#fff;font:22px/1.2 'Noto Color Emoji';box-shadow:0 3px 6px rgba(0,0,0,.35)}.gol b{font:900 26px/1 B;color:${NAVY}}
 .as{position:absolute;left:-40px;top:-6px;display:flex;align-items:center;gap:2px;padding:3px 7px 3px 5px;border-radius:999px;background:#fff;box-shadow:0 3px 6px rgba(0,0,0,.35)}.as.sotto{top:30px}.as svg{width:30px;height:22px}.as b{font:900 26px/1 B;color:${NAVY}}
