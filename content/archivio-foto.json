@@ -804,6 +804,36 @@
     "aggiunta": "2026-12-12"
   },
   {
+    "file": "/foto/archivio/calcio/folgore-augusto-garcia-rufer-sangiovanni.jpg",
+    "sport": "calcio",
+    "fonte": "FSGC",
+    "fotografo": "Caminiti",
+    "ritrae": "giocatore:folgore_23",
+    "persone": [
+      "Augusto Garcia Rufer"
+    ],
+    "evento": "San Giovanni-Folgore 1-2, 13ª giornata del campionato del Titano, 13 dicembre 2026",
+    "alt": "I giocatori della Folgore in maglia bianca esultano sotto la recinzione, il numero 11 sollevato sopra i compagni",
+    "didascalia": "Augusto Garcia Rufer, numero 11, portato in trionfo dai compagni della Folgore",
+    "origine": "FSGC, notizia «Campionato: la Folgore la ribalta con Augusto, successi per Tre Penne e Murata» (fsgc.sm, 13/12/2026)",
+    "aggiunta": "2026-12-13"
+  },
+  {
+    "file": "/foto/archivio/futsal/murata-mattioli-capitano.jpg",
+    "sport": "futsal",
+    "fonte": "FSGC",
+    "fotografo": "Montanari",
+    "ritrae": "giocatore:f221",
+    "persone": [
+      "Alex Mattioli"
+    ],
+    "evento": "Campionato di futsal 2026-27, Murata",
+    "alt": "Alex Mattioli del Murata, in maglia bianca e nera con la fascia da capitano verde, sta per calciare il pallone",
+    "didascalia": "Alex Mattioli, capitano del Murata",
+    "origine": "FSGC, notizia «Futsal: l’incrocio fra Murata e Pennarossa accende l’ultimo turno dell’anno» (fsgc.sm, 13/12/2026)",
+    "aggiunta": "2026-12-13"
+  },
+  {
     "file": "/foto/archivio/basket/pallone-canestro-retina.jpg",
     "sport": "basket",
     "fonte": "Wikimedia Commons",
