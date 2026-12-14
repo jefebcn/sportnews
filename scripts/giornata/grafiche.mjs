@@ -148,7 +148,9 @@ body::before{content:'';position:absolute;inset:0;background:radial-gradient(ell
 .led small{position:absolute;left:-40px;right:-40px;top:calc(100% + 4px);white-space:nowrap;font:700 15px M;letter-spacing:1px;color:rgba(255,255,255,.45);text-shadow:none}
 .rim{position:absolute;left:0;right:0;bottom:40px;text-align:center;font:500 24px M;color:rgba(255,255,255,.7);z-index:3}
 .fonte{position:absolute;left:0;right:0;bottom:78px;text-align:center;font:500 18px M;color:rgba(255,255,255,.4);z-index:3}${campo ? '.pannello{background:rgba(8,13,24,.42);backdrop-filter:blur(4px)}' : ''}${dueRighe}`;
-  const riga = (p) => `<div class="r"><div class="sq"><i class="bar" style="background:${col(p.casa)}"></i>${esc(nome(p.casa))}</div><div class="led">${p.inizio ? ora(p.inizio) : '—'}<small>${esc((p.luogo ?? '').replace(/^Stadio di /, ''))}</small></div><div class="sq b"><i class="bar" style="background:${col(p.ospite)}"></i>${esc(nome(p.ospite))}</div></div>`;
+  // le barre scure (per esempio il nero del Murata) hanno un contorno chiaro sottile, se no sul fondo scuro spariscono (Andrea, 14/12)
+  const barra = (id) => `<i class="bar" style="background:${col(id)}${lum(col(id)) < 0.05 ? ';box-shadow:0 0 0 2px rgba(255,255,255,.6)' : ''}"></i>`;
+  const riga = (p) => `<div class="r"><div class="sq">${barra(p.casa)}${esc(nome(p.casa))}</div><div class="led">${p.inizio ? ora(p.inizio) : '—'}<small>${esc((p.luogo ?? '').replace(/^Stadio di /, ''))}</small></div><div class="sq b">${barra(p.ospite)}${esc(nome(p.ospite))}</div></div>`;
   const corpo = gruppi.map((g) => `<div class="g">${esc(g.giorno)}</div>${g.p.map(riga).join('')}`).join('');
   return doc(css, `<div class="punti"></div><img class="logo" src="${LOGO}"><div class="testa"><div class="occ">${esc(arg('occhiello') ?? `${FUTSAL ? 'Futsal · ' : ''}${P.giornata}ª giornata`)}</div><div class="tit">${esc(t1)}${t2 ? `<br><em>${esc(t2)}</em>` : ''}</div></div><div class="pannello">${corpo}</div><div class="fonte">Orari e campi dal calendario FSGC</div><div class="rim">${RIMANDO}</div>`);
 }
