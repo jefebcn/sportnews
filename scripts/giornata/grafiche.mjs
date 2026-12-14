@@ -278,7 +278,7 @@ function marcatori() {
 <div class="fonte">${FUTSAL ? 'Gol dai referti ufficiali' : 'Gol e assist dai referti ufficiali · a pari gol, prima chi ha più assist'}</div></div>`, {
     css: `.primo{position:relative;margin-top:30px;display:grid;grid-template-columns:190px 1fr 160px;align-items:center;gap:14px;padding:20px 28px;border-radius:20px;background:linear-gradient(105deg,color-mix(in srgb,var(--c) 70%,${NAVY}) 0%,color-mix(in srgb,var(--c) 25%,${NAVY}) 60%,rgba(${PAL.rgb},.18));border:3px solid rgba(255,255,255,.22);box-shadow:0 20px 44px rgba(0,0,0,.4)}
 .mg{justify-self:center;filter:drop-shadow(0 10px 14px rgba(0,0,0,.45))}
-.pn small{display:block;font:700 22px M;letter-spacing:3px;text-transform:uppercase;opacity:.85}.pn b{display:block;margin-top:4px;font:900 70px/.95 B;text-transform:uppercase;white-space:nowrap}
+.pn{min-width:0}.pn small{display:block;font:700 22px M;letter-spacing:3px;text-transform:uppercase;opacity:.85}.pn b{display:block;margin-top:4px;font:900 70px/.95 B;text-transform:uppercase;white-space:nowrap;overflow:hidden}
 .pn span{display:flex;align-items:center;gap:10px;margin-top:8px;font:700 26px M}.pn i{width:16px;height:16px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px #fff}
 .pg{text-align:center}.pg b{display:block;font:900 160px/.85 B;text-shadow:0 6px 24px rgba(0,0,0,.35)}.pg span{font:700 24px M;letter-spacing:3px;text-transform:uppercase}
 /* anche il capocannoniere ha i suoi assist, come gli altri (Andrea, 14/12); nel futsal la federazione non li pubblica */
