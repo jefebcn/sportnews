@@ -273,14 +273,16 @@ function marcatori() {
   };
   const riga = (m, i) => `<div class="r"><span class="pos">${pos(i)}</span><span class="mg2">${maglia(m.club, 52)}</span><div class="nm"><b>${esc(m.nome)}</b><small><i style="background:${col(m.club)}"></i>${esc(nome(m.club))}</small></div><span class="as">${FUTSAL ? '' : `${m.assist} assist`}</span><span class="pl">⚽<b>${m.gol}</b></span></div>`;
   return ricca(`<div class="testa"><div class="occ"><span>${CAMP} · ${n}ª giornata</span></div><div class="tit">Classifica <em>marcatori</em></div>
-<div class="primo" style="--c:${col(primo.club)}"><div class="mg">${maglia(primo.club, 160, String(pos(0)))}</div><div class="pn"><small>Capocannoniere</small><b>${esc(primo.nome)}</b><span><i></i>${esc(nome(primo.club))}</span></div><div class="pg"><b>${primo.gol}</b><span>gol</span></div></div>
+<div class="primo" style="--c:${col(primo.club)}"><div class="mg">${maglia(primo.club, 160, String(pos(0)))}</div><div class="pn"><small>Capocannoniere</small><b>${esc(primo.nome)}</b><span><i></i>${esc(nome(primo.club))}</span></div><div class="pg"><b>${primo.gol}</b><span>gol</span>${FUTSAL ? '' : `<em>${primo.assist} assist</em>`}</div></div>
 <div class="m">${altri.map((m, k) => riga(m, k + 1)).join('')}</div>
 <div class="fonte">${FUTSAL ? 'Gol dai referti ufficiali' : 'Gol e assist dai referti ufficiali · a pari gol, prima chi ha più assist'}</div></div>`, {
     css: `.primo{position:relative;margin-top:30px;display:grid;grid-template-columns:190px 1fr 160px;align-items:center;gap:14px;padding:20px 28px;border-radius:20px;background:linear-gradient(105deg,color-mix(in srgb,var(--c) 70%,${NAVY}) 0%,color-mix(in srgb,var(--c) 25%,${NAVY}) 60%,rgba(${PAL.rgb},.18));border:3px solid rgba(255,255,255,.22);box-shadow:0 20px 44px rgba(0,0,0,.4)}
 .mg{justify-self:center;filter:drop-shadow(0 10px 14px rgba(0,0,0,.45))}
-.pn small{display:block;font:700 22px M;letter-spacing:3px;text-transform:uppercase;opacity:.85}.pn b{display:block;margin-top:4px;font:900 70px/.95 B;text-transform:uppercase;white-space:nowrap}
+.pn{min-width:0}.pn small{display:block;font:700 22px M;letter-spacing:3px;text-transform:uppercase;opacity:.85}.pn b{display:block;margin-top:4px;font:900 70px/.95 B;text-transform:uppercase;white-space:nowrap;overflow:hidden}
 .pn span{display:flex;align-items:center;gap:10px;margin-top:8px;font:700 26px M}.pn i{width:16px;height:16px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px #fff}
 .pg{text-align:center}.pg b{display:block;font:900 160px/.85 B;text-shadow:0 6px 24px rgba(0,0,0,.35)}.pg span{font:700 24px M;letter-spacing:3px;text-transform:uppercase}
+/* anche il capocannoniere ha i suoi assist, come gli altri (Andrea, 14/12); nel futsal la federazione non li pubblica */
+.pg em{display:block;margin-top:10px;font:700 22px M;font-style:normal;color:rgba(255,255,255,.8)}
 .m{margin-top:20px;display:flex;flex-direction:column}
 .r{display:grid;grid-template-columns:60px 70px 1fr auto auto;gap:14px;align-items:center;padding:12px 8px;border-bottom:2px solid rgba(255,255,255,.09)}
 .r:last-child{border-bottom:0}
