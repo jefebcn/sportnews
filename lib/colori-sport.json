@@ -1,15 +1,15 @@
 {
   "calcio": "#2EA8FF",
   "futsal": "#14B8A6",
-  "basket": "#FF8A00",
-  "ciclismo": "#FFD23F",
-  "motori": "#B8C2D6",
+  "basket": "#FF7A00",
+  "ciclismo": "#FFE000",
+  "motori": "#FF2E2E",
   "tennis": "#C8FF2E",
-  "nuoto": "#00B4D8",
-  "atletica": "#EF4444",
-  "pallavolo": "#B794F4",
-  "baseball": "#A47148",
-  "tiro": "#4ADE80",
-  "hyrox": "#FF5D8F",
-  "altro": "#E8D5A9"
+  "nuoto": "#00E5FF",
+  "atletica": "#FFB000",
+  "pallavolo": "#A64DFF",
+  "baseball": "#FF1FD2",
+  "tiro": "#1FE36A",
+  "hyrox": "#FF9EC4",
+  "altro": "#FFFFFF"
 }
