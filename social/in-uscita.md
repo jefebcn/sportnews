@@ -1,6 +1,6 @@
 # Articoli in uscita su titanpulse.site
 
-Aggiornato il martedì 15 dicembre alle 07:21 (ora di Roma) da `node scripts/in-uscita.mjs`. Non si modifica a mano.
+Aggiornato il martedì 15 dicembre alle 08:46 (ora di Roma) da `node scripts/in-uscita.mjs`. Non si modifica a mano.
 
 Per i post su Buffer: un articolo è online solo dall'ora indicata. Foto e crediti seguono le regole di REDAZIONE.md; senza foto si usa la copertina dello sport.
 
@@ -14,6 +14,16 @@ Dal 9 al 12 dicembre l'arbitro di futsal dell'ASA ha partecipato alla terza ediz
 - Sport: futsal
 - Foto: nessuna, copertina https://titanpulse.site/copertine/futsal.jpg
 - Fonte: FSGC (https://www.fsgc.sm/it/notizia/arbitri-alessandro-vandi-al-uefa-futsal-core-course/2539)
+
+### 11:30 · Coppa, stasera Tre Fiori-Domagnano decide l'ultima semifinalista
+
+A Fiorentino alle 20.45 si gioca il ritorno dei quarti. Il Domagnano riparte dal 2-1 dell'andata, finita solo il 9 dicembre dopo la sospensione per nebbia. Chi passa trova il Cosmos in semifinale.
+
+- Link: https://titanpulse.site/notizie/coppa-tre-fiori-domagnano-ritorno
+- Sport: calcio
+- Foto: https://titanpulse.site/foto/2026/coppa-quarti-mischia.jpg · © FSGC / Caminiti
+- Fonte: FSGC, programma dei quarti di ritorno (https://www.fsgc.sm/it/notizia/coppa-titano-domagnano-tre-fiori-in-tre-atti-domani-le-prime-tre-semifinaliste/2527)
+- Fonte: San Marino RTV (https://www.sanmarinortv.sm/sport/calcio-sammarinese-c15/tre-fiori-domagnano-atto-3-in-palio-la-semifinale-contro-il-cosmos-a299844)
 
 ### 13:00 · I Numeri del Titano, Augusto Garcia Rufer raggiunge Mema in testa ai marcatori
 
