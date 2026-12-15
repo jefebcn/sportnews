@@ -1,6 +1,6 @@
 # Articoli in uscita su titanpulse.site
 
-Aggiornato il martedì 15 dicembre alle 00:04 (ora di Roma) da `node scripts/in-uscita.mjs`. Non si modifica a mano.
+Aggiornato il martedì 15 dicembre alle 07:21 (ora di Roma) da `node scripts/in-uscita.mjs`. Non si modifica a mano.
 
 Per i post su Buffer: un articolo è online solo dall'ora indicata. Foto e crediti seguono le regole di REDAZIONE.md; senza foto si usa la copertina dello sport.
 
@@ -23,3 +23,15 @@ Nella 13ª giornata 21 gol, uno solo dopo l'85'. Augusto Garcia Rufer sale a 9 c
 - Sport: calcio · rubrica numeri
 - Foto: https://titanpulse.site/foto/2026/folgore-augusto-garcia-rufer-esulta.jpg · © FSGC / Novelli
 - Fonte: FSGC, risultati e classifica del campionato del Titano (https://www.fsgc.sm/it/campionato/campionato-sammarinese/1)
+
+## Mercoledì 16 dicembre
+
+### 09:00 · Faccia a faccia: Fabbri e gli errori che costano cari, Bonini e la risposta dopo la Coppa
+
+Dopo Tre Penne-Libertas 2-0 i due allenatori raccontano la stessa partita da due lati. Per Achille Fabbri la Libertas gioca bene ma sbaglia troppo, per Giovanni Bonini l'autogol ha sbloccato una gara molto tirata.
+
+- Link: https://titanpulse.site/notizie/faccia-a-faccia-fabbri-bonini
+- Sport: calcio · rubrica faccia-a-faccia
+- Foto: https://titanpulse.site/foto/archivio/calcio/trepenne-festa-maglie-nere.jpg · © FSGC / Pierini
+- Fonte: San Marino RTV (https://www.sanmarinortv.sm/sport/calcio-sammarinese-c15/fabbri-paghiamo-cari-gli-errori-individuali-bonini-serviva-una-reazione-dopo-l-eliminazione-di-coppa-a299797)
+- Fonte: FSGC, scheda della partita (https://www.fsgc.sm/it/partita/tre-penne-libertas/1917)
