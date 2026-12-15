@@ -1,6 +1,6 @@
 # Articoli in uscita su titanpulse.site
 
-Aggiornato il martedì 15 dicembre alle 15:01 (ora di Roma) da `node scripts/in-uscita.mjs`. Non si modifica a mano.
+Aggiornato il martedì 15 dicembre alle 23:21 (ora di Roma) da `node scripts/in-uscita.mjs`. Non si modifica a mano.
 
 Per i post su Buffer: un articolo è online solo dall'ora indicata. Foto e crediti seguono le regole di REDAZIONE.md; senza foto si usa la copertina dello sport.
 
@@ -100,6 +100,34 @@ In Serie C, girone E, la Titano cede 75-77 in casa al Modena Basket nell'11ª gi
 - Foto: nessuna, copertina https://titanpulse.site/copertine/basket.jpg
 - Fonte: FIP, risultati e classifica della Serie C girone E (https://fip.it/risultati/?group=campionati-regionali&regione_codice=EM&comitato_codice=REM&sesso=M&codice_campionato=C1&codice_fase=1&codice_girone=85248&codice_ar=1&giornata=11)
 - Fonte: Libertas (https://www.libertas.sm/pallacanestro-titano-rimonta-sfiorata-contro-modena-i-titans-cedono-75-77-dopo-un-overtime/)
+
+### 22:00 · Faetano, Oscar Lasagni è il nuovo allenatore
+
+L'ex tecnico del San Marino Calcio prende il posto di Floriano Sperindio. Debutto domenica ad Acquaviva contro la Virtus, nell'ultima partita del 2026.
+
+- Link: https://titanpulse.site/notizie/calcio-faetano-lasagni-allenatore
+- Sport: calcio
+- Foto: nessuna, copertina https://titanpulse.site/copertine/calcio.jpg
+- Fonte: San Marino RTV (https://www.sanmarinortv.sm/sport/calcio-sammarinese-c15/oscar-lasagni-e-il-nuovo-allenatore-del-faetano-a299896)
+
+### 22:05 · Serie B femminile, l'Academy perde 2-1 con il Moncalieri ed è ultima
+
+In vantaggio alla mezz'ora con il primo gol casalingo della stagione, l'Academy viene rimontata nel finale. Sesta sconfitta in sette turni e sorpasso del Venezia, ma la salvezza diretta resta a tre punti.
+
+- Link: https://titanpulse.site/notizie/calcio-academy-femminile-moncalieri-1-2
+- Sport: calcio
+- Foto: nessuna, copertina https://titanpulse.site/copertine/calcio.jpg
+- Fonte: San Marino RTV (https://www.sanmarinortv.sm/sport/calcio-sammarinese-c15/b-donne-l-academy-cede-2-1-a-moncalieri-ed-e-ultima-a299899)
+
+### 23:30 · Coppa, il Tre Fiori ne fa quattro al Domagnano e trova il Cosmos in semifinale
+
+A Fiorentino il Tre Fiori ribalta il 2-1 dell'andata già nel primo tempo. Segnano Tommaso Leon Bernardi, Sancisi e Mengucci, poi un autogol. Il Domagnano gioca in dieci dal 28' per l'espulsione di Guglielmi.
+
+- Link: https://titanpulse.site/notizie/coppa-tre-fiori-domagnano-4-0
+- Sport: calcio
+- Foto: https://titanpulse.site/foto/2026/trefiori-esultanza-granata.jpg · © FSGC / Montanari
+- Fonte: FSGC, scheda della partita (https://www.fsgc.sm/it/partita/tre-fiori-domagnano/2430)
+- Fonte: FSGC, risultati della Coppa (https://www.fsgc.sm/it/campionato/coppa-titano/2)
 
 ## Mercoledì 16 dicembre
 
