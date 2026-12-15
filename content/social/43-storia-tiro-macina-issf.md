@@ -6,7 +6,7 @@ storia: true
 sport: tiro
 copertina: tiro
 occhiello: Tiro a segno · ISSF
-titolo: ["Macina a Roma", "*con il mondo del tiro"]
+titolo: ["Assemblea ISSF", "*c'è anche San Marino"]
 info:
   - "Il presidente della Federazione Tiro a Segno all'Assemblea Generale ISSF"
   - "Sul tavolo sviluppo e obiettivi del prossimo ciclo olimpico"
