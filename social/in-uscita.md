@@ -1,6 +1,6 @@
 # Articoli in uscita su titanpulse.site
 
-Aggiornato il martedì 15 dicembre alle 23:21 (ora di Roma) da `node scripts/in-uscita.mjs`. Non si modifica a mano.
+Aggiornato il martedì 15 dicembre alle 23:23 (ora di Roma) da `node scripts/in-uscita.mjs`. Non si modifica a mano.
 
 Per i post su Buffer: un articolo è online solo dall'ora indicata. Foto e crediti seguono le regole di REDAZIONE.md; senza foto si usa la copertina dello sport.
 
@@ -81,15 +81,6 @@ Nella seconda tappa del cross vittorie nelle categorie giovanili e tre atleti ne
 - Foto: https://titanpulse.site/foto/archivio/atletica/corsie-pista-serramanna.jpg · Foto: Carlos82 / Wikimedia Commons, CC BY-SA 3.0 (https://commons.wikimedia.org/wiki/File:Corsie_pista_atletica_serramanna.JPG)
 - Fonte: San Marino RTV (comunicato dell'Olimpus) (https://www.sanmarinortv.sm/sport/comunicati-sport-c22/olimpus-chiude-il-2026-alla-grande-a299822)
 - Fonte: Libertas (https://www.libertas.sm/atletica-olimpus-protagonista-nel-cross-delladriatico-e-al-trofeo-csen-di-ancona/)
-
-### 16:30 · Under 12, il Cosmos vince il torneo d'autunno battendo il Cailungo Azzurro in finale
-
-Al San Marino Stadium il Cosmos, primo nella stagione regolare, ha vinto tutti e quattro i tempi della finale. Il trofeo fair play va al Faetano/Libertas.
-
-- Link: https://titanpulse.site/notizie/under-12-cosmos-campione-autunnale
-- Sport: calcio
-- Foto: nessuna, copertina https://titanpulse.site/copertine/calcio.jpg
-- Fonte: FSGC (https://www.fsgc.sm/it/notizia/under-12-cosmos-travolgente--campione-autunnale-di-san-marino/2540)
 
 ### 17:00 · Basket, la Pallacanestro Titano perde di due punti con Modena
 
