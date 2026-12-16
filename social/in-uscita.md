@@ -1,6 +1,6 @@
 # Articoli in uscita su titanpulse.site
 
-Aggiornato il mercoledì 16 dicembre alle 07:20 (ora di Roma) da `node scripts/in-uscita.mjs`. Non si modifica a mano.
+Aggiornato il mercoledì 16 dicembre alle 07:23 (ora di Roma) da `node scripts/in-uscita.mjs`. Non si modifica a mano.
 
 Per i post su Buffer: un articolo è online solo dall'ora indicata. Foto e crediti seguono le regole di REDAZIONE.md; senza foto si usa la copertina dello sport.
 
@@ -72,3 +72,26 @@ Nel posticipo della 14ª la Juvenes Dogana segna tre gol nel primo tempo e sale 
 - Foto: nessuna, copertina https://titanpulse.site/copertine/futsal.jpg
 - Fonte: FSGC, scheda della partita (https://www.fsgc.sm/it/partita/tre-penne-futsal-juvenes-dogana-futsal/2174)
 - Fonte: FSGC, classifica del futsal (https://www.fsgc.sm/it/campionato/campionato-sammarinese-di-futsal/4)
+
+## Giovedì 17 dicembre
+
+### 09:00 · Pulse Futsal: La Fiorita imbattuta a Natale, Ercolani e Pasqualini a 15 gol
+
+Dopo 14 giornate La Fiorita ha 12 vittorie e un pareggio, il miglior attacco e cinque vittorie di fila. La difesa migliore è del Pennarossa. In fondo il Cailungo non ha ancora vinto.
+
+- Link: https://titanpulse.site/notizie/pulse-futsal-natale-2026
+- Sport: futsal · rubrica pulse-futsal
+- Foto: https://titanpulse.site/foto/2026/futsal-lafiorita-squadra.jpg · © FSGC / Onofri
+- Fonte: FSGC, classifica del futsal (https://www.fsgc.sm/it/campionato/campionato-sammarinese-di-futsal/4)
+- Fonte: FSGC (https://www.fsgc.sm/it/notizia/futsal-toccaceli-risolve-il-big-match-allo-scadere-la-virtus-sale-in-zona-play-off/2541)
+
+### 13:00 · Coppa, le semifinali sono Cosmos-Tre Fiori e Pennarossa-Virtus
+
+Con il 4-0 del Tre Fiori al Domagnano il tabellone è completo. Il Cosmos ha eliminato La Fiorita, che aveva vinto l'ultima Coppa. Il Pennarossa, 14° in campionato, sfida la seconda in classifica. Sabato Cosmos e Tre Fiori si affrontano già in campionato.
+
+- Link: https://titanpulse.site/notizie/coppa-semifinali-quadro
+- Sport: calcio
+- Foto: https://titanpulse.site/foto/2026/cosmos-semprini.jpg · © FSGC / Montanari
+- Fonte: FSGC, Tre Fiori-Domagnano e le semifinali (https://www.fsgc.sm/it/notizia/coppa-titano-il-tre-fiori-travolge-il-domagnano-e-completa-il-quadro-delle-semi/2542)
+- Fonte: FSGC, quarti di ritorno (https://www.fsgc.sm/it/notizia/coppa-titano-notte-da-sogno-per-il-pennarossa-il-cosmos-ne-fa-tre-a-la-fiorita/2531)
+- Fonte: FSGC, risultati della Coppa (https://www.fsgc.sm/it/campionato/coppa-titano/2)
