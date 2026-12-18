@@ -3,11 +3,11 @@ import type { Foto } from '@/lib/contenuti/schema';
 
 /**
  * Ogni foto porta il credito: «© FSGC / Nome fotografo»; per le foto dei comunicati delle federazioni «© FSRS» o
- * «© FAMS» o «© FSC» (con « / Nome» se c'è il fotografo); per le foto libere «Foto: Nome / Wikimedia Commons, CC BY-SA 3.0».
+ * «© FAMS», «© FSC» o «© FSSS» (con « / Nome» se c'è il fotografo); per le foto libere «Foto: Nome / Wikimedia Commons, CC BY-SA 3.0».
  */
 export const credito = (f: Pick<Foto, 'fotografo' | 'fonte' | 'licenza'>) => {
   if (f.fonte === 'Wikimedia Commons') return `Foto: ${f.fotografo} / Wikimedia Commons, ${f.licenza}`;
-  const chi = f.fonte === 'FSRS' || f.fonte === 'FAMS' || f.fonte === 'FSC' ? f.fonte : 'FSGC';
+  const chi = f.fonte === 'FSRS' || f.fonte === 'FAMS' || f.fonte === 'FSC' || f.fonte === 'FSSS' ? f.fonte : 'FSGC';
   return f.fotografo ? `© ${chi} / ${f.fotografo}` : `© ${chi}`;
 };
 

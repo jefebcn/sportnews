@@ -42,6 +42,7 @@ export const CARTELLE = {
   tiro: { sport: 'tiro', fonti: [COMMONS] },
   hyrox: { sport: 'hyrox', fonti: [COMMONS] },
   roller: { sport: 'altro', fonti: ['FSRS', COMMONS] },
+  'sport-speciali': { sport: 'altro', fonti: ['FSSS', COMMONS] },
   apnea: { sport: 'altro', fonti: [COMMONS] },
   bowling: { sport: 'altro', fonti: [COMMONS] },
   biliardo: { sport: 'altro', fonti: [COMMONS] },
