@@ -1,6 +1,6 @@
 # Articoli in uscita su titanpulse.site
 
-Aggiornato il sabato 19 dicembre alle 17:48 (ora di Roma) da `node scripts/in-uscita.mjs`. Non si modifica a mano.
+Aggiornato il sabato 19 dicembre alle 20:16 (ora di Roma) da `node scripts/in-uscita.mjs`. Non si modifica a mano.
 
 Per i post su Buffer: un articolo è online solo dall'ora indicata. Foto e crediti seguono le regole di REDAZIONE.md; senza foto si usa la copertina dello sport.
 
@@ -73,6 +73,15 @@ Nel sabato della 14ª giornata il Tre Penne vince 3-1 a Fiorentino e va a due pu
 - Foto: https://titanpulse.site/foto/2026/trepenne-bartoli.jpg · © FSGC / Pierini
 - Fonte: FSGC, schede delle partite (https://www.fsgc.sm/it/partita/fiorentino-tre-penne/1924)
 - Fonte: FSGC, classifica del campionato del Titano (https://www.fsgc.sm/it/campionato/campionato-sammarinese/1)
+
+### 20:40 · Volley, la Gemini Med perde 0-3 a Osimo e chiude il 2026 al dodicesimo posto
+
+Sul campo della capolista la squadra di San Marino fa 16, 21 e 18 punti nei tre set. Città di Castello vince e la supera in classifica. Si torna in campo il 9 gennaio, in casa con il Rubicone In Volley.
+
+- Link: https://titanpulse.site/notizie/volley-gemini-med-osimo-0-3
+- Sport: pallavolo
+- Foto: nessuna, copertina https://titanpulse.site/copertine/pallavolo.jpg
+- Fonte: FIPAV, calendario e classifica ufficiali (Serie B maschile, girone E) (https://www.federvolley.it/campionati/serie-a-b#home/2026/B/M/E)
 
 ## Domenica 20 dicembre
 
