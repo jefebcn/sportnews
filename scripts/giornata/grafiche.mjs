@@ -92,8 +92,17 @@ const FONT = `@font-face{font-family:B;font-weight:900;src:url(${font('barlow-co
 *{margin:0;padding:0;box-sizing:border-box}body{width:1080px;height:1350px;position:relative;overflow:hidden;font-family:M;color:#fff}`;
 /** con --storia la stessa grafica sta al centro di una storia 1080×1920, lontano dai bordi coperti da Instagram */
 const STORIA = process.argv.includes('--storia');
+/** il pallino e la scritta dello sport in alto a destra, come nelle grafiche degli altri sport: sul calcio sempre (Andrea, 19/12).
+ * Dove in alto a destra c'è già il bollino della giornata, la scritta gli sta accanto, a sinistra. */
+const COLORE_CALCIO = JSON.parse(fs.readFileSync(path.join(RADICE, 'lib/colori-sport.json'), 'utf8')).calcio;
+const SPORT_CSS = `.sport{position:absolute;right:52px;top:76px;z-index:6;color:#fff;font:700 30px M;letter-spacing:2px;text-transform:uppercase;display:flex;align-items:center;gap:16px;text-shadow:0 2px 10px rgba(0,0,0,.45)}
+.sport i{width:24px;height:24px;border-radius:50%;background:${COLORE_CALCIO}}`;
+const ACCANTO = '.sport{right:200px}';
+/** nel carosello la scritta sta solo sulla prima pagina, i risultati; nelle storie sempre (Andrea, 19/12) */
+const NIENTE_SPORT = '.sport{display:none}';
+const SPORT = FUTSAL ? '' : '<div class="sport"><i></i>Calcio</div>';
 const doc = (css, corpo, fuori = '') =>
-  `<!doctype html><html><head><meta charset="utf-8"><style>${FONT}${css}${STORIA ? 'body{height:1920px}.tela{position:absolute;left:0;top:285px;width:1080px;height:1350px}' : ''}</style></head><body>${STORIA ? `${fuori}<div class="tela">${corpo}</div>` : fuori + corpo}</body></html>`;
+  `<!doctype html><html><head><meta charset="utf-8"><style>${FONT}${SPORT ? SPORT_CSS : ''}${css}${STORIA ? 'body{height:1920px}.tela{position:absolute;left:0;top:285px;width:1080px;height:1350px}' : ''}</style></head><body>${STORIA ? `${fuori}<div class="tela">${SPORT}${corpo}</div>` : fuori + SPORT + corpo}</body></html>`;
 
 /* ------------------------------------------------------------------ A. partite della giornata dopo
  * Gli orari sono aperti, senza rettangolo attorno (Andrea, 10/12). */
@@ -169,7 +178,7 @@ body::before{content:'';position:absolute;inset:0;background:linear-gradient(160
 .fonte{position:absolute;left:0;right:0;bottom:72px;text-align:center;font:500 18px M;color:rgba(255,255,255,.5);z-index:3}`;
   const dr = (d) => (d > 0 ? `+${d}` : String(d));
   const righe = D.classifica.map((r) => `<div class="cl" style="background:linear-gradient(90deg,${col(r.club)},color-mix(in srgb,${col(r.club)} 45%,${NAVY}) 70%)"><span class="pos">${r.pos}</span><span>${esc(nome(r.club))}</span><span class="dr">${dr(r.diff)}</span><span class="pt">${r.punti}</span></div>`).join('');
-  return doc(css, `<img class="logo" src="${LOGO}"><div class="testa"><div class="occ">${FUTSAL ? 'Futsal · ' : ''}${n}ª giornata</div><div class="tit">Classifica</div></div><div class="corpo">${righe}</div><div class="fonte">Dai risultati e dalla classifica ufficiale della federazione</div><div class="rim">${RIMANDO}</div>`);
+  return doc(css + NIENTE_SPORT, `<img class="logo" src="${LOGO}"><div class="testa"><div class="occ">${FUTSAL ? 'Futsal · ' : ''}${n}ª giornata</div><div class="tit">Classifica</div></div><div class="corpo">${righe}</div><div class="fonte">Dai risultati e dalla classifica ufficiale della federazione</div><div class="rim">${RIMANDO}</div>`);
 }
 
 /* ------------------------------------------------------------------ F. risultati con la foto */
@@ -234,7 +243,7 @@ function risultati() {
   const chi = foto ? `<div class="chi"><i></i><div>${esc(arg('giocatore') ?? nome(sq))}<small>${esc(sotto)}</small></div></div>` : `<div class="chi"><i></i><div><small>${esc(sotto)}</small></div></div>`;
   // nella storia la foto e il velo coprono tutto lo schermo, non solo il riquadro centrale
   const storiaCss = STORIA ? 'body>.ft,body>.velo{height:1920px}' : '';
-  return doc(css + storiaCss, `<img class="logo" src="${LOGO}">${credito}<div class="bad"><div><b>${n}ª</b><small>giornata</small></div></div>
+  return doc(css + storiaCss + ACCANTO, `<img class="logo" src="${LOGO}">${credito}<div class="bad"><div><b>${n}ª</b><small>giornata</small></div></div>
 <div class="tit"><span>${CAMP}</span>Risultati</div><div class="griglia">${D.risultati.map(cella).join('')}</div>${chi}<div class="fondo">${RIMANDO}</div>`, `${sfondo}<div class="velo"></div>`);
 }
 
@@ -258,7 +267,7 @@ body::after{content:'';position:absolute;left:0;right:0;bottom:0;height:10px;bac
 .tit{font:900 112px/.92 B;text-transform:uppercase;white-space:nowrap;text-shadow:0 6px 24px rgba(0,0,0,.35)}
 .tit em{font-style:normal;color:${AZ}}
 .testa{position:absolute;left:60px;right:60px;top:190px;z-index:3}
-${css}`, `<div class="raggi"></div>${filigrana ? `<div class="filig">${filigrana}</div>` : ''}<div class="grana"></div><img class="logo" src="${LOGO}">
+${NIENTE_SPORT}${css}`, `<div class="raggi"></div>${filigrana ? `<div class="filig">${filigrana}</div>` : ''}<div class="grana"></div><img class="logo" src="${LOGO}">
 ${giornata ? `<div class="giornata"><b>${n}ª</b><span>giornata</span></div>` : ''}${corpo}<div class="rim">${RIMANDO}</div>`);
 
 /* ------------------------------------------------------------------ classifica marcatori */
