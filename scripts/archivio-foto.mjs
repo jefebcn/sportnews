@@ -38,7 +38,7 @@ export const CARTELLE = {
   motori: { sport: 'motori', fonti: ['FAMS', COMMONS] },
   tennis: { sport: 'tennis', fonti: [COMMONS] },
   nuoto: { sport: 'nuoto', fonti: [COMMONS] },
-  atletica: { sport: 'atletica', fonti: [COMMONS] },
+  atletica: { sport: 'atletica', fonti: ['FSAL', COMMONS] },
   tiro: { sport: 'tiro', fonti: [COMMONS] },
   hyrox: { sport: 'hyrox', fonti: [COMMONS] },
   roller: { sport: 'altro', fonti: ['FSRS', COMMONS] },

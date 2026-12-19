@@ -21,6 +21,7 @@ describe('elenco dei post in uscita', () => {
     expect(credito({ file: '/foto/m.jpg', fonte: 'FAMS' })).toBe('© FAMS');
     expect(credito({ file: '/foto/c.jpg', fonte: 'FSC' })).toBe('© FSC');
     expect(credito({ file: '/foto/s.jpg', fonte: 'FSSS', fotografo: 'Rossi' })).toBe('© FSSS / Rossi');
+    expect(credito({ file: '/foto/a.jpg', fonte: 'FSAL' })).toBe('© FSAL');
     expect(credito({ file: '/foto/b.jpg', fotografo: 'Cs-wolves', fonte: 'Wikimedia Commons', licenza: 'CC BY-SA 4.0', link: 'https://commons.wikimedia.org/wiki/File:X.jpg' })).toBe(
       'Foto: Cs-wolves / Wikimedia Commons, CC BY-SA 4.0 (https://commons.wikimedia.org/wiki/File:X.jpg)',
     );

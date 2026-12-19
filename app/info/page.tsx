@@ -174,8 +174,8 @@ export default function Info() {
 
         <Blocco id="foto" titolo="Crediti foto">
           <p>
-            Ogni foto porta il credito «© FSGC / nome del fotografo». Per il roller, l'automobilismo, il ciclismo e gli sport speciali usiamo
-            le foto delle federazioni, con il credito «© FSRS», «© FAMS», «© FSC» o «© FSSS». Per gli altri sport usiamo anche foto con licenza libera di
+            Ogni foto porta il credito «© FSGC / nome del fotografo». Per il roller, l'automobilismo, il ciclismo, gli sport speciali e l'atletica
+            usiamo le foto delle federazioni, con il credito «© FSRS», «© FAMS», «© FSC», «© FSSS» o «© FSAL». Per gli altri sport usiamo anche foto con licenza libera di
             Wikimedia Commons, con autore, licenza e link alla foto originale. Quando un titolo o una didascalia nomina un giocatore,
             la foto ritrae davvero lui; se non ne abbiamo una, usiamo una foto della squadra oppure nessuna foto.
           </p>

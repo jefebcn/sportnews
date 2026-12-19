@@ -164,8 +164,8 @@ export function pagina(g) {
     const m = misure(pubblico(g.foto));
     g = { ...g, intera: Boolean(m && m.w > m.h) };
   }
-  // foto delle federazioni FSRS, FAMS, FSC e FSSS: «fonte: FAMS», credito «© FAMS» senza fotografo (Alex, 10/12, 11/12 e 18/12)
-  const federazione = ['FSRS', 'FAMS', 'FSC', 'FSSS'].includes(g.fonte) ? g.fonte : null;
+  // foto delle federazioni FSRS, FAMS, FSC, FSSS e FSAL: «fonte: FAMS», credito «© FAMS» senza fotografo (Alex, 10/12, 11/12, 18/12 e 19/12)
+  const federazione = ['FSRS', 'FAMS', 'FSC', 'FSSS', 'FSAL'].includes(g.fonte) ? g.fonte : null;
   if (g.foto && !g.fotografo && !federazione) throw new Error('foto senza fotografo: il credito «© FSGC / Nome» è obbligatorio');
   const accento = g.accento === 'lime' ? LIME : AZZURRO;
   const righe = (g.titolo ?? []).map((r) => {
