@@ -9,4 +9,4 @@ titolo: ["Quarta vittoria", "*di fila"]
 ---
 Volley, Serie C femminile: la Beach&Park batte Forlì 3-1 (15-25, 25-23, 25-18, 25-19), quarta vittoria di fila. Sesta con 17 punti dopo 10 giornate su 26. Dati riportati da San Marino RTV.
 
-Foto: Maasaak / Wikimedia Commons, CC BY-SA 4.0 (https://commons.wikimedia.org/wiki/File:Volleyball_net_Hyvink%C3%A4%C3%A4.jpg)
+Foto: Zorro2212 / Wikimedia Commons, CC BY-SA 3.0 (https://commons.wikimedia.org/wiki/File:Volleyball_equipment_-_balls.jpg)
