@@ -7,4 +7,4 @@ titolo: ["Buon", "*Natale"]
 ---
 Buon Natale dalla redazione di Titan Pulse, a chi segue ogni giorno lo sport di San Marino.
 
-Foto: © FSGC / Pierini · Jen_ross83 / Wikimedia Commons, CC BY 4.0 (https://commons.wikimedia.org/wiki/File:FIA_F1_Imola_2025_No._12_Antonelli.jpg) · © FSC · © FSGC / Onofri
+Foto: © FSGC / Caminiti · © FSGC / Montanari · © FSC · © FAMS
