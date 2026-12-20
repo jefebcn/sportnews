@@ -1,6 +1,6 @@
 ---
 # post con foto fatta a mano (Andrea 20/12): non rigenerare con post-instagram.mjs
-# dall'articolo antonelli-from-here-francobollo (fonte San Marino RTV); orario da confermare con Andrea
+# dall'articolo antonelli-from-here-francobollo (fonte San Marino RTV); approvato da Andrea il 20/12: esce lunedì 21 alle 12:00
 formato: info
 sport: motori
 copertina: motori
