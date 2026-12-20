@@ -1,5 +1,5 @@
 ---
-# storia con foto fatta a mano (Andrea 20/12): non rigenerare con post-instagram.mjs
+# storia con foto fatta a mano e fiocco di neve disegnato (Andrea 20/12): non rigenerare con post-instagram.mjs
 # approvata da Andrea il 20/12: esce venerdì 25 alle 9:30
 storia: true
 sport: altro
