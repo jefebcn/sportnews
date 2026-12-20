@@ -1,0 +1,793 @@
+{
+ "sport": "calcio",
+ "giornata": 14,
+ "aggiornato": "2026-12-20T17:31:01.344Z",
+ "fonte": "calendario, classifica e pagine delle partite della federazione (fsgc.sm)",
+ "mancano": [],
+ "club": {
+  "trefiori": {
+   "nome": "Tre Fiori",
+   "sigla": "TFI",
+   "colore": "#D4A017"
+  },
+  "lafiorita": {
+   "nome": "La Fiorita",
+   "sigla": "FIO",
+   "colore": "#1E6FB5"
+  },
+  "virtus": {
+   "nome": "Virtus",
+   "sigla": "VIR",
+   "colore": "#2E8B57"
+  },
+  "trepenne": {
+   "nome": "Tre Penne",
+   "sigla": "TPE",
+   "colore": "#3B8ED0"
+  },
+  "folgore": {
+   "nome": "Folgore",
+   "sigla": "FOL",
+   "colore": "#E0B400"
+  },
+  "cosmos": {
+   "nome": "Cosmos",
+   "sigla": "COS",
+   "colore": "#1D4F8A"
+  },
+  "murata": {
+   "nome": "Murata",
+   "sigla": "MUR",
+   "colore": "#222222"
+  },
+  "libertas": {
+   "nome": "Libertas",
+   "sigla": "LIB",
+   "colore": "#7A1F3D"
+  },
+  "juvenes": {
+   "nome": "Juvenes/Dogana",
+   "sigla": "JUV",
+   "colore": "#1D4F8A"
+  },
+  "fiorentino": {
+   "nome": "Fiorentino",
+   "sigla": "FRT",
+   "colore": "#C0392B"
+  },
+  "faetano": {
+   "nome": "Faetano",
+   "sigla": "FAE",
+   "colore": "#6B2D8F"
+  },
+  "domagnano": {
+   "nome": "Domagnano",
+   "sigla": "DOM",
+   "colore": "#8A1D1D"
+  },
+  "pennarossa": {
+   "nome": "Pennarossa",
+   "sigla": "PEN",
+   "colore": "#B03A2E"
+  },
+  "cailungo": {
+   "nome": "Cailungo",
+   "sigla": "CAI",
+   "colore": "#2C7A7B"
+  },
+  "sangiovanni": {
+   "nome": "San Giovanni",
+   "sigla": "SGV",
+   "colore": "#5B3FA6"
+  },
+  "academy": {
+   "nome": "SM Academy U22",
+   "sigla": "ACA",
+   "colore": "#3AA6E0"
+  }
+ },
+ "risultati": [
+  {
+   "casa": "lafiorita",
+   "ospite": "juvenes",
+   "gc": 2,
+   "go": 1,
+   "stato": null,
+   "nota": null
+  },
+  {
+   "casa": "cosmos",
+   "ospite": "trefiori",
+   "gc": 1,
+   "go": 1,
+   "stato": null,
+   "nota": null
+  },
+  {
+   "casa": "fiorentino",
+   "ospite": "trepenne",
+   "gc": 1,
+   "go": 3,
+   "stato": null,
+   "nota": null
+  },
+  {
+   "casa": "academy",
+   "ospite": "murata",
+   "gc": 1,
+   "go": 3,
+   "stato": null,
+   "nota": null
+  },
+  {
+   "casa": "folgore",
+   "ospite": "domagnano",
+   "gc": 2,
+   "go": 2,
+   "stato": null,
+   "nota": null
+  },
+  {
+   "casa": "faetano",
+   "ospite": "virtus",
+   "gc": 1,
+   "go": 6,
+   "stato": null,
+   "nota": null
+  },
+  {
+   "casa": "libertas",
+   "ospite": "sangiovanni",
+   "gc": 2,
+   "go": 0,
+   "stato": null,
+   "nota": null
+  },
+  {
+   "casa": "pennarossa",
+   "ospite": "cailungo",
+   "gc": 2,
+   "go": 2,
+   "stato": null,
+   "nota": null
+  }
+ ],
+ "classifica": [
+  {
+   "pos": 1,
+   "club": "folgore",
+   "giocate": 14,
+   "punti": 35,
+   "diff": 24,
+   "forma": "VVVVN"
+  },
+  {
+   "pos": 2,
+   "club": "virtus",
+   "giocate": 14,
+   "punti": 33,
+   "diff": 20,
+   "forma": "VNNVV"
+  },
+  {
+   "pos": 3,
+   "club": "trepenne",
+   "giocate": 14,
+   "punti": 32,
+   "diff": 19,
+   "forma": "NNNVV"
+  },
+  {
+   "pos": 4,
+   "club": "trefiori",
+   "giocate": 14,
+   "punti": 30,
+   "diff": 20,
+   "forma": "VVPVN"
+  },
+  {
+   "pos": 5,
+   "club": "lafiorita",
+   "giocate": 14,
+   "punti": 29,
+   "diff": 10,
+   "forma": "NVVPV"
+  },
+  {
+   "pos": 6,
+   "club": "cosmos",
+   "giocate": 14,
+   "punti": 24,
+   "diff": 10,
+   "forma": "VPPNN"
+  },
+  {
+   "pos": 7,
+   "club": "cailungo",
+   "giocate": 14,
+   "punti": 19,
+   "diff": 6,
+   "forma": "PVVVN"
+  },
+  {
+   "pos": 8,
+   "club": "murata",
+   "giocate": 14,
+   "punti": 17,
+   "diff": -10,
+   "forma": "VVNVV"
+  },
+  {
+   "pos": 9,
+   "club": "domagnano",
+   "giocate": 14,
+   "punti": 16,
+   "diff": -1,
+   "forma": "VNPNN"
+  },
+  {
+   "pos": 10,
+   "club": "juvenes",
+   "giocate": 14,
+   "punti": 14,
+   "diff": -1,
+   "forma": "PNVVP"
+  },
+  {
+   "pos": 11,
+   "club": "libertas",
+   "giocate": 14,
+   "punti": 12,
+   "diff": -10,
+   "forma": "PPPPV"
+  },
+  {
+   "pos": 12,
+   "club": "sangiovanni",
+   "giocate": 14,
+   "punti": 12,
+   "diff": -11,
+   "forma": "PNVPP"
+  },
+  {
+   "pos": 13,
+   "club": "fiorentino",
+   "giocate": 14,
+   "punti": 12,
+   "diff": -5,
+   "forma": "PPPPP"
+  },
+  {
+   "pos": 14,
+   "club": "pennarossa",
+   "giocate": 14,
+   "punti": 9,
+   "diff": -19,
+   "forma": "PPVPN"
+  },
+  {
+   "pos": 15,
+   "club": "academy",
+   "giocate": 14,
+   "punti": 8,
+   "diff": -24,
+   "forma": "PNPPP"
+  },
+  {
+   "pos": 16,
+   "club": "faetano",
+   "giocate": 14,
+   "punti": 7,
+   "diff": -28,
+   "forma": "VPNPP"
+  }
+ ],
+ "ordineUfficiale": true,
+ "protagonisti": [
+  {
+   "nome": "Andrea Gjoni",
+   "club": "virtus",
+   "gol": 2,
+   "assist": 0
+  },
+  {
+   "nome": "Daniele Melandri",
+   "club": "libertas",
+   "gol": 1,
+   "assist": 1
+  },
+  {
+   "nome": "Luca Hassler",
+   "club": "murata",
+   "gol": 1,
+   "assist": 1
+  },
+  {
+   "nome": "Giammario Piscitella",
+   "club": "virtus",
+   "gol": 1,
+   "assist": 1
+  },
+  {
+   "nome": "Elia Ciacci",
+   "club": "virtus",
+   "gol": 1,
+   "assist": 0
+  },
+  {
+   "nome": "Filippo Pasolini",
+   "club": "murata",
+   "gol": 1,
+   "assist": 0
+  },
+  {
+   "nome": "Kevin Lisanti",
+   "club": "virtus",
+   "gol": 1,
+   "assist": 1
+  },
+  {
+   "nome": "Lorenzo Enchisi",
+   "club": "lafiorita",
+   "gol": 1,
+   "assist": 0
+  },
+  {
+   "nome": "Samuel Pancotti",
+   "club": "folgore",
+   "gol": 1,
+   "assist": 1
+  },
+  {
+   "nome": "Pietro Mengucci",
+   "club": "trefiori",
+   "gol": 1,
+   "assist": 0
+  },
+  {
+   "nome": "Patrick Casadio",
+   "club": "trepenne",
+   "gol": 1,
+   "assist": 0
+  },
+  {
+   "nome": "Alessandro Conti",
+   "club": "cailungo",
+   "gol": 1,
+   "assist": 0
+  },
+  {
+   "nome": "Rinaldi Danilo Ezequiel",
+   "club": "trepenne",
+   "gol": 1,
+   "assist": 0
+  },
+  {
+   "nome": "Giuseppe Serges",
+   "club": "lafiorita",
+   "gol": 1,
+   "assist": 0
+  },
+  {
+   "nome": "Nicola Bonetti",
+   "club": "domagnano",
+   "gol": 1,
+   "assist": 0
+  },
+  {
+   "nome": "Tommaso Bartoli",
+   "club": "trepenne",
+   "gol": 1,
+   "assist": 0
+  },
+  {
+   "nome": "Nicola Gori",
+   "club": "libertas",
+   "gol": 1,
+   "assist": 0
+  },
+  {
+   "nome": "Filippo Capriotti",
+   "club": "murata",
+   "gol": 1,
+   "assist": 0
+  },
+  {
+   "nome": "Giuseppe Pierri",
+   "club": "folgore",
+   "gol": 1,
+   "assist": 0
+  },
+  {
+   "nome": "Giuseppe Elia",
+   "club": "faetano",
+   "gol": 1,
+   "assist": 0
+  },
+  {
+   "nome": "Marseljan Mema",
+   "club": "pennarossa",
+   "gol": 1,
+   "assist": 0
+  },
+  {
+   "nome": "Simone Menini",
+   "club": "domagnano",
+   "gol": 1,
+   "assist": 0
+  },
+  {
+   "nome": "Giacomo Cecconi",
+   "club": "cailungo",
+   "gol": 1,
+   "assist": 0
+  },
+  {
+   "nome": "Gianmarco Maltoni",
+   "club": "pennarossa",
+   "gol": 1,
+   "assist": 0
+  },
+  {
+   "nome": "Lorenzo Dormi",
+   "club": "juvenes",
+   "gol": 1,
+   "assist": 0
+  },
+  {
+   "nome": "Matteo Passeggio",
+   "club": "fiorentino",
+   "gol": 1,
+   "assist": 0
+  },
+  {
+   "nome": "Roberto Guidotti",
+   "club": "cosmos",
+   "gol": 1,
+   "assist": 0
+  },
+  {
+   "nome": "Nicola Molinari",
+   "club": "academy",
+   "gol": 1,
+   "assist": 0
+  },
+  {
+   "nome": "Alessandro Brisigotti",
+   "club": "murata",
+   "gol": 0,
+   "assist": 2
+  },
+  {
+   "nome": "Domenico Scarcella",
+   "club": "trepenne",
+   "gol": 0,
+   "assist": 1
+  },
+  {
+   "nome": "Lorenzo Pastorelli",
+   "club": "trepenne",
+   "gol": 0,
+   "assist": 1
+  },
+  {
+   "nome": "Nicolò Alfano",
+   "club": "trepenne",
+   "gol": 0,
+   "assist": 1
+  },
+  {
+   "nome": "Natan Jhaison Borioni",
+   "club": "virtus",
+   "gol": 0,
+   "assist": 1
+  },
+  {
+   "nome": "Antonio Bua",
+   "club": "cailungo",
+   "gol": 0,
+   "assist": 1
+  },
+  {
+   "nome": "Augusto Garcia Rufer",
+   "club": "folgore",
+   "gol": 0,
+   "assist": 1
+  },
+  {
+   "nome": "Federico Arba",
+   "club": "pennarossa",
+   "gol": 0,
+   "assist": 1
+  },
+  {
+   "nome": "Giammaria Rigoni",
+   "club": "domagnano",
+   "gol": 0,
+   "assist": 1
+  },
+  {
+   "nome": "M. Valli Casadei",
+   "club": "cailungo",
+   "gol": 0,
+   "assist": 1
+  },
+  {
+   "nome": "Bernardi Tommaso Leon",
+   "club": "trefiori",
+   "gol": 0,
+   "assist": 1
+  },
+  {
+   "nome": "Simone Errico",
+   "club": "lafiorita",
+   "gol": 0,
+   "assist": 1
+  },
+  {
+   "nome": "Sami Abouzziane",
+   "club": "pennarossa",
+   "gol": 0,
+   "assist": 1
+  },
+  {
+   "nome": "Juan David Rivas",
+   "club": "faetano",
+   "gol": 0,
+   "assist": 1
+  }
+ ],
+ "marcatori": [
+  {
+   "club": "pennarossa",
+   "nome": "Marseljan Mema",
+   "slug": "mema-marseljan",
+   "gol": 10,
+   "assist": 0
+  },
+  {
+   "club": "folgore",
+   "nome": "Samuel Pancotti",
+   "slug": "pancotti-samuel",
+   "gol": 9,
+   "assist": 6
+  },
+  {
+   "club": "folgore",
+   "nome": "Augusto Garcia Rufer",
+   "slug": "garcia-rufer-augusto",
+   "gol": 9,
+   "assist": 3
+  },
+  {
+   "club": "cosmos",
+   "nome": "Roberto Guidotti",
+   "slug": "guidotti-roberto",
+   "gol": 9,
+   "assist": 3
+  },
+  {
+   "club": "murata",
+   "nome": "Luca Hassler",
+   "slug": "hassler-luca",
+   "gol": 9,
+   "assist": 2
+  },
+  {
+   "club": "cosmos",
+   "nome": "Leon Cremonini",
+   "slug": "cremonini-leon",
+   "gol": 8,
+   "assist": 6
+  },
+  {
+   "club": "cailungo",
+   "nome": "Antonio Bua",
+   "slug": "bua-antonio",
+   "gol": 6,
+   "assist": 3
+  }
+ ],
+ "top11": {
+  "modulo": "3-2-4-1",
+  "linee": [
+   3,
+   2,
+   4,
+   1
+  ],
+  "taglio": 2,
+  "totale": 109.5,
+  "portiere": {
+   "nome": "A. Foiera",
+   "slug": "foiera-alex",
+   "ruolo": "P",
+   "club": "libertas",
+   "minuti": 90,
+   "gol": 0,
+   "assist": 0,
+   "voto": 9.5,
+   "nomeCompleto": "Alex Foiera",
+   "omonimo": false
+  },
+  "difensori": [
+   {
+    "nome": "P. Mengucci",
+    "slug": "mengucci-pietro",
+    "ruolo": "D",
+    "club": "trefiori",
+    "minuti": 85,
+    "gol": 1,
+    "assist": 0,
+    "voto": 10,
+    "nomeCompleto": "Pietro Mengucci",
+    "omonimo": false
+   },
+   {
+    "nome": "A. Cristiani",
+    "slug": "cristiani-andrea",
+    "ruolo": "D",
+    "club": "libertas",
+    "minuti": 90,
+    "gol": 0,
+    "assist": 0,
+    "voto": 8,
+    "nomeCompleto": "Andrea Cristiani",
+    "omonimo": false
+   },
+   {
+    "nome": "A. Gregorio",
+    "slug": "gregorio-angelo",
+    "ruolo": "D",
+    "club": "libertas",
+    "minuti": 90,
+    "gol": 0,
+    "assist": 0,
+    "voto": 8,
+    "nomeCompleto": "Angelo Gregorio",
+    "omonimo": false
+   }
+  ],
+  "centrocampisti": [
+   {
+    "nome": "E. Ciacci",
+    "slug": "ciacci-elia",
+    "ruolo": "C",
+    "club": "virtus",
+    "minuti": 90,
+    "gol": 1,
+    "assist": 0,
+    "voto": 10,
+    "nomeCompleto": "Elia Ciacci",
+    "omonimo": false
+   },
+   {
+    "nome": "F. Pasolini",
+    "slug": "pasolini-filippo",
+    "ruolo": "C",
+    "club": "murata",
+    "minuti": 90,
+    "gol": 1,
+    "assist": 0,
+    "voto": 10,
+    "nomeCompleto": "Filippo Pasolini",
+    "omonimo": false
+   }
+  ],
+  "attaccanti": [
+   {
+    "nome": "A. Gjoni",
+    "slug": "gjoni-andrea",
+    "ruolo": "A",
+    "club": "virtus",
+    "minuti": 64,
+    "gol": 2,
+    "assist": 0,
+    "voto": 12.5,
+    "nomeCompleto": "Andrea Gjoni",
+    "omonimo": false
+   },
+   {
+    "nome": "D. Melandri",
+    "slug": "melandri-daniele",
+    "ruolo": "A",
+    "club": "libertas",
+    "minuti": 90,
+    "gol": 1,
+    "assist": 1,
+    "voto": 10.5,
+    "nomeCompleto": "Daniele Melandri",
+    "omonimo": false
+   },
+   {
+    "nome": "L. Hassler",
+    "slug": "hassler-luca",
+    "ruolo": "A",
+    "club": "murata",
+    "minuti": 81,
+    "gol": 1,
+    "assist": 1,
+    "voto": 10.5,
+    "nomeCompleto": "Luca Hassler",
+    "omonimo": false
+   },
+   {
+    "nome": "G. Piscitella",
+    "slug": "piscitella-giammario",
+    "ruolo": "A",
+    "club": "virtus",
+    "minuti": 79,
+    "gol": 1,
+    "assist": 1,
+    "voto": 10.5,
+    "nomeCompleto": "Giammario Piscitella",
+    "omonimo": false
+   },
+   {
+    "nome": "K. Lisanti",
+    "slug": "lisanti-kevin",
+    "ruolo": "A",
+    "club": "virtus",
+    "minuti": 90,
+    "gol": 1,
+    "assist": 1,
+    "voto": 10,
+    "nomeCompleto": "Kevin Lisanti",
+    "omonimo": false
+   }
+  ]
+ },
+ "prossima": {
+  "giornata": 15,
+  "partite": [
+   {
+    "casa": "folgore",
+    "ospite": "trefiori",
+    "inizio": "2027-01-09T15:00:00+01:00",
+    "luogo": "Stadio di Montecchio"
+   },
+   {
+    "casa": "murata",
+    "ospite": "libertas",
+    "inizio": "2027-01-09T15:00:00+01:00",
+    "luogo": "Stadio di Dogana"
+   },
+   {
+    "casa": "sangiovanni",
+    "ospite": "lafiorita",
+    "inizio": "2027-01-09T15:00:00+01:00",
+    "luogo": "Stadio di Fiorentino"
+   },
+   {
+    "casa": "trepenne",
+    "ospite": "academy",
+    "inizio": "2027-01-09T15:00:00+01:00",
+    "luogo": "Stadio di Acquaviva"
+   },
+   {
+    "casa": "virtus",
+    "ospite": "cosmos",
+    "inizio": "2027-01-10T15:00:00+01:00",
+    "luogo": "Stadio di Montecchio"
+   },
+   {
+    "casa": "domagnano",
+    "ospite": "pennarossa",
+    "inizio": "2027-01-10T15:00:00+01:00",
+    "luogo": "Stadio di Dogana"
+   },
+   {
+    "casa": "cailungo",
+    "ospite": "faetano",
+    "inizio": "2027-01-10T15:00:00+01:00",
+    "luogo": "Stadio di Fiorentino"
+   },
+   {
+    "casa": "juvenes",
+    "ospite": "fiorentino",
+    "inizio": "2027-01-10T15:00:00+01:00",
+    "luogo": "Stadio di Domagnano"
+   }
+  ]
+ }
+}
