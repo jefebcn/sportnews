@@ -1,4 +1,5 @@
 ---
+# grafica con foto a tutta pagina fatta a mano (Andrea 20/12: foto vere di basket): non rigenerare con post-instagram.mjs
 # storia approvata da Andrea il 20/12: esce lunedì 21 alle 20:00
 formato: info
 storia: true
@@ -13,3 +14,5 @@ info:
 nota: "Orario dalla FIP"
 ---
 Stasera il basket: alle 21.15 al palazzetto «F. Valli» il Basket Club Russi ospita il Basket 2000 San Marino nell'11ª giornata della Divisione Regionale 2, girone F, l'ultima di andata e l'ultima partita del 2026. Il Basket 2000 ha sei vittorie e quattro sconfitte. Orario dalla FIP.
+
+Foto: Dejan Krsmanovic / Wikimedia Commons, CC BY 2.0 (https://commons.wikimedia.org/wiki/File:Details_of_Basketball_Hoop_(44246341222).jpg)
