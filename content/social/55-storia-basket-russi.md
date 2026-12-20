@@ -6,7 +6,7 @@ storia: true
 sport: basket
 copertina: basket
 occhiello: Basket · Divisione Regionale 2, girone F
-titolo: ["Stasera", "*Russi-Basket 2000"]
+titolo: ["Stasera l'ultima", "*partita del 2026"]
 info:
   - "Ore 21.15 al palazzetto «F. Valli» di Russi"
   - "11ª giornata: l'ultima di andata e l'ultima partita del 2026"

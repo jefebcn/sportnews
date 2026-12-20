@@ -5,7 +5,7 @@ formato: info
 sport: basket
 copertina: basket
 occhiello: Divisione Regionale 2 · girone F
-titolo: ["Basket 2000", "*a Russi"]
+titolo: ["Il Basket 2000 chiude", "*l'anno a Russi"]
 info:
   - "Domani alle 21:15 l'ultima partita del 2026, che chiude l'andata"
   - "Basket 2000 con sei vittorie e quattro sconfitte, Russi ko nelle ultime due"
