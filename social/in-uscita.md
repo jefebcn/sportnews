@@ -1,46 +1,8 @@
 # Articoli in uscita su titanpulse.site
 
-Aggiornato il martedì 22 dicembre alle 07:23 (ora di Roma) da `node scripts/in-uscita.mjs`. Non si modifica a mano.
+Aggiornato il mercoledì 23 dicembre alle 07:26 (ora di Roma) da `node scripts/in-uscita.mjs`. Non si modifica a mano.
 
 Per i post su Buffer: un articolo è online solo dall'ora indicata. Foto e crediti seguono le regole di REDAZIONE.md; senza foto si usa la copertina dello sport.
-
-## Martedì 22 dicembre
-
-### 09:00 · Basket, il Basket 2000 San Marino perde 85-83 a Russi e chiude l'andata al sesto posto
-
-Nell'ultima giornata di andata della Divisione Regionale 2 il Basket Club Russi vince di due punti. Per il Basket 2000 sono 83 punti, il massimo della stagione, ma arriva la quarta sconfitta di fila in trasferta.
-
-- Link: https://titanpulse.site/notizie/basket-2000-russi-85-83
-- Sport: basket
-- Foto: https://titanpulse.site/foto/archivio/basket/pallone-canestro-retina.jpg · Foto: Kerelin Molina / Wikimedia Commons, Pubblico dominio (https://commons.wikimedia.org/wiki/File:Basketball_through_hoop.jpg)
-- Fonte: Federazione Italiana Pallacanestro, risultati Divisione Regionale 2 girone F (https://fip.it/risultati/?group=campionati-regionali&regione_codice=EM&comitato_codice=REM&sesso=M&codice_campionato=PM&codice_fase=1&codice_girone=85838&codice_ar=1&giornata=11)
-
-### 10:30 · Calcio, nove giocatori non hanno mai lasciato il campo nel 2026
-
-In 14 giornate del campionato del Titano sono scesi in campo 364 giocatori. In 22 sono sempre partiti titolari, in nove hanno giocato tutte le partite dall'inizio alla fine. Il più usato dalla panchina è Nicolini del Faetano.
-
-- Link: https://titanpulse.site/notizie/calcio-sempre-in-campo-2026
-- Sport: calcio
-- Foto: https://titanpulse.site/foto/2026/libertas-gregorio.jpg · © FSGC / Onofri
-- Fonte: FSGC, risultati e schede delle partite del campionato del Titano (https://www.fsgc.sm/it/campionato/campionato-sammarinese/1)
-
-### 13:00 · I Numeri del Titano, la Virtus segna sei gol e Mema resta solo in testa ai marcatori
-
-Nella 14ª giornata 30 gol, quattro dall'85' in poi, nessun espulso. La Virtus fa il suo record di gol in una partita, il Tre Penne arriva a 14 partite senza sconfitte, la Libertas torna a vincere dopo otto turni.
-
-- Link: https://titanpulse.site/notizie/numeri-quattordicesima-giornata
-- Sport: calcio · rubrica numeri
-- Foto: https://titanpulse.site/foto/2026/libertas-gori.jpg · © FSGC / MovieByDaniels
-- Fonte: FSGC, risultati e classifica del campionato del Titano (https://www.fsgc.sm/it/campionato/campionato-sammarinese/1)
-
-### 16:00 · Futsal femminile, sesto posto e 57 gol a metà stagione. Menin in testa alle marcatrici
-
-La squadra di futsal femminile della FSGC ha vinto cinque delle nove partite del torneo CSI. Ha chiuso il 2026 battendo 5-3 la Virtus Romagna e riprende a metà gennaio.
-
-- Link: https://titanpulse.site/notizie/futsal-femminile-giro-di-boa
-- Sport: futsal
-- Foto: https://titanpulse.site/foto/archivio/futsal/futsal-femminile-timeout.jpg · © FSGC / Novelli
-- Fonte: FSGC (https://www.fsgc.sm/it/notizia/futsal-femminile-un-piccolo-bilancio-al-giro-di-boa-della-stagione/2550)
 
 ## Mercoledì 23 dicembre
 
@@ -53,13 +15,56 @@ Dopo dieci giornate di Serie B la squadra di San Marino ha 9 punti. Ha battuto l
 - Foto: nessuna, copertina https://titanpulse.site/copertine/pallavolo.jpg
 - Fonte: FIPAV, calendario e classifica ufficiali (Serie B maschile, girone E) (https://www.federvolley.it/campionati/serie-a-b#home/2026/B/M/E)
 
+### 10:30 · Campionato del Titano, 76 gol nell'ultimo quarto d'ora e undici partite cambiate dall'88'
+
+Quasi un gol su quattro arriva dal 76' in poi. La Virtus è la squadra che segna di più nel finale, il Tre Penne quella che subisce meno. La Libertas è stata dentro quattro finali da batticuore.
+
+- Link: https://titanpulse.site/notizie/calcio-gol-nel-finale-2026
+- Sport: calcio
+- Foto: https://titanpulse.site/foto/archivio/calcio/trepenne-festa-maglie-nere.jpg · © FSGC / Pierini
+- Fonte: FSGC, calendario e risultati del campionato del Titano (https://www.fsgc.sm/it/campionato/campionato-sammarinese/1)
+
 ### 13:00 · Gennaio 2027, il calendario dello sport di San Marino tra campionato, volley e Futsal Arena
 
-Il 9 e il 10 gennaio ripartono il campionato del Titano e la Gemini Med. Il 17 la Supercoppa di futsal inaugura la Futsal Arena di Serravalle, che dal 20 ospita l'Under 19 per le qualificazioni europee.
+Il 9 e il 10 gennaio ripartono il campionato del Titano e la Gemini Med. Il futsal riparte l'11, la Supercoppa si gioca il 17 nella nuova Futsal Arena di Serravalle, che dal 20 ospita l'Under 19.
 
 - Link: https://titanpulse.site/notizie/gennaio-2027-sport-san-marino
 - Sport: altro
 - Foto: https://titanpulse.site/foto/2026/futsal-supercoppa-virtus-murata.jpg · © FSGC / Onofri
 - Fonte: FSGC, calendario del campionato del Titano (https://www.fsgc.sm/it/campionato/campionato-sammarinese/1)
 - Fonte: FSGC (https://www.fsgc.sm/it/notizia/supercoppa-futsal-virtus-e-murata-si-sfideranno-il-17-gennaio-alla-futsal-arena/2547)
+- Fonte: FSGC, calendario del futsal (https://www.fsgc.sm/it/campionato/campionato-sammarinese-di-futsal/4)
+- Fonte: FIP, calendario della Serie C girone E (https://fip.it/risultati/?group=campionati-regionali&regione_codice=EM&comitato_codice=REM&sesso=M&codice_campionato=C1&codice_fase=1&codice_girone=85248&codice_ar=1&giornata=13)
 - Fonte: FIPAV, calendario ufficiale (Serie B maschile, girone E) (https://www.federvolley.it/campionati/serie-a-b#home/2026/B/M/E)
+
+### 16:00 · Futsal, l'11 gennaio riparte il campionato con l'ultima giornata d'andata
+
+La 15ª giornata si gioca tra lunedì 11 e giovedì 14 gennaio. La capolista La Fiorita apre con il Fiorentino, Libertas-Murata è la sfida tra quarta e terza. La Virtus riposa.
+
+- Link: https://titanpulse.site/notizie/futsal-quindicesima-giornata-calendario
+- Sport: futsal
+- Foto: https://titanpulse.site/foto/archivio/futsal/murata-mattioli-capitano.jpg · © FSGC / Montanari
+- Fonte: FSGC, calendario e classifica del futsal (https://www.fsgc.sm/it/campionato/campionato-sammarinese-di-futsal/4)
+- Fonte: FSGC, La Fiorita-Fiorentino (https://www.fsgc.sm/it/partita/la-fiorita-futsal-fiorentino-futsal/2185)
+- Fonte: FSGC, Cailungo-Cosmos (https://www.fsgc.sm/it/partita/cailungo-futsal-cosmos-futsal/2181)
+
+## Giovedì 24 dicembre
+
+### 09:00 · Basket, la Pallacanestro Titano a Natale con 5 vittorie e tre sconfitte di quattro punti o meno
+
+Undicesimi in Serie C con 10 punti, due sotto il sesto posto. I Titans hanno vinto 3 partite su 6 in trasferta e 2 su 6 in casa. L'andata si chiude il 9 gennaio al Multieventi con Medicina.
+
+- Link: https://titanpulse.site/notizie/basket-titano-natale-bilancio
+- Sport: basket
+- Foto: https://titanpulse.site/foto/archivio/basket/pallone-canestro-retina.jpg · Foto: Kerelin Molina / Wikimedia Commons, Pubblico dominio (https://commons.wikimedia.org/wiki/File:Basketball_through_hoop.jpg)
+- Fonte: FIP, risultati e classifica della Serie C girone E (https://fip.it/risultati/?group=campionati-regionali&regione_codice=EM&comitato_codice=REM&sesso=M&codice_campionato=C1&codice_fase=1&codice_girone=85248&codice_ar=1&giornata=12)
+- Fonte: San Marino RTV (https://www.sanmarinortv.sm/sport/sport-sammarinese-c16/pallacanestro-titano-prima-parte-di-stagione-in-chiaro-scuro-ma-con-netti-margini-di-miglioramento-a300163)
+
+### 13:00 · Pulse Futsal: 507 gol, l'1-11 della Libertas e il poker di Moretti
+
+In 14 giornate il futsal ha segnato più di cinque gol a partita. La vittoria più larga è l'1-11 di Tre Fiori-Libertas, la partita con più gol è il 12-3 del Pennarossa. Un solo 0-0.
+
+- Link: https://titanpulse.site/notizie/pulse-futsal-record-andata
+- Sport: futsal · rubrica pulse-futsal
+- Foto: https://titanpulse.site/foto/archivio/futsal/pennarossa-toccaceli-esulta.jpg · © FSGC / Onofri
+- Fonte: FSGC, calendario, risultati e classifica del futsal (https://www.fsgc.sm/it/campionato/campionato-sammarinese-di-futsal/4)
