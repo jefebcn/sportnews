@@ -1,52 +1,8 @@
 # Articoli in uscita su titanpulse.site
 
-Aggiornato il mercoledì 23 dicembre alle 07:26 (ora di Roma) da `node scripts/in-uscita.mjs`. Non si modifica a mano.
+Aggiornato il giovedì 24 dicembre alle 07:23 (ora di Roma) da `node scripts/in-uscita.mjs`. Non si modifica a mano.
 
 Per i post su Buffer: un articolo è online solo dall'ora indicata. Foto e crediti seguono le regole di REDAZIONE.md; senza foto si usa la copertina dello sport.
-
-## Mercoledì 23 dicembre
-
-### 09:00 · Volley, la Gemini Med alla sosta, dodicesima con due vittorie e tre tie-break persi
-
-Dopo dieci giornate di Serie B la squadra di San Marino ha 9 punti. Ha battuto le ultime due della classifica e ha perso al quinto set con Forlì, Umbria Academy e Città di Castello. Si riparte il 9 gennaio contro il Rubicone.
-
-- Link: https://titanpulse.site/notizie/volley-gemini-med-meta-stagione
-- Sport: pallavolo
-- Foto: nessuna, copertina https://titanpulse.site/copertine/pallavolo.jpg
-- Fonte: FIPAV, calendario e classifica ufficiali (Serie B maschile, girone E) (https://www.federvolley.it/campionati/serie-a-b#home/2026/B/M/E)
-
-### 10:30 · Campionato del Titano, 76 gol nell'ultimo quarto d'ora e undici partite cambiate dall'88'
-
-Quasi un gol su quattro arriva dal 76' in poi. La Virtus è la squadra che segna di più nel finale, il Tre Penne quella che subisce meno. La Libertas è stata dentro quattro finali da batticuore.
-
-- Link: https://titanpulse.site/notizie/calcio-gol-nel-finale-2026
-- Sport: calcio
-- Foto: https://titanpulse.site/foto/archivio/calcio/trepenne-festa-maglie-nere.jpg · © FSGC / Pierini
-- Fonte: FSGC, calendario e risultati del campionato del Titano (https://www.fsgc.sm/it/campionato/campionato-sammarinese/1)
-
-### 13:00 · Gennaio 2027, il calendario dello sport di San Marino tra campionato, volley e Futsal Arena
-
-Il 9 e il 10 gennaio ripartono il campionato del Titano e la Gemini Med. Il futsal riparte l'11, la Supercoppa si gioca il 17 nella nuova Futsal Arena di Serravalle, che dal 20 ospita l'Under 19.
-
-- Link: https://titanpulse.site/notizie/gennaio-2027-sport-san-marino
-- Sport: altro
-- Foto: https://titanpulse.site/foto/2026/futsal-supercoppa-virtus-murata.jpg · © FSGC / Onofri
-- Fonte: FSGC, calendario del campionato del Titano (https://www.fsgc.sm/it/campionato/campionato-sammarinese/1)
-- Fonte: FSGC (https://www.fsgc.sm/it/notizia/supercoppa-futsal-virtus-e-murata-si-sfideranno-il-17-gennaio-alla-futsal-arena/2547)
-- Fonte: FSGC, calendario del futsal (https://www.fsgc.sm/it/campionato/campionato-sammarinese-di-futsal/4)
-- Fonte: FIP, calendario della Serie C girone E (https://fip.it/risultati/?group=campionati-regionali&regione_codice=EM&comitato_codice=REM&sesso=M&codice_campionato=C1&codice_fase=1&codice_girone=85248&codice_ar=1&giornata=13)
-- Fonte: FIPAV, calendario ufficiale (Serie B maschile, girone E) (https://www.federvolley.it/campionati/serie-a-b#home/2026/B/M/E)
-
-### 16:00 · Futsal, l'11 gennaio riparte il campionato con l'ultima giornata d'andata
-
-La 15ª giornata si gioca tra lunedì 11 e giovedì 14 gennaio. La capolista La Fiorita apre con il Fiorentino, Libertas-Murata è la sfida tra quarta e terza. La Virtus riposa.
-
-- Link: https://titanpulse.site/notizie/futsal-quindicesima-giornata-calendario
-- Sport: futsal
-- Foto: https://titanpulse.site/foto/archivio/futsal/murata-mattioli-capitano.jpg · © FSGC / Montanari
-- Fonte: FSGC, calendario e classifica del futsal (https://www.fsgc.sm/it/campionato/campionato-sammarinese-di-futsal/4)
-- Fonte: FSGC, La Fiorita-Fiorentino (https://www.fsgc.sm/it/partita/la-fiorita-futsal-fiorentino-futsal/2185)
-- Fonte: FSGC, Cailungo-Cosmos (https://www.fsgc.sm/it/partita/cailungo-futsal-cosmos-futsal/2181)
 
 ## Giovedì 24 dicembre
 
@@ -60,6 +16,15 @@ Undicesimi in Serie C con 10 punti, due sotto il sesto posto. I Titans hanno vin
 - Fonte: FIP, risultati e classifica della Serie C girone E (https://fip.it/risultati/?group=campionati-regionali&regione_codice=EM&comitato_codice=REM&sesso=M&codice_campionato=C1&codice_fase=1&codice_girone=85248&codice_ar=1&giornata=12)
 - Fonte: San Marino RTV (https://www.sanmarinortv.sm/sport/sport-sammarinese-c16/pallacanestro-titano-prima-parte-di-stagione-in-chiaro-scuro-ma-con-netti-margini-di-miglioramento-a300163)
 
+### 10:30 · Campionato del Titano, il Tre Penne è l'unica squadra ancora imbattuta. Il Fiorentino ha perso le ultime cinque
+
+Dopo 14 giornate il Tre Penne ha 9 vittorie e 5 pareggi. Folgore, Virtus, Tre Penne e Murata arrivano alla pausa con cinque partite senza sconfitte, Fiorentino e Academy con cinque senza vittorie.
+
+- Link: https://titanpulse.site/notizie/calcio-serie-aperte-natale
+- Sport: calcio
+- Foto: https://titanpulse.site/foto/2026/trepenne-ceccaroli-tifosi.jpg · © FSGC / Onofri
+- Fonte: FSGC, calendario, risultati e classifica del campionato del Titano (https://www.fsgc.sm/it/campionato/campionato-sammarinese/1)
+
 ### 13:00 · Pulse Futsal: 507 gol, l'1-11 della Libertas e il poker di Moretti
 
 In 14 giornate il futsal ha segnato più di cinque gol a partita. La vittoria più larga è l'1-11 di Tre Fiori-Libertas, la partita con più gol è il 12-3 del Pennarossa. Un solo 0-0.
@@ -68,3 +33,32 @@ In 14 giornate il futsal ha segnato più di cinque gol a partita. La vittoria pi
 - Sport: futsal · rubrica pulse-futsal
 - Foto: https://titanpulse.site/foto/archivio/futsal/pennarossa-toccaceli-esulta.jpg · © FSGC / Onofri
 - Fonte: FSGC, calendario, risultati e classifica del futsal (https://www.fsgc.sm/it/campionato/campionato-sammarinese-di-futsal/4)
+
+### 16:00 · Futsal, 17 triplette in 14 giornate. In La Fiorita-San Giovanni ne arrivano tre
+
+Ercolani, Pasqualini, Moretti e Oddone hanno segnato almeno tre gol in due partite ciascuno. Nell'11-2 della 8ª giornata Zafferani, Chezzi e Pasqualini firmano una tripletta a testa.
+
+- Link: https://titanpulse.site/notizie/futsal-triplette-2026
+- Sport: futsal
+- Foto: https://titanpulse.site/foto/2026/futsal-lafiorita-squadra.jpg · © FSGC / Onofri
+- Fonte: FSGC, calendario, risultati e classifica del futsal (https://www.fsgc.sm/it/campionato/campionato-sammarinese-di-futsal/4)
+
+## Venerdì 25 dicembre
+
+### 09:00 · Buon Natale dal Titano, i protagonisti dello sport di San Marino a dicembre
+
+Un record nazionale ai Mondiali di nuoto, due ori mondiali nell'apnea, la Tirreno-Adriatico che arriva sul Titano, la festa per Antonelli. E poi bowling, atletica, sleddog e Hyrox.
+
+- Link: https://titanpulse.site/notizie/dicembre-2026-sport-san-marino-protagonisti
+- Sport: altro
+- Foto: nessuna, copertina https://titanpulse.site/copertine/altro.jpg
+- Fonte: Titan Pulse, articoli di dicembre 2026 (le fonti ufficiali sono indicate in ciascun articolo)
+
+### 13:00 · Campionato del Titano, 45 gol dalla panchina. Ben Kacem è il re dei subentrati
+
+Un gol su sette arriva da chi è entrato a partita in corso. Mohamed Ben Kacem del Tre Fiori ne ha segnati tre, Aprea ed Errico hanno impiegato un minuto. Guidotti e Bua hanno fatto doppietta dopo essere entrati.
+
+- Link: https://titanpulse.site/notizie/calcio-gol-dalla-panchina-2026
+- Sport: calcio
+- Foto: https://titanpulse.site/foto/archivio/calcio/trefiori-ben-kacem.jpg · © FSGC / Palmieri
+- Fonte: FSGC, calendario e risultati del campionato del Titano (https://www.fsgc.sm/it/campionato/campionato-sammarinese/1)
