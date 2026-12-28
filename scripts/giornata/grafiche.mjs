@@ -141,7 +141,7 @@ function partite() {
   const [t1, t2] = (arg('titolo') ?? (solo ? 'Oggi si gioca' : 'Domani si torna|in campo')).split('|');
   const dueRighe = t2 ? `.tit{font-size:112px;line-height:.92}.tit em{font-style:normal}.pannello{top:430px}` : '';
   const css = `body{${fondo}}
-body::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 40% at 50% -5%,rgba(${PAL.rgb},${campo ? '.35' : '.55'}),transparent 70%),radial-gradient(circle at 50% 120%,rgba(${PAL.rgb},.18),transparent 50%)}
+body::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 40% at 50% -5%,rgba(${PAL.rgb},${campo ? '.35' : '.55'}),transparent 70%)} /* nessuna luce in basso (Andrea, 24/12) */
 .punti{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.08) 1.5px,transparent 1.6px);background-size:14px 14px;-webkit-mask-image:linear-gradient(#000,transparent 40%);mask-image:linear-gradient(#000,transparent 40%)}
 .logo{position:absolute;left:52px;top:50px;height:80px;z-index:3}
 .testa{position:absolute;left:60px;right:60px;top:170px;z-index:3;text-align:center}
