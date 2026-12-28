@@ -100,7 +100,8 @@ const SPORT_CSS = `.sport{position:absolute;right:52px;top:76px;z-index:6;color:
 const ACCANTO = '.sport{right:200px}';
 /** nel carosello la scritta sta solo sulla prima pagina, i risultati; nelle storie sempre (Andrea, 19/12) */
 const NIENTE_SPORT = '.sport{display:none}';
-const SPORT = FUTSAL ? '' : '<div class="sport"><i></i>Calcio</div>';
+// il futsal ha la scritta solo nelle storie, con il suo turchese
+const SPORT = FUTSAL ? (STORIA ? `<div class="sport"><i style="background:${PAL.az}"></i>Futsal</div>` : '') : '<div class="sport"><i></i>Calcio</div>';
 const doc = (css, corpo, fuori = '') =>
   `<!doctype html><html><head><meta charset="utf-8"><style>${FONT}${SPORT ? SPORT_CSS : ''}${css}${STORIA ? 'body{height:1920px}.tela{position:absolute;left:0;top:285px;width:1080px;height:1350px}' : ''}</style></head><body>${STORIA ? `${fuori}<div class="tela">${SPORT}${corpo}</div>` : fuori + SPORT + corpo}</body></html>`;
 
@@ -161,7 +162,7 @@ body::before{content:'';position:absolute;inset:0;background:radial-gradient(ell
 .fonte{position:absolute;left:0;right:0;bottom:78px;text-align:center;font:500 18px M;color:rgba(255,255,255,.4);z-index:3}${campo ? '.pannello{background:rgba(8,13,24,.42);backdrop-filter:blur(4px)}' : ''}${campo ? suFoto : ''}${dueRighe}`;
   const riga = (p) => `<div class="r"><div class="sq"><i class="bar" style="background:${col(p.casa)}"></i>${esc(nome(p.casa))}</div><div class="led">${p.inizio ? ora(p.inizio) : '—'}<small>${esc((p.luogo ?? '').replace(/^Stadio di /, ''))}</small></div><div class="sq b"><i class="bar" style="background:${col(p.ospite)}"></i>${esc(nome(p.ospite))}</div></div>`;
   const corpo = gruppi.map((g) => `<div class="g">${esc(g.giorno)}</div>${g.p.map(riga).join('')}`).join('');
-  return doc(css, `<div class="punti"></div><img class="logo" src="${LOGO}"><div class="testa"><div class="occ">${esc(arg('occhiello') ?? `${FUTSAL ? 'Futsal · ' : ''}${P.giornata}ª giornata`)}</div><div class="tit">${esc(t1)}${t2 ? `<br><em>${esc(t2)}</em>` : ''}</div></div><div class="pannello">${corpo}</div><div class="fonte">Orari e campi dal calendario FSGC</div><div class="rim">${RIMANDO}</div>`);
+  return doc(css, `<div class="punti"></div><img class="logo" src="${LOGO}"><div class="testa"><div class="occ">${esc(arg('occhiello') ?? `${FUTSAL && !STORIA ? 'Futsal · ' : ''}${P.giornata}ª giornata`)}</div><div class="tit">${esc(t1)}${t2 ? `<br><em>${esc(t2)}</em>` : ''}</div></div><div class="pannello">${corpo}</div><div class="fonte">Orari e campi dal calendario FSGC</div><div class="rim">${RIMANDO}</div>`);
 }
 
 /* ------------------------------------------------------------------ C. classifica a colori */
