@@ -140,8 +140,8 @@ function partite() {
   // la storia del giorno di gara è «Oggi si gioca», il post del giorno prima «Domani si torna in campo», tutto in bianco (Andrea, 10/12)
   const [t1, t2] = (arg('titolo') ?? (solo ? 'Oggi si gioca' : 'Domani si torna|in campo')).split('|');
   const dueRighe = t2 ? `.tit{font-size:112px;line-height:.92}.tit em{font-style:normal}.pannello{top:430px}` : '';
-  // «Domani si torna in campo» con la foto di un campo sotto (--sfondo): scritte più leggibili (Andrea, 28/12)
-  const domaniSuFoto = '.occ{color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.8)}.pannello{background:rgba(8,13,24,.62)}.fonte{color:rgba(255,255,255,.7)}.led small{color:rgba(255,255,255,.7)}.g{color:rgba(255,255,255,.75)}.bar{box-shadow:0 0 0 1px rgba(255,255,255,.3)}body::after{content:"";position:absolute;inset:0;background:rgba(5,8,15,.22);z-index:0}.tela{z-index:1}';
+  // con la foto di un campo sotto (--sfondo, --giorno): scritte più leggibili (Andrea, 28/12)
+  const suFoto = '.occ{color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.8)}.pannello{background:rgba(8,13,24,.62)}.fonte{color:rgba(255,255,255,.7)}.led small{color:rgba(255,255,255,.7)}.g{color:rgba(255,255,255,.75)}.bar{box-shadow:0 0 0 1px rgba(255,255,255,.3)}body::after{content:"";position:absolute;inset:0;background:rgba(5,8,15,.22);z-index:0}.tela{z-index:1}';
   const css = `body{${fondo}}
 body::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 40% at 50% -5%,rgba(${PAL.rgb},${campo ? '.35' : '.55'}),transparent 70%)} /* nessuna luce in basso (Andrea, 24/12) */
 .punti{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.08) 1.5px,transparent 1.6px);background-size:14px 14px;-webkit-mask-image:linear-gradient(#000,transparent 40%);mask-image:linear-gradient(#000,transparent 40%)}
@@ -158,7 +158,7 @@ body::before{content:'';position:absolute;inset:0;background:radial-gradient(ell
 /* l'orario sta sulla stessa riga dei nomi delle squadre, il campo sotto non lo sposta (Andrea, 14/12) */
 .led small{position:absolute;left:-40px;right:-40px;top:calc(100% + 4px);white-space:nowrap;font:700 15px M;letter-spacing:1px;color:rgba(255,255,255,.45);text-shadow:none}
 .rim{position:absolute;left:0;right:0;bottom:40px;text-align:center;font:500 24px M;color:rgba(255,255,255,.7);z-index:3}
-.fonte{position:absolute;left:0;right:0;bottom:78px;text-align:center;font:500 18px M;color:rgba(255,255,255,.4);z-index:3}${campo ? '.pannello{background:rgba(8,13,24,.42);backdrop-filter:blur(4px)}' : ''}${campo && !solo ? domaniSuFoto : ''}${dueRighe}`;
+.fonte{position:absolute;left:0;right:0;bottom:78px;text-align:center;font:500 18px M;color:rgba(255,255,255,.4);z-index:3}${campo ? '.pannello{background:rgba(8,13,24,.42);backdrop-filter:blur(4px)}' : ''}${campo ? suFoto : ''}${dueRighe}`;
   const riga = (p) => `<div class="r"><div class="sq"><i class="bar" style="background:${col(p.casa)}"></i>${esc(nome(p.casa))}</div><div class="led">${p.inizio ? ora(p.inizio) : '—'}<small>${esc((p.luogo ?? '').replace(/^Stadio di /, ''))}</small></div><div class="sq b"><i class="bar" style="background:${col(p.ospite)}"></i>${esc(nome(p.ospite))}</div></div>`;
   const corpo = gruppi.map((g) => `<div class="g">${esc(g.giorno)}</div>${g.p.map(riga).join('')}`).join('');
   return doc(css, `<div class="punti"></div><img class="logo" src="${LOGO}"><div class="testa"><div class="occ">${esc(arg('occhiello') ?? `${FUTSAL ? 'Futsal · ' : ''}${P.giornata}ª giornata`)}</div><div class="tit">${esc(t1)}${t2 ? `<br><em>${esc(t2)}</em>` : ''}</div></div><div class="pannello">${corpo}</div><div class="fonte">Orari e campi dal calendario FSGC</div><div class="rim">${RIMANDO}</div>`);
