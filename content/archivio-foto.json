@@ -929,5 +929,35 @@
     "persone": [
       "Mohamed Ben Kacem"
     ]
+  },
+  {
+    "file": "/foto/archivio/hyrox/hyrox-slitta-pesi.jpg",
+    "sport": "hyrox",
+    "fonte": "Wikimedia Commons",
+    "fotografo": "Justin Rachal",
+    "licenza": "Pubblico dominio",
+    "link": "https://commons.wikimedia.org/wiki/File:U.S._Soldiers_and_Navy_SEALs_participate_in_a_HYROX_fitness_competition_at_the_Fort_Myer_Fitness_Center_on_Joint_Base_Myer_Henderson-Hall,_Arlington,_Va.,_Jan_15,_2026_-_10.jpg",
+    "ritrae": "ambiente",
+    "persone": [],
+    "evento": "Gara di HYROX a Fort Myer, 15 gennaio 2026",
+    "alt": "Una slitta carica di dischi blu e neri spinta sull'erba sintetica durante una gara di Hyrox",
+    "didascalia": "Foto ritagliata",
+    "origine": "Wikimedia Commons",
+    "aggiunta": "2026-12-29"
+  },
+  {
+    "file": "/foto/archivio/tiro/linea-tiro-10-metri.jpg",
+    "sport": "tiro",
+    "fonte": "Wikimedia Commons",
+    "fotografo": "Hemmers",
+    "licenza": "CC BY-SA 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:2022_European_Commonwealth_Shooting_Championships_10_metre_firing_point.jpg",
+    "ritrae": "ambiente",
+    "persone": [],
+    "evento": "Linea di tiro a 10 metri, campionati europei del Commonwealth 2022",
+    "alt": "Una linea di tiro a 10 metri in una palestra, con gli schermi dei tiratori sui tavoli e i bersagli sul fondo",
+    "didascalia": "Foto d'archivio (ritagliata)",
+    "origine": "Wikimedia Commons",
+    "aggiunta": "2026-12-29"
   }
 ]
