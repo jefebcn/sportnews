@@ -1,47 +1,8 @@
 # Articoli in uscita su titanpulse.site
 
-Aggiornato il martedì 29 dicembre alle 07:22 (ora di Roma) da `node scripts/in-uscita.mjs`. Non si modifica a mano.
+Aggiornato il mercoledì 30 dicembre alle 07:25 (ora di Roma) da `node scripts/in-uscita.mjs`. Non si modifica a mano.
 
 Per i post su Buffer: un articolo è online solo dall'ora indicata. Foto e crediti seguono le regole di REDAZIONE.md; senza foto si usa la copertina dello sport.
-
-## Martedì 29 dicembre
-
-### 09:00 · Campionato del Titano, 364 giocatori in campo in 14 giornate. Solo 22 sempre titolari
-
-Sei squadre hanno già usato 24 giocatori, il Cosmos solo 20. Il Tre Fiori ha quattro titolari fissi, il Murata è la squadra che cambia meno.
-
-- Link: https://titanpulse.site/notizie/calcio-giocatori-utilizzati-2026
-- Sport: calcio
-- Foto: https://titanpulse.site/foto/2026/murata-hassler-esulta.jpg · © FSGC / Onofri
-- Fonte: FSGC, calendario, risultati e classifica del campionato del Titano (https://www.fsgc.sm/it/campionato/campionato-sammarinese/1)
-
-### 10:30 · Campionato del Titano, dieci rigori sbagliati in 14 giornate. Il Pennarossa ne ha falliti tre
-
-Due errori dal dischetto sono costati punti. Quello del Cailungo all'81' con il Domagnano e quello del Pennarossa nel 6-5 con il Faetano.
-
-- Link: https://titanpulse.site/notizie/calcio-rigori-sbagliati-2026
-- Sport: calcio
-- Foto: nessuna, copertina https://titanpulse.site/copertine/calcio.jpg
-- Fonte: FSGC, calendario, risultati e classifica del campionato del Titano (https://www.fsgc.sm/it/campionato/campionato-sammarinese/1)
-
-### 13:00 · I Numeri del Titano, il 2026 in cifre. 840 gol tra calcio e futsal
-
-Nel calcio 333 gol in 112 partite, la Folgore in testa con 35 punti e il Tre Penne ancora imbattuto. Nel futsal 507 gol e La Fiorita senza sconfitte. Ecco i numeri delle prime 14 giornate.
-
-- Link: https://titanpulse.site/notizie/numeri-del-titano-2026
-- Sport: calcio · rubrica numeri
-- Foto: https://titanpulse.site/foto/archivio/calcio/folgore-augusto-garcia-rufer-sangiovanni.jpg · © FSGC / Caminiti
-- Fonte: FSGC, calendario, risultati e classifica del campionato del Titano (https://www.fsgc.sm/it/campionato/campionato-sammarinese/1)
-- Fonte: FSGC, calendario, risultati e classifica del futsal (https://www.fsgc.sm/it/campionato/campionato-sammarinese-di-futsal/4)
-
-### 16:00 · Futsal, 209 giocatori a referto nelle prime 14 giornate. Tre Penne e La Fiorita con le rose più corte
-
-Sei squadre hanno portato in distinta 15 giocatori diversi, Tre Penne e La Fiorita solo 12. La Virtus porta in media più di 13 giocatori a partita, il San Giovanni meno di dieci.
-
-- Link: https://titanpulse.site/notizie/futsal-giocatori-in-distinta
-- Sport: futsal
-- Foto: nessuna, copertina https://titanpulse.site/copertine/futsal.jpg
-- Fonte: FSGC, calendario, risultati e classifica del futsal (https://www.fsgc.sm/it/campionato/campionato-sammarinese-di-futsal/4)
 
 ## Mercoledì 30 dicembre
 
@@ -77,6 +38,44 @@ Il giocatore della Folgore non ha mai smesso di segnare dalla 8ª giornata, con 
 Tra le prime cinque si sono giocate nove partite. La Fiorita ne ha vinte tre e pareggiata una, il Pennarossa ha 9 punti. La Folgore ha 0 punti in quattro gare ma 24 su 27 contro le altre.
 
 - Link: https://titanpulse.site/notizie/futsal-scontri-diretti-prime-cinque
+- Sport: futsal
+- Foto: nessuna, copertina https://titanpulse.site/copertine/futsal.jpg
+- Fonte: FSGC, calendario, risultati e classifica del futsal (https://www.fsgc.sm/it/campionato/campionato-sammarinese-di-futsal/4)
+
+## Giovedì 31 dicembre
+
+### 09:00 · Campionato del Titano, il 2026 mese per mese. Dicembre il più ricco di gol, la Folgore ha perso una volta sola
+
+Settembre di Tre Penne, Virtus e Folgore, ottobre della Virtus, novembre del Cosmos. A dicembre Folgore, Cailungo e Murata hanno fatto 10 punti in quattro partite, in un mese da 100 gol.
+
+- Link: https://titanpulse.site/notizie/calcio-2026-mese-per-mese
+- Sport: calcio
+- Foto: https://titanpulse.site/foto/archivio/calcio/cailungo-costa-lafiorita.jpg · © FSGC / Montanari
+- Fonte: FSGC, calendario, risultati e classifica del campionato del Titano (https://www.fsgc.sm/it/campionato/campionato-sammarinese/1)
+
+### 10:30 · Calcio, in dieci contro undici. Chi resta in inferiorità quando è sotto non ha mai rimontato
+
+Nelle 28 espulsioni del 2026, la squadra rimasta con un uomo in meno ha segnato 13 gol e ne ha subiti 21. Le 12 volte che era in svantaggio ha sempre perso.
+
+- Link: https://titanpulse.site/notizie/calcio-espulsioni-in-dieci-2026
+- Sport: calcio
+- Foto: nessuna, copertina https://titanpulse.site/copertine/calcio.jpg
+- Fonte: FSGC, calendario, risultati e classifica del campionato del Titano (https://www.fsgc.sm/it/campionato/campionato-sammarinese/1)
+
+### 13:00 · Futsal, il 2026 mese per mese. La Fiorita non ha mai perso, il Tre Penne è passato da zero a cinque vittorie su cinque
+
+Settembre di Pennarossa e Murata, ottobre ancora del Pennarossa. A novembre il Tre Penne ha vinto tutte le sue partite e Michele Ercolani ha segnato nove gol. La Fiorita chiude l'anno imbattuta.
+
+- Link: https://titanpulse.site/notizie/futsal-2026-mese-per-mese
+- Sport: futsal
+- Foto: https://titanpulse.site/foto/2026/futsal-lafiorita-squadra.jpg · © FSGC / Onofri
+- Fonte: FSGC, calendario, risultati e classifica del futsal (https://www.fsgc.sm/it/campionato/campionato-sammarinese-di-futsal/4)
+
+### 16:00 · Futsal, oltre cinque gol a partita. Il record è il 12-3 del Pennarossa, lo scarto più largo l'1-11 della Libertas
+
+Nelle 98 partite del 2026 sono stati segnati 507 gol. Quindici gare sono finite con almeno cinque reti di scarto, una sola è finita 0-0.
+
+- Link: https://titanpulse.site/notizie/futsal-partite-piu-gol-2026
 - Sport: futsal
 - Foto: nessuna, copertina https://titanpulse.site/copertine/futsal.jpg
 - Fonte: FSGC, calendario, risultati e classifica del futsal (https://www.fsgc.sm/it/campionato/campionato-sammarinese-di-futsal/4)
