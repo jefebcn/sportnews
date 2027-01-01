@@ -1,46 +1,8 @@
 # Articoli in uscita su titanpulse.site
 
-Aggiornato il giovedì 31 dicembre alle 07:22 (ora di Roma) da `node scripts/in-uscita.mjs`. Non si modifica a mano.
+Aggiornato il venerdì 1 gennaio alle 07:21 (ora di Roma) da `node scripts/in-uscita.mjs`. Non si modifica a mano.
 
 Per i post su Buffer: un articolo è online solo dall'ora indicata. Foto e crediti seguono le regole di REDAZIONE.md; senza foto si usa la copertina dello sport.
-
-## Giovedì 31 dicembre
-
-### 09:00 · Campionato del Titano, il 2026 mese per mese. Dicembre il più ricco di gol, la Folgore ha perso una volta sola
-
-Settembre di Tre Penne, Virtus e Folgore, ottobre della Virtus, novembre del Cosmos. A dicembre Folgore, Cailungo e Murata hanno fatto 10 punti in quattro partite, in un mese da 100 gol.
-
-- Link: https://titanpulse.site/notizie/calcio-2026-mese-per-mese
-- Sport: calcio
-- Foto: https://titanpulse.site/foto/archivio/calcio/cailungo-costa-lafiorita.jpg · © FSGC / Montanari
-- Fonte: FSGC, calendario, risultati e classifica del campionato del Titano (https://www.fsgc.sm/it/campionato/campionato-sammarinese/1)
-
-### 10:30 · Calcio, in dieci contro undici. Chi resta in inferiorità quando è sotto non ha mai rimontato
-
-Nelle 28 espulsioni del 2026, la squadra rimasta con un uomo in meno ha segnato 13 gol e ne ha subiti 21. Le 12 volte che era in svantaggio ha sempre perso.
-
-- Link: https://titanpulse.site/notizie/calcio-espulsioni-in-dieci-2026
-- Sport: calcio
-- Foto: nessuna, copertina https://titanpulse.site/copertine/calcio.jpg
-- Fonte: FSGC, calendario, risultati e classifica del campionato del Titano (https://www.fsgc.sm/it/campionato/campionato-sammarinese/1)
-
-### 13:00 · Futsal, il 2026 mese per mese. La Fiorita non ha mai perso, il Tre Penne è passato da zero a cinque vittorie su cinque
-
-Settembre di Pennarossa e Murata, ottobre ancora del Pennarossa. A novembre il Tre Penne ha vinto tutte le sue partite e Michele Ercolani ha segnato nove gol. La Fiorita chiude l'anno imbattuta.
-
-- Link: https://titanpulse.site/notizie/futsal-2026-mese-per-mese
-- Sport: futsal
-- Foto: https://titanpulse.site/foto/2026/futsal-lafiorita-squadra.jpg · © FSGC / Onofri
-- Fonte: FSGC, calendario, risultati e classifica del futsal (https://www.fsgc.sm/it/campionato/campionato-sammarinese-di-futsal/4)
-
-### 16:00 · Futsal, oltre cinque gol a partita. Il record è il 12-3 del Pennarossa, lo scarto più largo l'1-11 della Libertas
-
-Nelle 98 partite del 2026 sono stati segnati 507 gol. Quindici gare sono finite con almeno cinque reti di scarto, una sola è finita 0-0.
-
-- Link: https://titanpulse.site/notizie/futsal-partite-piu-gol-2026
-- Sport: futsal
-- Foto: nessuna, copertina https://titanpulse.site/copertine/futsal.jpg
-- Fonte: FSGC, calendario, risultati e classifica del futsal (https://www.fsgc.sm/it/campionato/campionato-sammarinese-di-futsal/4)
 
 ## Venerdì 1 gennaio
 
@@ -79,3 +41,41 @@ Nel 2026 ventotto partite sono finite con un solo gol di scarto. Il Murata ha pe
 - Sport: futsal
 - Foto: nessuna, copertina https://titanpulse.site/copertine/futsal.jpg
 - Fonte: FSGC, calendario, risultati e classifica del futsal (https://www.fsgc.sm/it/campionato/campionato-sammarinese-di-futsal/4)
+
+## Sabato 2 gennaio
+
+### 09:00 · Campionato del Titano, l'andata si chiude il 9 e 10 gennaio. Folgore, Virtus e Tre Penne in corsa per il primo posto
+
+La Folgore ha 35 punti, la Virtus 33, il Tre Penne 32. Alla capolista basta vincere con il Tre Fiori per chiudere il girone d'andata in testa. Tutti gli altri sono già fuori dalla corsa.
+
+- Link: https://titanpulse.site/notizie/calcio-fine-andata-corsa-primo-posto
+- Sport: calcio
+- Foto: https://titanpulse.site/foto/archivio/calcio/folgore-augusto-garcia-rufer-sangiovanni.jpg · © FSGC / Caminiti
+- Fonte: FSGC, calendario, risultati e classifica del campionato del Titano (https://www.fsgc.sm/it/campionato/campionato-sammarinese/1)
+
+### 10:30 · Calcio, le partite decise da un gol. La Fiorita ne ha vinte sei, la Juvenes Dogana ne ha perse sette
+
+Nel 2026 trentasei partite del campionato del Titano sono finite con un solo gol di scarto. Virtus e Folgore le hanno vinte tutte, il Pennarossa le ha perse tutte.
+
+- Link: https://titanpulse.site/notizie/calcio-partite-un-gol-2026
+- Sport: calcio
+- Foto: nessuna, copertina https://titanpulse.site/copertine/calcio.jpg
+- Fonte: FSGC, calendario, risultati e classifica del campionato del Titano (https://www.fsgc.sm/it/campionato/campionato-sammarinese/1)
+
+### 13:00 · Futsal, La Fiorita è già sicura del primo posto a metà campionato. Imbattuta dopo 13 partite
+
+Con 37 punti e quattro di vantaggio sul Pennarossa, la capolista chiuderà l'andata in testa qualunque risultato arrivi dalla 15ª giornata. Il Murata è terzo a 30 e gioca con la Libertas.
+
+- Link: https://titanpulse.site/notizie/futsal-la-fiorita-prima-fine-andata
+- Sport: futsal
+- Foto: https://titanpulse.site/foto/2026/futsal-lafiorita-squadra.jpg · © FSGC / Onofri
+- Fonte: FSGC, calendario, risultati e classifica del futsal (https://www.fsgc.sm/it/campionato/campionato-sammarinese-di-futsal/4)
+
+### 16:00 · Calcio, i gol nei primi 15 minuti. Il Pennarossa è la squadra più coinvolta, il Murata non ha mai segnato
+
+Nel 2026 sono stati 48 i gol entro il 15'. Il Pennarossa ne ha segnati sei e subiti sette. Il Murata ne ha subiti sei senza mai segnarne uno. Due volte Cecconi del Cailungo ha segnato al 2'.
+
+- Link: https://titanpulse.site/notizie/calcio-gol-primi-quindici-minuti
+- Sport: calcio
+- Foto: nessuna, copertina https://titanpulse.site/copertine/calcio.jpg
+- Fonte: FSGC, calendario, risultati e classifica del campionato del Titano (https://www.fsgc.sm/it/campionato/campionato-sammarinese/1)
