@@ -1,46 +1,8 @@
 # Articoli in uscita su titanpulse.site
 
-Aggiornato il venerdì 1 gennaio alle 07:21 (ora di Roma) da `node scripts/in-uscita.mjs`. Non si modifica a mano.
+Aggiornato il sabato 2 gennaio alle 07:22 (ora di Roma) da `node scripts/in-uscita.mjs`. Non si modifica a mano.
 
 Per i post su Buffer: un articolo è online solo dall'ora indicata. Foto e crediti seguono le regole di REDAZIONE.md; senza foto si usa la copertina dello sport.
-
-## Venerdì 1 gennaio
-
-### 09:00 · Campionato del Titano, 147 marcatori diversi nel 2026. Il Tre Penne ne ha 14, il Faetano solo tre
-
-Nel Tre Penne hanno segnato quattordici giocatori, più che in qualsiasi altra squadra. Al Murata quasi un gol su due è di Hassler, al Faetano sei gol su dieci sono di Elia.
-
-- Link: https://titanpulse.site/notizie/calcio-marcatori-diversi-2026
-- Sport: calcio
-- Foto: https://titanpulse.site/foto/archivio/calcio/trepenne-festa-maglie-nere.jpg · © FSGC / Pierini
-- Fonte: FSGC, calendario, risultati e classifica del campionato del Titano (https://www.fsgc.sm/it/campionato/campionato-sammarinese/1)
-
-### 10:30 · Calcio, la ripresa vale di più. 183 gol dopo il 45', e La Fiorita cambia volto nel secondo tempo
-
-Nel campionato del Titano 150 gol sono arrivati entro il 45' e 183 dopo. Chi era avanti al 45' ha vinto 49 volte su 61. La Folgore è la squadra più forte nei primi tempi.
-
-- Link: https://titanpulse.site/notizie/calcio-primo-secondo-tempo-2026
-- Sport: calcio
-- Foto: nessuna, copertina https://titanpulse.site/copertine/calcio.jpg
-- Fonte: FSGC, calendario, risultati e classifica del campionato del Titano (https://www.fsgc.sm/it/campionato/campionato-sammarinese/1)
-
-### 13:00 · Futsal, 126 marcatori nel 2026. Il Pennarossa ne ha 13, al Tre Fiori quasi metà dei gol sono di Oddone
-
-Nel Pennarossa hanno segnato tredici giocatori, nessuno più di nove gol. La Fiorita ha l'attacco più forte con nove marcatori. Michele Ercolani e Pasqualini sono a quota 15.
-
-- Link: https://titanpulse.site/notizie/futsal-marcatori-diversi-2026
-- Sport: futsal
-- Foto: https://titanpulse.site/foto/archivio/futsal/pennarossa-toccaceli-esulta.jpg · © FSGC / Onofri
-- Fonte: FSGC, calendario, risultati e classifica del futsal (https://www.fsgc.sm/it/campionato/campionato-sammarinese-di-futsal/4)
-
-### 16:00 · Futsal, le partite decise da un gol. Il Murata ne ha vinte quattro su cinque, la Virtus ne ha perse quattro
-
-Nel 2026 ventotto partite sono finite con un solo gol di scarto. Il Murata ha perso solo l'ultima, con il Pennarossa. San Giovanni e Cailungo le hanno perse tutte.
-
-- Link: https://titanpulse.site/notizie/futsal-partite-un-gol-2026
-- Sport: futsal
-- Foto: nessuna, copertina https://titanpulse.site/copertine/futsal.jpg
-- Fonte: FSGC, calendario, risultati e classifica del futsal (https://www.fsgc.sm/it/campionato/campionato-sammarinese-di-futsal/4)
 
 ## Sabato 2 gennaio
 
@@ -79,3 +41,41 @@ Nel 2026 sono stati 48 i gol entro il 15'. Il Pennarossa ne ha segnati sei e sub
 - Sport: calcio
 - Foto: nessuna, copertina https://titanpulse.site/copertine/calcio.jpg
 - Fonte: FSGC, calendario, risultati e classifica del campionato del Titano (https://www.fsgc.sm/it/campionato/campionato-sammarinese/1)
+
+## Domenica 3 gennaio
+
+### 09:00 · Campionato del Titano, i gol che valgono la vittoria. Cremonini e Gjoni ne hanno segnati quattro
+
+In 85 partite vinte, i referti dicono chi ha segnato il gol decisivo. Leon Cremonini del Cosmos e Andrea Gjoni della Virtus sono a quota quattro. Nella Folgore i gol decisivi sono divisi tra sette giocatori.
+
+- Link: https://titanpulse.site/notizie/calcio-gol-vittoria-2026
+- Sport: calcio
+- Foto: https://titanpulse.site/foto/2026/virtus-gjoni-tiro.jpg · © FSGC / Palmieri
+- Fonte: FSGC, calendario, risultati e classifica del campionato del Titano (https://www.fsgc.sm/it/campionato/campionato-sammarinese/1)
+
+### 10:30 · Calcio, chi segna a tutti. Mema e Pancotti a segno contro otto squadre diverse
+
+Nel 2026 Marseljan Mema del Pennarossa e Samuel Pancotti della Folgore hanno fatto gol a otto avversari diversi. Cecconi del Cailungo ha segnato sei gol a sei squadre diverse.
+
+- Link: https://titanpulse.site/notizie/calcio-a-segno-piu-avversari
+- Sport: calcio
+- Foto: nessuna, copertina https://titanpulse.site/copertine/calcio.jpg
+- Fonte: FSGC, calendario, risultati e classifica del campionato del Titano (https://www.fsgc.sm/it/campionato/campionato-sammarinese/1)
+
+### 13:00 · Futsal, i gol che valgono la vittoria. Tutte e dieci le vittorie del Murata portano la firma di tre giocatori
+
+Recober, Pasqualini, Cola e Michele Ercolani hanno segnato quattro gol decisivi a testa. Al Murata i dieci successi sono stati decisi tutti da Recober, Molinas e dal capitano Mattioli.
+
+- Link: https://titanpulse.site/notizie/futsal-gol-vittoria-2026
+- Sport: futsal
+- Foto: https://titanpulse.site/foto/archivio/futsal/murata-mattioli-capitano.jpg · © FSGC / Montanari
+- Fonte: FSGC, calendario, risultati e classifica del futsal (https://www.fsgc.sm/it/campionato/campionato-sammarinese-di-futsal/4)
+
+### 16:00 · Futsal, chi segna a tutti. Belloni e Andrea Ercolani a segno contro nove squadre
+
+Fabio Belloni della Virtus e Andrea Ercolani de La Fiorita hanno fatto gol a nove avversari diversi. Sei giocatori sono a quota otto, tra cui Pasqualini e Michele Ercolani.
+
+- Link: https://titanpulse.site/notizie/futsal-a-segno-piu-avversari
+- Sport: futsal
+- Foto: nessuna, copertina https://titanpulse.site/copertine/futsal.jpg
+- Fonte: FSGC, calendario, risultati e classifica del futsal (https://www.fsgc.sm/it/campionato/campionato-sammarinese-di-futsal/4)
